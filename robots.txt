@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yunhaer.com/audio-reactive-mv-studio/sitemap.xml

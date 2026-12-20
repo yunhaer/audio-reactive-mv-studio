@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BEAT FRAME — 무업로드 오디오 반응형 가사 MV·쇼츠 스튜디오 | 무료 웹 영상 제작</title>
+<meta name="description" content="음원·커버·가사를 넣으면 브라우저 안에서만 오디오에 반응하는 16:9 롱폼·9:16 쇼츠 MV(WebM)와 썸네일 PNG를 만드는 무료 스튜디오. 업로드 0바이트, 회원가입 없음, 무워터마크. OfflineAudioContext FFT 분석과 MediaRecorder 렌더링.">
+<meta name="keywords" content="오디오 반응형,가사 MV,쇼츠 만들기,음악 영상 만들기,비주얼라이저,오디오 스펙트럼 영상,9:16 영상,유튜브 쇼츠,릴스,무업로드,브라우저 영상 편집,Web Audio API,MediaRecorder,WebM,썸네일 만들기,무료 MV 제작">
+<meta name="author" content="YUNHAER STUDIO">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#05070d">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://yunhaer.com/audio-reactive-mv-studio/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb454'/%3E%3Cstop offset='1' stop-color='%235eead4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%23070b14'/%3E%3Crect x='11' y='27' width='5' height='14' rx='2' fill='url(%23g)'/%3E%3Crect x='20' y='16' width='5' height='32' rx='2' fill='url(%23g)'/%3E%3Crect x='29' y='22' width='5' height='20' rx='2' fill='url(%23g)'/%3E%3Crect x='38' y='11' width='5' height='42' rx='2' fill='url(%23g)'/%3E%3Crect x='47' y='24' width='5' height='18' rx='2' fill='url(%23g)'/%3E%3C/svg%3E">
+
+<!-- Open Graph / SNS 공유 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BEAT FRAME — 오디오 반응형 MV·쇼츠 스튜디오">
+<meta property="og:title" content="🎬 BEAT FRAME — 오디오 반응형 가사 MV·쇼츠 스튜디오">
+<meta property="og:description" content="음원·커버·가사를 넣으면 오디오에 반응하는 16:9 롱폼·9:16 쇼츠 영상(WebM)과 썸네일 PNG가 브라우저 안에서 완성됩니다. 업로드 0바이트 · 무워터마크 · 무료.">
+<meta property="og:image" content="https://yunhaer.com/audio-reactive-mv-studio/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BEAT FRAME 오디오 반응형 MV·쇼츠 스튜디오 화면">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://yunhaer.com/audio-reactive-mv-studio/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🎬 BEAT FRAME — 오디오 반응형 가사 MV·쇼츠 스튜디오">
+<meta name="twitter:description" content="브라우저에서만 처리하는 오디오 반응형 MV·쇼츠 스튜디오. 16:9·9:16 전환, 비주얼라이저 다섯 가지, 컬러 테마 다섯 가지, 가사 LRC·SRT·텍스트 자동 파싱, WebM 영상·PNG 썸네일 저장.">
+<meta name="twitter:image" content="https://yunhaer.com/audio-reactive-mv-studio/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "BEAT FRAME — 오디오 반응형 가사 MV·쇼츠 스튜디오",
+      "url": "https://yunhaer.com/audio-reactive-mv-studio/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any modern web browser",
+      "browserRequirements": "Web Audio API, OfflineAudioContext, MediaRecorder, HTMLCanvasElement.captureStream 지원 브라우저",
+      "inLanguage": "ko-KR",
+      "description": "음원·커버 이미지·가사(LRC·SRT·일반 텍스트)를 100% 브라우저 로컬에서 처리해 오디오에 반응하는 16:9 롱폼·9:16 쇼츠 MV를 WebM 영상으로 렌더링하고 고해상도 썸네일 PNG를 저장하는 무료 스튜디오. OfflineAudioContext 기반 사전 FFT 스펙트럼 분석, 실시간 AnalyserNode 프리뷰, MediaRecorder + canvas.captureStream + MediaStreamDestination 렌더링을 사용합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "isAccessibleForFree": true,
+      "publisher": { "@type": "Organization", "name": "YUNHAER", "email": "contact@yunhaer.com" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "음원·커버·가사 파일이 서버로 전송되나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 음원 디코딩, FFT 스펙트럼 분석, 캔버스 합성, WebM 인코딩까지 모두 브라우저 안에서 실행됩니다. 음원·커버·가사는 서버로 업로드되지 않으며(업로드 0바이트), 페이지를 닫으면 메모리에서 사라집니다." } },
+        { "@type": "Question", "name": "결과 영상은 어떤 형식인가요? MP4로 저장할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "브라우저 MediaRecorder로 만드는 WebM(video/webm, VP9·VP8 + Opus 오디오) 형식입니다. 유튜브·쇼츠·릴스 업로드와 최신 편집 앱에서 대부분 지원하며, MP4가 꼭 필요하면 편집 앱에서 변환해 주세요." } },
+        { "@type": "Question", "name": "정말 소리까지 들어간 영상이 만들어지나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 캔버스 화면(canvas.captureStream)과 Web Audio의 MediaStreamDestination 오디오를 하나의 MediaStream으로 합쳐 MediaRecorder로 녹화하므로, 파형·가사·배경이 오디오에 맞춰 움직이고 실제 소리도 포함된 WebM 파일이 저장됩니다." } },
+        { "@type": "Question", "name": "렌더링은 왜 곡 길이만큼 걸리나요?", "acceptedAnswer": { "@type": "Answer", "text": "현재 버전은 브라우저에서 실시간으로 녹화하는 방식이라 1분 곡은 약 1분이 걸립니다. 긴 곡은 PC에서 탭을 켜 둔 채 렌더링하는 것이 안정적이며, 렌더 구간을 10·15·30·60초로 줄여 쇼츠용 클립만 빠르게 만들 수 있습니다. WebCodecs 고속 인코딩은 향후 확장 예정입니다." } },
+        { "@type": "Question", "name": "16:9 롱폼과 9:16 쇼츠를 둘 다 만들 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 비율을 16:9(1280×720 HD / 1920×1080 Full HD)와 9:16(720×1280 HD / 1080×1920 Full HD) 중에서 고르면 레이아웃과 비주얼라이저가 비율에 맞게 자동 재배치됩니다." } },
+        { "@type": "Question", "name": "가사는 어떤 형식으로 넣어야 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "LRC([00:12.34] 형식), SRT(00:00:01,000 --> 00:00:03,500), 일반 텍스트를 자동으로 구분합니다. 타임스탬프가 없는 일반 텍스트는 곡 길이에 맞춰 균등 배분되고, 가사를 비워 두면 비주얼라이저 전용 BEAT FRAME 모드로 자동 전환됩니다." } },
+        { "@type": "Question", "name": "커버 이미지가 없어도 괜찮나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 커버 이미지를 넣지 않으면 컬러 테마의 절차적 그라디언트 배경이 오디오 반응형으로 자동 생성됩니다. 커버를 올린 경우에도 줌(Ken Burns)·블러·어둡기로 분위기를 조절할 수 있습니다." } },
+        { "@type": "Question", "name": "만든 영상의 저작권과 게시 책임은 누구에게 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "이 도구는 브라우저 로컬 제작 도구이며, 입력한 음원·커버·가사와 결과물의 저작권 확인, 상업적 이용 가능 여부, 각 플랫폼 약관·저작권 정책 준수 및 게시에 대한 책임은 이용자 본인에게 있습니다. 타인의 음원·이미지를 무단으로 사용하지 마세요." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  /* ═══════════ THEME TOKENS ═══════════ */
+  :root{
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    --bg:#05070d; --bg2:#080c16;
+    --panel:#0c1220; --panel-hi:#111a2c; --panel-lo:#080d18;
+    --line:#1d2940; --line-soft:#131c2e; --line-hi:#2c3c5c;
+    --text:#eef3fb; --soft:#b7c4d9; --muted:#8393ab;
+    --acc:#ffb454; --acc-soft:rgba(255,180,84,.13); --acc-line:rgba(255,180,84,.55);
+    --acc2:#5eead4; --acc2-soft:rgba(94,234,212,.12); --acc2-line:rgba(94,234,212,.45);
+    --danger:#f87171; --ok:#34d399;
+    --btn:#141d30; --btn-hi:#1c2942;
+    --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 18px 40px -24px rgba(0,0,0,.9);
+    --glow1: rgba(255,180,84,.08); --glow2: rgba(94,234,212,.06);
+    --track:#182238; --thumb:#26334e;
+  }
+  html[data-theme="light"]{
+    --bg:#eef1f6; --bg2:#e6eaf2;
+    --panel:#ffffff; --panel-hi:#f4f7fc; --panel-lo:#eaeff7;
+    --line:#ccd6e4; --line-soft:#dfe6f0; --line-hi:#aebdd2;
+    --text:#0c1425; --soft:#33425b; --muted:#5a6a82;
+    --acc:#b45309; --acc-soft:rgba(180,83,9,.10); --acc-line:rgba(180,83,9,.55);
+    --acc2:#0f766e; --acc2-soft:rgba(15,118,110,.10); --acc2-line:rgba(15,118,110,.45);
+    --danger:#dc2626; --ok:#047857;
+    --btn:#e8eef6; --btn-hi:#dbe4f0;
+    --shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 14px 30px -24px rgba(15,23,42,.45);
+    --glow1: rgba(180,83,9,.07); --glow2: rgba(15,118,110,.06);
+    --track:#dbe3ef; --thumb:#c6d1e2;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    margin:0; color:var(--text); line-height:1.65;
+    background:
+      radial-gradient(1100px 480px at 88% -8%, var(--glow1), transparent 62%),
+      radial-gradient(900px 460px at -12% 18%, var(--glow2), transparent 60%),
+      var(--bg);
+    font-family:var(--sans); -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  button,input,select,textarea{ font-family:inherit; color:inherit; }
+  a{ color:var(--acc2); }
+  [hidden]{ display:none !important; }
+  .skip{ position:absolute; left:-999px; top:0; z-index:100; background:var(--acc); color:#111; padding:8px 12px; border-radius:0 0 8px 0; font-weight:700; }
+  .skip:focus{ left:0; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 14px; }
+  .wrap-wide{ max-width:1420px; margin:0 auto; padding:0 14px; }
+
+  /* ═══════════ TOP BAR ═══════════ */
+  .topbar{
+    position:sticky; top:0; z-index:60;
+    background:color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .bar-in{ display:flex; align-items:center; justify-content:space-between; gap:10px; height:56px; }
+  .brand{ display:flex; align-items:center; gap:9px; min-width:0; text-decoration:none; color:var(--text); }
+  .brand-mark{
+    flex:0 0 auto; display:grid; place-items:center; width:34px; height:34px; border-radius:10px;
+    background:linear-gradient(140deg, #ffb454, #f59e0b 48%, #5eead4 115%); color:#181004;
+    font-weight:900; font-size:.78rem; letter-spacing:.02em; box-shadow:0 0 18px -6px var(--acc);
+  }
+  .brand-txt{ display:flex; flex-direction:column; line-height:1.15; min-width:0; }
+  .brand-txt strong{ font-size:.88rem; letter-spacing:.06em; font-weight:800; white-space:nowrap; }
+  .brand-txt small{ font-family:var(--mono); font-size:.6rem; letter-spacing:.08em; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bar-actions{ display:flex; align-items:center; gap:6px; flex:0 0 auto; }
+  .ghost-btn{
+    display:inline-flex; align-items:center; gap:5px; height:34px; padding:0 10px;
+    border:1px solid var(--line); border-radius:9px; background:var(--panel);
+    color:var(--soft); text-decoration:none; font-size:.76rem; font-weight:700; cursor:pointer; white-space:nowrap;
+  }
+  .ghost-btn:hover{ border-color:var(--line-hi); color:var(--text); }
+
+  /* ═══════════ HERO ═══════════ */
+  .hero{ padding:26px 0 8px; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; margin:0 0 10px;
+    font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; color:var(--acc);
+    padding:4px 10px; border:1px solid var(--acc-line); border-radius:99px; background:var(--acc-soft);
+  }
+  .hero h1{ margin:0 0 10px; font-size:clamp(1.55rem, 4.4vw, 2.5rem); line-height:1.16; letter-spacing:-.035em; font-weight:900; word-break:keep-all; }
+  .hero h1 em{ font-style:normal; background:linear-gradient(100deg, var(--acc), var(--acc2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero .lede{ margin:0 0 12px; max-width:860px; color:var(--soft); font-size:.9rem; line-height:1.75; word-break:keep-all; overflow-wrap:anywhere; }
+  .hero-badges{ display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none; }
+  .hero-badges li{
+    font-size:.7rem; font-weight:700; color:var(--soft); padding:4px 10px; border-radius:99px;
+    border:1px solid var(--line); background:var(--panel);
+  }
+  .hero-badges li b{ color:var(--acc); font-weight:800; }
+
+  /* ═══════════ STUDIO GRID ═══════════ */
+  .studio{ margin-top:14px; }
+  .studio-grid{
+    display:grid; gap:12px; align-items:start;
+    grid-template-columns: 292px minmax(0,1fr) 292px;
+    grid-template-areas: "left stage right";
+  }
+  .dock{ display:flex; flex-direction:column; gap:10px; min-width:0; }
+  .dock-left{ grid-area:left; }
+  .dock-right{ grid-area:right; }
+  .stage-col{ grid-area:stage; min-width:0; display:flex; flex-direction:column; gap:8px; }
+
+  .panel{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:12px;
+    box-shadow:var(--shadow); min-width:0;
+  }
+  .panel-title{
+    display:flex; align-items:center; gap:7px; margin:0 0 9px;
+    font-size:.78rem; font-weight:800; letter-spacing:.02em; color:var(--text);
+  }
+  .panel-title .num{
+    font-family:var(--mono); font-size:.6rem; font-weight:700; color:var(--acc);
+    border:1px solid var(--acc-line); background:var(--acc-soft); border-radius:6px; padding:1px 5px;
+  }
+  .panel-title small{ margin-left:auto; font-family:var(--mono); font-weight:600; font-size:.58rem; letter-spacing:.06em; color:var(--muted); }
+  .field-label{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:9px 0 4px; font-size:.7rem; font-weight:700; color:var(--soft); }
+  .field-label output{ font-family:var(--mono); font-size:.66rem; color:var(--acc); }
+
+  /* inputs */
+  input[type="text"], select, textarea{
+    width:100%; background:var(--panel-lo); border:1px solid var(--line); border-radius:9px;
+    padding:8px 9px; font-size:.8rem; color:var(--text); outline:none;
+  }
+  input[type="text"]:focus, select:focus, textarea:focus{ border-color:var(--acc-line); box-shadow:0 0 0 3px var(--acc-soft); }
+  textarea{ resize:vertical; min-height:112px; line-height:1.55; font-size:.76rem; }
+  input[type="number"]{
+    width:76px; background:var(--panel-lo); border:1px solid var(--line); border-radius:8px;
+    padding:6px 7px; font-size:.76rem; font-family:var(--mono); text-align:right;
+  }
+  input[type="range"]{ width:100%; accent-color:var(--acc); height:22px; cursor:pointer; }
+  input[type="file"]{ position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+
+  .drop{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; text-align:center;
+    border:1.5px dashed var(--line-hi); border-radius:12px; background:var(--panel-lo);
+    padding:13px 10px; cursor:pointer; transition:border-color .15s, background .15s;
+    min-height:74px;
+  }
+  .drop:hover, .drop.drag-over{ border-color:var(--acc); background:var(--acc-soft); }
+  .drop .drop-ico{ font-size:1.15rem; line-height:1; }
+  .drop strong{ font-size:.78rem; font-weight:800; }
+  .drop span{ font-size:.66rem; color:var(--muted); line-height:1.45; }
+  .file-meta{ margin-top:6px; font-size:.68rem; color:var(--muted); word-break:break-all; }
+  .file-meta strong{ color:var(--soft); }
+
+  .row{ display:flex; gap:6px; align-items:center; }
+  .row.grow > *{ flex:1 1 0; min-width:0; }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    min-height:38px; padding:0 12px; border-radius:10px; border:1px solid var(--line);
+    background:var(--btn); color:var(--text); font-size:.78rem; font-weight:800; cursor:pointer;
+    transition:background .15s, border-color .15s, transform .05s;
+  }
+  .btn:hover{ background:var(--btn-hi); border-color:var(--line-hi); }
+  .btn:active{ transform:translateY(1px); }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; }
+  .btn.primary{
+    border-color:transparent; color:#1a1103;
+    background:linear-gradient(120deg, #ffc46b, #ffb454 55%, #f59e0b);
+    box-shadow:0 8px 22px -12px var(--acc);
+  }
+  .btn.primary:hover{ filter:brightness(1.06); }
+  .btn.teal{ border-color:var(--acc2-line); background:var(--acc2-soft); color:var(--acc2); }
+  .btn.small{ min-height:30px; padding:0 9px; font-size:.7rem; border-radius:8px; }
+  .btn.wide{ width:100%; }
+  .btn.danger{ border-color:rgba(248,113,113,.5); background:rgba(248,113,113,.12); color:var(--danger); }
+
+  /* track card */
+  .track-card{
+    display:flex; align-items:center; gap:9px; margin-top:8px; padding:9px 10px;
+    background:var(--panel-hi); border:1px solid var(--line); border-radius:11px; min-width:0;
+  }
+  .track-disc{
+    flex:0 0 auto; width:34px; height:34px; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #2b3a55 0 18%, #0b1120 19% 40%, #26344e 41% 44%, #0b1120 45% 100%);
+    border:1px solid var(--line-hi);
+  }
+  .track-card.spinning .track-disc{ animation:spin 2.4s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .track-info{ min-width:0; flex:1 1 auto; }
+  .track-info strong{ display:block; font-size:.74rem; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .track-info small{ display:block; font-size:.62rem; color:var(--muted); font-family:var(--mono); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .analysis-status{ margin-top:5px; font-size:.66rem; font-family:var(--mono); color:var(--acc); }
+  .analysis-status.done{ color:var(--ok); }
+
+  /* chips */
+  .chip-grid{ display:grid; gap:6px; }
+  .chip-grid.cols-2{ grid-template-columns:1fr 1fr; }
+  .chip{
+    display:flex; flex-direction:column; align-items:flex-start; gap:1px; text-align:left;
+    padding:8px 9px; border-radius:10px; border:1px solid var(--line); background:var(--panel-lo);
+    cursor:pointer; font-size:.74rem; font-weight:800; color:var(--soft); line-height:1.3; min-width:0;
+    transition:border-color .15s, background .15s, color .15s;
+  }
+  .chip small{ font-family:var(--mono); font-size:.55rem; letter-spacing:.03em; font-weight:600; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+  .chip:hover{ border-color:var(--line-hi); color:var(--text); }
+  .chip[aria-pressed="true"]{ border-color:var(--acc-line); background:var(--acc-soft); color:var(--text); box-shadow:0 0 0 1px var(--acc-line) inset; }
+  .chip[aria-pressed="true"] small{ color:var(--acc); }
+
+  .swatch-grid{ display:grid; gap:6px; }
+  .swatch{
+    display:flex; align-items:center; gap:8px; padding:7px 9px; border-radius:10px;
+    border:1px solid var(--line); background:var(--panel-lo); cursor:pointer;
+    font-size:.74rem; font-weight:700; color:var(--soft); text-align:left; min-width:0;
+  }
+  .swatch:hover{ border-color:var(--line-hi); color:var(--text); }
+  .swatch i{ flex:0 0 auto; width:22px; height:22px; border-radius:7px; border:1px solid rgba(255,255,255,.25); }
+  .swatch[aria-pressed="true"]{ border-color:var(--acc-line); background:var(--acc-soft); color:var(--text); box-shadow:0 0 0 1px var(--acc-line) inset; }
+  .swatch small{ margin-left:auto; font-family:var(--mono); font-size:.55rem; color:var(--muted); }
+
+  .seg{ display:flex; gap:4px; padding:3px; background:var(--panel-lo); border:1px solid var(--line); border-radius:11px; }
+  .seg-btn{
+    flex:1 1 0; min-width:0; min-height:32px; padding:0 6px; border:0; border-radius:8px; background:transparent;
+    font-size:.72rem; font-weight:800; color:var(--muted); cursor:pointer; white-space:nowrap;
+  }
+  .seg-btn:hover{ color:var(--text); }
+  .seg-btn[aria-pressed="true"]{ background:var(--acc); color:#1a1103; box-shadow:0 4px 12px -6px var(--acc); }
+  .seg-btn[aria-pressed="true"].teal{ background:var(--acc2); color:#04201c; box-shadow:none; }
+
+  /* ═══════════ STAGE ═══════════ */
+  .stage-head{
+    display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+    background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:7px 9px;
+    box-shadow:var(--shadow);
+  }
+  .stage-head .seg{ flex:0 0 auto; width:150px; }
+  .stage-head select{ width:auto; flex:0 1 auto; padding:6px 8px; font-size:.72rem; font-weight:700; border-radius:9px; }
+  .badge{
+    display:inline-flex; align-items:center; gap:4px; padding:4px 8px; border-radius:99px;
+    font-family:var(--mono); font-size:.6rem; font-weight:700; letter-spacing:.02em;
+    border:1px solid var(--line); background:var(--panel-lo); color:var(--muted); white-space:nowrap;
+  }
+  .badge.on{ border-color:var(--acc-line); background:var(--acc-soft); color:var(--acc); }
+  .badge.teal{ border-color:var(--acc2-line); background:var(--acc2-soft); color:var(--acc2); }
+  .stage-head .spacer{ flex:1 1 auto; }
+
+  .stage-frame{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    background:#000; border:1px solid var(--line); border-radius:16px; padding:8px;
+    box-shadow:var(--shadow); overflow:hidden; min-height:220px;
+  }
+  #preview{ display:block; border-radius:10px; background:#05070d; max-width:100%; }
+  .stage-empty{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    background:radial-gradient(circle at 50% 45%, rgba(8,12,22,.35), rgba(4,6,12,.78));
+    text-align:center; padding:16px; pointer-events:none;
+  }
+  .stage-empty .se-ico{ font-size:1.6rem; }
+  .stage-empty strong{ font-size:.95rem; font-weight:800; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.8); }
+  .stage-empty span{ font-size:.72rem; color:#c6d2e6; max-width:340px; word-break:keep-all; text-shadow:0 1px 8px rgba(0,0,0,.8); }
+  .stage-empty button{ pointer-events:auto; margin-top:4px; }
+
+  .transport{
+    display:flex; align-items:center; gap:8px;
+    background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:8px 10px;
+    box-shadow:var(--shadow);
+  }
+  .play-btn{
+    flex:0 0 auto; width:40px; height:40px; border-radius:50%; border:0; cursor:pointer;
+    background:linear-gradient(130deg, #ffc46b, #f59e0b); color:#1a1103; font-size:.95rem; font-weight:900;
+    display:grid; place-items:center; box-shadow:0 8px 18px -10px var(--acc);
+  }
+  .play-btn:hover{ filter:brightness(1.07); }
+  .tmono{ font-family:var(--mono); font-size:.68rem; color:var(--soft); min-width:46px; text-align:center; white-space:nowrap; }
+  #seekBar{ flex:1 1 auto; min-width:40px; }
+  #liveMeter{ flex:0 0 auto; width:64px; height:24px; border-radius:6px; background:var(--panel-lo); border:1px solid var(--line-soft); }
+
+  /* render panel */
+  .render-actions{ display:grid; grid-template-columns:1fr auto; gap:6px; margin-top:8px; }
+  .render-progress{ margin-top:9px; }
+  .prog-track{ height:9px; border-radius:99px; background:var(--track); overflow:hidden; border:1px solid var(--line-soft); }
+  .prog-fill{ height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg, var(--acc), var(--acc2)); transition:width .12s linear; }
+  .prog-meta{ display:flex; justify-content:space-between; gap:8px; margin-top:5px; font-family:var(--mono); font-size:.62rem; color:var(--muted); }
+  .prog-meta #renderPct{ color:var(--acc); font-weight:700; }
+  .render-status{ margin-top:5px; font-size:.68rem; color:var(--soft); line-height:1.5; word-break:break-all; }
+  .render-status.ok{ color:var(--ok); }
+  .render-status.err{ color:var(--danger); }
+
+  .result-wrap{ margin-top:10px; border-top:1px solid var(--line-soft); padding-top:10px; }
+  .result-wrap video{ display:block; width:100%; max-height:300px; border-radius:10px; background:#000; border:1px solid var(--line); }
+  .result-meta{ margin:6px 0 0; font-family:var(--mono); font-size:.6rem; color:var(--muted); word-break:break-all; line-height:1.5; }
+  .result-wrap .btn{ margin-top:7px; }
+
+  .lyrics-status{ margin-top:6px; font-size:.66rem; line-height:1.5; color:var(--muted); word-break:keep-all; }
+  .lyrics-status.ok{ color:var(--ok); }
+  .lyrics-status.beatframe{ color:var(--acc2); }
+  .hint{ margin:4px 0 0; font-size:.64rem; color:var(--muted); line-height:1.5; word-break:keep-all; }
+
+  /* ═══════════ STATIC SECTIONS ═══════════ */
+  .static-sec{ margin-top:34px; }
+  .sec-head{ margin:0 0 12px; }
+  .sec-head .kicker{ display:block; font-family:var(--mono); font-size:.62rem; letter-spacing:.16em; color:var(--acc); margin-bottom:4px; }
+  .sec-head h2{ margin:0; font-size:1.28rem; letter-spacing:-.03em; font-weight:900; }
+  .sec-head p{ margin:5px 0 0; font-size:.8rem; color:var(--muted); word-break:keep-all; }
+
+  .steps{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .step{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px; box-shadow:var(--shadow);
+    min-width:0;
+  }
+  .step .step-n{ font-family:var(--mono); font-size:.66rem; font-weight:700; color:var(--acc); letter-spacing:.08em; }
+  .step h3{ margin:3px 0 5px; font-size:.95rem; font-weight:800; letter-spacing:-.02em; }
+  .step p{ margin:0; font-size:.78rem; color:var(--soft); line-height:1.65; word-break:keep-all; overflow-wrap:anywhere; }
+
+  .cautions{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .cautions li{
+    background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--acc); border-radius:13px;
+    padding:12px 14px; font-size:.78rem; color:var(--soft); line-height:1.65; word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .cautions li strong{ display:block; color:var(--text); font-size:.82rem; margin-bottom:2px; }
+
+  .faq-list{ display:flex; flex-direction:column; gap:7px; }
+  .faq-list details{
+    background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden;
+  }
+  .faq-list summary{
+    position:relative; list-style:none; cursor:pointer; padding:11px 34px 11px 12px;
+    font-size:.82rem; font-weight:800; color:var(--text); word-break:keep-all;
+  }
+  .faq-list summary::-webkit-details-marker{ display:none; }
+  .faq-list summary::after{ content:"+"; position:absolute; right:12px; top:9px; font-family:var(--mono); color:var(--acc); font-weight:800; }
+  .faq-list details[open] summary::after{ content:"−"; }
+  .faq-list details p{ margin:0; padding:0 12px 11px; font-size:.78rem; color:var(--soft); line-height:1.7; word-break:keep-all; overflow-wrap:anywhere; }
+
+  .tool-disclaimer{
+    box-sizing:border-box; max-width:100%; margin:22px 0 0; padding:15px 15px;
+    background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--acc); border-radius:14px;
+    color:var(--text); font-size:.84rem; line-height:1.7; overflow-wrap:anywhere; word-break:keep-all;
+  }
+  .tool-disclaimer h2{ margin:0 0 6px; font-size:.96rem; font-weight:800; letter-spacing:-.02em; }
+  .wrap.tool-disclaimer{ margin-left:auto; margin-right:auto; }
+  .tool-disclaimer p{ margin:0 0 6px; font-size:.8rem; line-height:1.7; color:var(--muted); }
+  .tool-disclaimer p:last-child{ margin-bottom:0; }
+  .tool-disclaimer strong{ color:var(--text); font-weight:700; }
+  .tool-disclaimer .tool-disclaimer-main{ color:var(--text); }
+  .tool-disclaimer a{ color:var(--acc2); text-decoration:underline; text-underline-offset:2px; }
+
+  /* ═══════════ FOOTER ═══════════ */
+  .site-footer{ margin-top:26px; border-top:1px solid var(--line-soft); padding:18px 0 36px; }
+  .site-footer .disclaimer{ font-size:.76rem; color:var(--muted); margin:0 0 10px; line-height:1.7; word-break:keep-all; overflow-wrap:anywhere; }
+  .site-footer .meta{ display:flex; flex-direction:column; gap:8px; font-size:.74rem; color:var(--muted); }
+  .policy-nav{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
+  .policy-nav a{ color:var(--soft); text-decoration:none; border-bottom:1px dotted var(--line-hi); }
+  .policy-nav a:hover{ color:var(--acc); }
+  .policy-nav .sep{ color:var(--line-hi); }
+
+  #toast{
+    position:fixed; left:50%; bottom:22px; transform:translate(-50%, 16px); z-index:120;
+    max-width:calc(100vw - 32px); padding:10px 16px; border-radius:12px;
+    background:#111a2c; color:#eef3fb; border:1px solid #2c3c5c; box-shadow:0 18px 40px -16px rgba(0,0,0,.8);
+    font-size:.78rem; font-weight:700; line-height:1.5; text-align:center; opacity:0; pointer-events:none;
+    transition:opacity .2s, transform .2s; word-break:keep-all;
+  }
+  #toast.show{ opacity:1; transform:translate(-50%, 0); }
+
+  /* ═══════════ RESPONSIVE ═══════════ */
+  @media (max-width: 1180px){
+    .studio-grid{
+      grid-template-columns: minmax(0,1fr);
+      grid-template-areas: "stage" "left" "right";
+    }
+    .dock-left{ display:grid; grid-template-columns:1fr 1fr; align-items:start; }
+    .dock-left > .panel:first-child{ grid-column:1 / -1; }
+    .dock-right{ display:grid; grid-template-columns:1fr 1fr; align-items:start; }
+    .dock-right > .panel:last-child{ grid-column:1 / -1; }
+  }
+  @media (max-width: 760px){
+    .wrap-wide{ padding:0 12px; }
+    .hero{ padding:18px 0 4px; }
+    .dock-left, .dock-right{ display:flex; }
+    .steps{ grid-template-columns:1fr; }
+    .cautions{ grid-template-columns:1fr; }
+    .stage-head .seg{ width:136px; }
+    #liveMeter{ width:48px; }
+    .bar-actions .ghost-btn .lbl{ display:none; }
+    .bar-actions .ghost-btn{ padding:0 9px; }
+  }
+  @media (max-width: 400px){
+    .chip-grid.cols-2{ grid-template-columns:1fr; }
+    .tmono{ min-width:40px; font-size:.62rem; }
+    .panel{ padding:10px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ scroll-behavior:auto !important; }
+    .track-card.spinning .track-disc{ animation:none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#studio">스튜디오로 바로가기</a>
+
+<header class="topbar">
+  <div class="wrap-wide bar-in">
+    <a class="brand" href="#studio" aria-label="BEAT FRAME 스튜디오">
+      <span class="brand-mark" aria-hidden="true">BF</span>
+      <span class="brand-txt">
+        <strong>BEAT FRAME STUDIO</strong>
+        <small>AUDIO-REACTIVE MV · SHORTS · 100% LOCAL</small>
+      </span>
+    </a>
+    <div class="bar-actions">
+      <button class="ghost-btn" id="themeToggle" type="button" aria-label="라이트·다크 모드 전환" title="라이트·다크 모드 전환">
+        <span id="themeIcon" aria-hidden="true">☀︎</span><span class="lbl" id="themeLabel">라이트 모드</span>
+      </button>
+      <a class="ghost-btn" href="https://yunhaer.com/" rel="noopener" aria-label="전체 도구 모음으로 이동">
+        <span aria-hidden="true">↩</span><span class="lbl">전체 도구</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="hero">
+    <div class="wrap-wide">
+      <p class="eyebrow">🎬 AUDIO-REACTIVE MV · SHORTS STUDIO</p>
+      <h1>오디오 반응형 <em>가사 MV · 쇼츠</em> 스튜디오</h1>
+      <p class="lede">
+        음원과 커버, 가사만 넣으면 비트에 맞춰 춤추는 <strong>16:9 롱폼</strong>과 <strong>9:16 쇼츠·릴스</strong> 영상을
+        브라우저 안에서 바로 렌더링합니다. 설치·회원가입·워터마크 없이, 파일은 기기 밖으로 나가지 않습니다(업로드 0바이트).
+      </p>
+      <ul class="hero-badges">
+        <li><b>100%</b> 브라우저 로컬 처리</li>
+        <li><b>업로드 0바이트</b> · API 키 불필요</li>
+        <li><b>무워터마크</b> WebM 영상 + PNG 썸네일</li>
+        <li><b>무료</b> · 회원가입 없음</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════ STUDIO ══════════════ -->
+  <section class="studio wrap-wide" id="studio" aria-label="BEAT FRAME 스튜디오">
+    <div class="studio-grid">
+
+      <!-- ────── LEFT DOCK: SOURCE ────── -->
+      <aside class="dock dock-left" aria-label="소스 입력">
+        <section class="panel" id="panelSource">
+          <h2 class="panel-title"><span class="num">01</span> 음원 · 커버 · 곡 정보 <small>SOURCE</small></h2>
+
+          <label class="drop" id="audioDrop" for="audioInput" tabindex="0">
+            <span class="drop-ico" aria-hidden="true">🎵</span>
+            <strong>음원 드래그&amp;드롭 · 파일 선택</strong>
+            <span>.MP3 · .WAV · .M4A · .OGG (최대 150MB)</span>
+          </label>
+          <input id="audioInput" type="file" accept=".mp3,.wav,.m4a,.ogg,audio/mpeg,audio/wav,audio/mp4,audio/ogg,audio/*">
+
+          <div class="row" style="margin-top:6px">
+            <button class="btn teal wide" id="demoBtn" type="button">⚡ 내장 10초 데모 트랙 체험</button>
+          </div>
+
+          <div class="track-card" id="trackCard" hidden>
+            <span class="track-disc" aria-hidden="true"></span>
+            <div class="track-info">
+              <strong id="tcName">—</strong>
+              <small id="tcMeta">—</small>
+            </div>
+            <span class="badge" id="tcBadge">DEMO</span>
+          </div>
+          <div class="analysis-status" id="analysisStatus" hidden></div>
+
+          <div class="field-label" style="margin-top:12px"><span>커버 이미지 (선택)</span><output id="coverName">미업로드 · 절차적 배경</output></div>
+          <label class="drop" id="coverDrop" for="coverInput" tabindex="0">
+            <span class="drop-ico" aria-hidden="true">🖼️</span>
+            <strong>커버 이미지 선택 · 드래그&amp;드롭</strong>
+            <span>미업로드 시 절차적 그라디언트가 오디오에 반응합니다</span>
+          </label>
+          <input id="coverInput" type="file" accept="image/*">
+          <div class="row" style="margin-top:6px">
+            <button class="btn small" id="coverClear" type="button">커버 지우기</button>
+          </div>
+
+          <div class="field-label"><span>커버 줌 · Ken Burns (켄 번스)</span><output id="coverZoomVal">30</output></div>
+          <input id="coverZoom" type="range" min="0" max="100" value="30" aria-label="커버 줌">
+
+          <div class="field-label"><span>커버 블러</span><output id="coverBlurVal">0</output></div>
+          <input id="coverBlur" type="range" min="0" max="100" value="0" aria-label="커버 블러">
+
+          <div class="field-label"><span>커버 어둡기</span><output id="coverDarkenVal">45</output></div>
+          <input id="coverDarken" type="range" min="0" max="90" value="45" aria-label="커버 어둡기">
+
+          <div class="field-label"><span>곡 제목</span></div>
+          <input id="titleInput" type="text" maxlength="60" placeholder="예: Neon Pulse" autocomplete="off">
+
+          <div class="field-label"><span>아티스트명</span></div>
+          <input id="artistInput" type="text" maxlength="40" placeholder="예: BEAT FRAME" autocomplete="off">
+        </section>
+
+        <section class="panel" id="panelLyrics">
+          <h2 class="panel-title"><span class="num">02</span> 가사 <small>LRC · SRT · TEXT</small></h2>
+          <textarea id="lyricsInput" spellcheck="false" placeholder="[00:00.50]첫 번째 가사 줄&#10;[00:02.00]두 번째 가사 줄&#10;&#10;또는 SRT(00:00:01,000 --> 00:00:03,000) 또는 일반 텍스트를 붙여넣으세요. 비워 두면 BEAT FRAME 비주얼라이저 전용 모드로 자동 전환됩니다." aria-label="가사 입력"></textarea>
+          <div class="row" style="margin-top:6px">
+            <button class="btn small" id="lyricsClear" type="button">가사 비우기</button>
+            <span class="hint" style="margin:0">일반 텍스트는 곡 길이에 균등 배분</span>
+          </div>
+          <div class="lyrics-status beatframe" id="lyricsStatus">가사 없음 — BEAT FRAME 비주얼라이저 전용 모드로 자동 전환됩니다.</div>
+        </section>
+      </aside>
+
+      <!-- ────── CENTER: STAGE ────── -->
+      <section class="stage-col" aria-label="미리보기와 재생">
+        <div class="stage-head">
+          <div class="seg" id="ratioSeg" role="group" aria-label="화면 비율">
+            <button class="seg-btn" type="button" data-ratio="16x9" aria-pressed="true">16:9 롱폼</button>
+            <button class="seg-btn" type="button" data-ratio="9x16" aria-pressed="false">9:16 쇼츠</button>
+          </div>
+          <select id="resSelect" aria-label="출력 해상도">
+            <option value="hd">HD · 1280×720</option>
+            <option value="fhd">Full HD · 1920×1080</option>
+          </select>
+          <span class="spacer"></span>
+          <span class="badge teal" id="modeBadge">BEAT FRAME 모드</span>
+          <span class="badge" id="wcBadge">WebCodecs 확인 중</span>
+        </div>
+
+        <div class="stage-frame" id="stageFrame">
+          <canvas id="preview" width="960" height="540" aria-label="MV 미리보기 캔버스"></canvas>
+          <div class="stage-empty" id="stageEmpty">
+            <span class="se-ico" aria-hidden="true">🎧</span>
+            <strong>음원을 넣거나 내장 데모 트랙으로 바로 시작하세요</strong>
+            <span>10초 합성 비트·코드·멜로디가 준비되어 있어 클릭 한 번으로 비주얼라이저를 체험할 수 있습니다.</span>
+            <button class="btn primary small" id="demoBtn2" type="button">⚡ 데모 트랙 불러오기</button>
+          </div>
+        </div>
+
+        <div class="transport" aria-label="타임라인과 재생 바">
+          <button class="play-btn" id="playBtn" type="button" aria-label="재생">▶</button>
+          <span class="tmono" id="timeNow">0:00.0</span>
+          <input id="seekBar" type="range" min="0" max="1000" value="0" step="1" aria-label="재생 위치">
+          <span class="tmono" id="timeDur">0:00</span>
+          <canvas id="liveMeter" width="128" height="48" aria-label="실시간 스펙트럼 미터"></canvas>
+        </div>
+      </section>
+
+      <!-- ────── RIGHT DOCK: STYLE & EXPORT ────── -->
+      <aside class="dock dock-right" aria-label="스타일과 내보내기">
+        <section class="panel" id="panelViz">
+          <h2 class="panel-title"><span class="num">03</span> 비주얼라이저 <small>5 STYLES</small></h2>
+          <div class="chip-grid cols-2" id="vizChips">
+            <button class="chip" type="button" data-viz="ring" aria-pressed="true">원형 펄스 링<small>Circular Bass Ring</small></button>
+            <button class="chip" type="button" data-viz="bars" aria-pressed="false">미러 바 스펙트럼<small>Mirrored Bars</small></button>
+            <button class="chip" type="button" data-viz="wave" aria-pressed="false">시네마틱 웨이브폼<small>Smooth Wave</small></button>
+            <button class="chip" type="button" data-viz="rain" aria-pressed="false">보케·비 파티클<small>Rain / Bokeh</small></button>
+            <button class="chip" type="button" data-viz="ambient" aria-pressed="false">미니멀 앰비언트<small>Minimal Ambient</small></button>
+          </div>
+        </section>
+
+        <section class="panel" id="panelTheme">
+          <h2 class="panel-title"><span class="num">04</span> 컬러 테마 <small>5 PALETTES</small></h2>
+          <div class="swatch-grid" id="themeSwatches">
+            <button class="swatch" type="button" data-color="midnight" aria-pressed="true"><i style="background:linear-gradient(135deg,#0a1224,#f6c453)"></i>미드나잇 골드<small>#1</small></button>
+            <button class="swatch" type="button" data-color="neon" aria-pressed="false"><i style="background:linear-gradient(135deg,#04101f,#22d3ee 55%,#8b5cf6)"></i>네온 시안<small>#2</small></button>
+            <button class="swatch" type="button" data-color="rose" aria-pressed="false"><i style="background:linear-gradient(135deg,#2a0d1a,#fb7185 55%,#f59e0b)"></i>로즈 선셋<small>#3</small></button>
+            <button class="swatch" type="button" data-color="forest" aria-pressed="false"><i style="background:linear-gradient(135deg,#08160f,#34d399 55%,#fbbf24)"></i>포레스트 앰버<small>#4</small></button>
+            <button class="swatch" type="button" data-color="mono" aria-pressed="false"><i style="background:linear-gradient(135deg,#0a0a0a,#fafafa 55%,#a1a1aa)"></i>모노크롬 에디토리얼<small>#5</small></button>
+          </div>
+        </section>
+
+        <section class="panel" id="panelType">
+          <h2 class="panel-title"><span class="num">05</span> 가사 타이포그래피 <small>LYRICS</small></h2>
+          <div class="seg" id="lyricLayoutSeg" role="group" aria-label="가사 배치">
+            <button class="seg-btn" type="button" data-layout="center" aria-pressed="true">중앙 강조</button>
+            <button class="seg-btn" type="button" data-layout="bottom" aria-pressed="false">하단 자막</button>
+            <button class="seg-btn" type="button" data-layout="karaoke" aria-pressed="false">카라오케</button>
+          </div>
+          <div class="field-label"><span>글자 크기</span><output id="fontSizeVal">50</output></div>
+          <input id="fontSize" type="range" min="0" max="100" value="50" aria-label="글자 크기">
+          <div class="field-label"><span>그림자</span><output id="shadowAmtVal">60</output></div>
+          <input id="shadowAmt" type="range" min="0" max="100" value="60" aria-label="그림자">
+          <div class="field-label"><span>외곽선</span><output id="outlineAmtVal">2</output></div>
+          <input id="outlineAmt" type="range" min="0" max="10" value="2" aria-label="외곽선">
+        </section>
+
+        <section class="panel" id="panelExport">
+          <h2 class="panel-title"><span class="num">06</span> 영상 렌더링 · 저장 <small>EXPORT</small></h2>
+
+          <div class="field-label"><span>렌더 구간 (초)</span><span class="hint" style="margin:0" id="rangeFull">전체 곡</span></div>
+          <div class="row">
+            <input id="rangeStart" type="number" min="0" step="0.1" value="0" aria-label="렌더 시작 초">
+            <span style="color:var(--muted);font-size:.72rem">→</span>
+            <input id="rangeEnd" type="number" min="0" step="0.1" value="10" aria-label="렌더 종료 초">
+            <button class="btn small" id="rangeFullBtn" type="button">전체</button>
+          </div>
+          <div class="row" style="margin-top:6px;flex-wrap:wrap;gap:4px">
+            <button class="btn small len-chip" type="button" data-len="10">10초</button>
+            <button class="btn small len-chip" type="button" data-len="15">15초</button>
+            <button class="btn small len-chip" type="button" data-len="30">30초</button>
+            <button class="btn small len-chip" type="button" data-len="60">60초</button>
+          </div>
+
+          <div class="render-actions">
+            <button class="btn primary" id="renderBtn" type="button">🎬 WebM 영상 렌더링</button>
+            <button class="btn danger" id="cancelBtn" type="button" hidden>중단</button>
+          </div>
+
+          <div class="render-progress">
+            <div class="prog-track"><div class="prog-fill" id="renderFill"></div></div>
+            <div class="prog-meta">
+              <span id="renderPct">0%</span>
+              <span id="renderRemain">대기 중</span>
+            </div>
+            <div class="render-status" id="renderStatus">음원을 불러오면 구간을 정해 영상을 렌더링할 수 있습니다. 실시간 녹화 방식이라 곡 길이만큼 시간이 걸립니다.</div>
+          </div>
+
+          <div class="row" style="margin-top:8px">
+            <button class="btn wide" id="thumbBtn" type="button">🖼️ 현재 프레임 썸네일 PNG</button>
+          </div>
+
+          <div class="result-wrap" id="resultWrap" hidden>
+            <video id="resultVideo" controls playsinline preload="metadata" aria-label="렌더링된 영상 미리보기"></video>
+            <p class="result-meta" id="resultMeta"></p>
+            <a class="btn teal wide" id="downloadBtn" href="#" download="beatframe.webm">⬇ WebM 영상 다운로드</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ══════════════ GUIDE (STATIC) ══════════════ -->
+  <section class="static-sec wrap" id="guide" aria-label="사용법">
+    <div class="sec-head">
+      <span class="kicker">HOW TO USE · 초간단 3단계</span>
+      <h2>음원 넣기 → 스타일·가사 맞추기 → 영상 저장</h2>
+      <p>회원가입도, 설치도, 업로드도 없습니다. 모든 과정은 지금 쓰는 브라우저 안에서 끝납니다.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <span class="step-n">STEP 01</span>
+        <h3>음원 넣기</h3>
+        <p>MP3·WAV·M4A·OGG 음원을 드래그&amp;드롭하거나 파일 선택으로 불러옵니다. 음원이 없다면 <strong>내장 10초 데모 트랙</strong>을 눌러 바로 체험해 보세요. 커버 이미지와 곡 제목·아티스트명도 함께 넣을 수 있습니다.</p>
+      </article>
+      <article class="step">
+        <span class="step-n">STEP 02</span>
+        <h3>스타일·가사 맞추기</h3>
+        <p>16:9 롱폼과 9:16 쇼츠 비율을 고르고, 비주얼라이저 다섯 가지와 컬러 테마 다섯 가지를 바꿔 봅니다. 가사는 LRC·SRT·일반 텍스트를 붙여넣으면 자동으로 해석되고, 비워 두면 비주얼라이저 전용 모드가 됩니다.</p>
+      </article>
+      <article class="step">
+        <span class="step-n">STEP 03</span>
+        <h3>영상 저장</h3>
+        <p>렌더 구간(전체 또는 10·15·30·60초)을 정하고 <strong>WebM 영상 렌더링</strong>을 누르면 오디오가 포함된 영상이 만들어집니다. 앱 안의 플레이어에서 확인한 뒤 버튼 한 번으로 저장하고, 현재 프레임은 고해상도 PNG 썸네일로도 받을 수 있습니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════════════ CAUTIONS (STATIC) ══════════════ -->
+  <section class="static-sec wrap" id="cautions" aria-label="핵심 주의사항">
+    <div class="sec-head">
+      <span class="kicker">CAUTIONS · 핵심 주의사항</span>
+      <h2>쓰기 전에 꼭 확인하세요</h2>
+    </div>
+    <ul class="cautions">
+      <li><strong>100% 브라우저 로컬 처리 (업로드 0바이트)</strong>음원·커버·가사는 서버로 전송되지 않고 브라우저 메모리에서만 처리됩니다. 페이지를 닫거나 새로고침하면 불러온 내용이 사라지니 결과물은 먼저 저장하세요.</li>
+      <li><strong>긴 곡은 PC 권장 · 렌더 중 탭 유지</strong>렌더링은 실시간 녹화 방식이라 곡 길이만큼 시간이 걸립니다. 렌더 중 탭을 닫거나 백그라운드로 보내면 중단될 수 있으니 탭을 켜 두고, 3분 이상 곡은 PC 크롬·엣지를 권장합니다.</li>
+      <li><strong>출력 형식은 WebM</strong>MP4가 아닌 WebM(VP9·VP8 + Opus 오디오)으로 저장됩니다. 유튜브·쇼츠·릴스에는 대부분 그대로 업로드할 수 있으며, MP4가 꼭 필요하면 편집 앱에서 변환하세요.</li>
+      <li><strong>저작권 및 게시 책임은 이용자 본인</strong>입력한 음원·커버·가사의 저작권 확인, 결과물의 게시·상업적 이용 가능 여부, 플랫폼 약관 준수 책임은 이용자 본인에게 있습니다. 타인의 음원·이미지를 무단으로 사용하지 마세요.</li>
+    </ul>
+  </section>
+
+  <!-- ══════════════ FAQ (STATIC) ══════════════ -->
+  <section class="static-sec wrap" id="faq" aria-label="자주 묻는 질문">
+    <div class="sec-head">
+      <span class="kicker">FAQ · 자주 묻는 질문</span>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>음원·커버·가사 파일이 서버로 전송되나요?</summary>
+        <p>아니요. 음원 디코딩, FFT 스펙트럼 분석, 캔버스 합성, WebM 인코딩까지 모두 브라우저 안에서 실행됩니다. 음원·커버·가사는 서버로 업로드되지 않으며(업로드 0바이트), 페이지를 닫으면 메모리에서 사라집니다.</p>
+      </details>
+      <details>
+        <summary>결과 영상은 어떤 형식인가요? MP4로 저장할 수 있나요?</summary>
+        <p>브라우저 MediaRecorder로 만드는 WebM(video/webm, VP9·VP8 + Opus 오디오) 형식입니다. 유튜브·쇼츠·릴스 업로드와 최신 편집 앱에서 대부분 지원하며, MP4가 꼭 필요하면 편집 앱에서 변환해 주세요.</p>
+      </details>
+      <details>
+        <summary>정말 소리까지 들어간 영상이 만들어지나요?</summary>
+        <p>네. 캔버스 화면(canvas.captureStream)과 Web Audio의 MediaStreamDestination 오디오를 하나의 MediaStream으로 합쳐 MediaRecorder로 녹화하므로, 파형·가사·배경이 오디오에 맞춰 움직이고 실제 소리도 포함된 WebM 파일이 저장됩니다.</p>
+      </details>
+      <details>
+        <summary>렌더링은 왜 곡 길이만큼 걸리나요?</summary>
+        <p>현재 버전은 브라우저에서 실시간으로 녹화하는 방식이라 1분 곡은 약 1분이 걸립니다. 긴 곡은 PC에서 탭을 켜 둔 채 렌더링하는 것이 안정적이며, 렌더 구간을 10·15·30·60초로 줄여 쇼츠용 클립만 빠르게 만들 수 있습니다. WebCodecs 고속 인코딩은 향후 확장 예정입니다.</p>
+      </details>
+      <details>
+        <summary>16:9 롱폼과 9:16 쇼츠를 둘 다 만들 수 있나요?</summary>
+        <p>네. 비율을 16:9(1280×720 HD / 1920×1080 Full HD)와 9:16(720×1280 HD / 1080×1920 Full HD) 중에서 고르면 레이아웃과 비주얼라이저가 비율에 맞게 자동 재배치됩니다.</p>
+      </details>
+      <details>
+        <summary>가사는 어떤 형식으로 넣어야 하나요?</summary>
+        <p>LRC([00:12.34] 형식), SRT(00:00:01,000 --&gt; 00:00:03,500), 일반 텍스트를 자동으로 구분합니다. 타임스탬프가 없는 일반 텍스트는 곡 길이에 맞춰 균등 배분되고, 가사를 비워 두면 비주얼라이저 전용 BEAT FRAME 모드로 자동 전환됩니다.</p>
+      </details>
+      <details>
+        <summary>커버 이미지가 없어도 괜찮나요?</summary>
+        <p>네. 커버 이미지를 넣지 않으면 컬러 테마의 절차적 그라디언트 배경이 오디오 반응형으로 자동 생성됩니다. 커버를 올린 경우에도 줌(Ken Burns)·블러·어둡기로 분위기를 조절할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>만든 영상의 저작권과 게시 책임은 누구에게 있나요?</summary>
+        <p>이 도구는 브라우저 로컬 제작 도구이며, 입력한 음원·커버·가사와 결과물의 저작권 확인, 상업적 이용 가능 여부, 각 플랫폼 약관·저작권 정책 준수 및 게시에 대한 책임은 이용자 본인에게 있습니다. 타인의 음원·이미지를 무단으로 사용하지 마세요.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ══════════════ DISCLAIMER · SOURCES ══════════════ -->
+  <section class="tool-disclaimer wrap" id="tool-disclaimer" aria-label="면책 안내 및 공식 출처">
+    <h2>면책 안내 · 공식 출처</h2>
+    <p class="tool-disclaimer-main"><strong>이 도구는 비전문가가 제작한 브라우저 로컬 처리 참고용 MV·쇼츠 제작 도구입니다.</strong> 음원·커버·가사는 서버 없이 기기 안에서만 처리되며, 렌더링은 실시간 녹화 방식이라 렌더 중 탭을 닫으면 결과가 저장되지 않을 수 있으니 <strong>탭을 유지하고, 긴 곡은 PC에서 렌더링하세요.</strong> 출력물은 WebM 형식이며 일부 편집 앱·기기에서는 호환이 다를 수 있습니다. 입력한 음원·커버·가사의 저작권과 결과물의 게시·상업적 이용 가능 여부를 최종 확인하고 사용할 책임은 이용자 본인에게 있으며, <strong>저작권 침해·플랫폼 약관 위반에 대한 책임은 지지 않습니다.</strong></p>
+    <p class="tool-disclaimer-src"><strong>공식 출처</strong> — <a href="https://developer.mozilla.org/ko/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener">MDN Web Audio API</a> · <a href="https://developer.mozilla.org/ko/docs/Web/API/OfflineAudioContext" target="_blank" rel="noopener">MDN OfflineAudioContext</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder" target="_blank" rel="noopener">MDN MediaRecorder</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/captureStream" target="_blank" rel="noopener">MDN HTMLCanvasElement.captureStream</a> · <a href="https://developer.mozilla.org/ko/docs/Web/API/AnalyserNode" target="_blank" rel="noopener">MDN AnalyserNode</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioDestinationNode" target="_blank" rel="noopener">MDN MediaStreamAudioDestinationNode</a> · <a href="https://webaudio.github.io/web-audio-api/" target="_blank" rel="noopener">W3C Web Audio API 명세</a> · <a href="https://www.w3.org/TR/mediacapture-fromelement/" target="_blank" rel="noopener">W3C Media Capture from DOM Elements</a></p>
+    <p class="tool-disclaimer-note">음원·커버·가사는 서버로 전송되지 않으며(업로드 0바이트), 모든 처리는 이 브라우저 안에서만 이뤄집니다. 테마(다크/라이트) 설정만 이 브라우저의 localStorage에 저장됩니다.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">
+      <strong>면책 안내</strong> — 이 도구는 브라우저 로컬 처리 기반의 비전문가 제작 참고용 MV·쇼츠 스튜디오로, 전문 영상 편집·인코딩 소프트웨어를 대체하지 않습니다. 렌더 중에는 탭을 유지하고, 긴 곡은 PC에서 작업하세요. 입력한 음원·커버·가사와 결과물의 저작권 확인·게시 책임은 이용자 본인에게 있습니다.
+    </p>
+    <div class="meta">
+      <span>© 2026 BEAT FRAME — 오디오 반응형 MV·쇼츠 스튜디오 · 문의 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a> (수신 전용)</span>
+      <nav class="policy-nav" aria-label="전체 도구 모음 및 정책 안내">
+        <a href="https://yunhaer.com/" rel="noopener">전체 도구 모음</a><span class="sep">·</span>
+        <a href="https://yunhaer.com/about.html" rel="noopener">소개</a><span class="sep">·</span>
+        <a href="https://yunhaer.com/terms.html" rel="noopener">이용약관</a><span class="sep">·</span>
+        <a href="./privacy.html">개인정보처리방침</a><span class="sep">·</span>
+        <a href="https://yunhaer.com/disclaimer.html" rel="noopener">면책·법적 고지</a><span class="sep">·</span>
+        <a href="https://yunhaer.com/contact.html" rel="noopener">문의</a>
+      </nav>
+      <span>음원·커버·가사는 기기 안에서만 처리됩니다 · 업로드 0바이트 · API 키 불필요 · 무워터마크</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════
+   BEAT FRAME — 오디오 반응형 가사 MV · 쇼츠 스튜디오
+   100% 브라우저 로컬 · 외부 요청 0건
+   ═══════════════════════════════════════════════════════════════ */
+
+var $ = function(id){ return document.getElementById(id); };
+
+/* ─────────── helpers ─────────── */
+function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+function lerp(a, b, t){ return a + (b - a) * t; }
+function fmtClock(s){
+  if (!isFinite(s) || s < 0) s = 0;
+  var m = Math.floor(s / 60), sec = s - m * 60;
+  return m + ':' + (sec < 10 ? '0' : '') + sec.toFixed(1);
+}
+function fmtShort(s){
+  if (!isFinite(s) || s < 0) s = 0;
+  var m = Math.floor(s / 60), sec = Math.floor(s % 60);
+  return m + ':' + (sec < 10 ? '0' : '') + sec;
+}
+function safeName(name){
+  var s = String(name || 'beatframe').replace(/[\\/:*?"<>|\r\n\t]+/g, ' ').replace(/\s+/g, '_').replace(/^_+|_+$/g, '');
+  if (!s) s = 'beatframe';
+  return s.slice(0, 60);
+}
+function rnd(n){
+  var x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+function hexA(hex, a){
+  var h = String(hex).replace('#', '');
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  var n = parseInt(h, 16);
+  return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + clamp(a, 0, 1).toFixed(3) + ')';
+}
+function mixColor(a, b, t){
+  var pa = parseInt(a.replace('#', ''), 16), pb = parseInt(b.replace('#', ''), 16);
+  var r = Math.round(lerp((pa >> 16) & 255, (pb >> 16) & 255, t));
+  var g = Math.round(lerp((pa >> 8) & 255, (pb >> 8) & 255, t));
+  var bl = Math.round(lerp(pa & 255, pb & 255, t));
+  return '#' + ((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1);
+}
+function roundRect(ctx, x, y, w, h, r){
+  if (w < 0){ x += w; w = -w; }
+  if (h < 0){ y += h; h = -h; }
+  r = Math.min(r, w / 2, h / 2);
+  if (!(r > 0.01)) r = 0;
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+  ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+  ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
+  ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r);
+  ctx.closePath();
+}
+var toastTimer = 0;
+function toast(msg){
+  var el = $('toast'); if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 3200);
+}
+
+/* ─────────── constants ─────────── */
+var FPS = 30;
+var BANDS = 32;
+var FFT_N = 2048;
+var DECODE_SR = 48000;
+var FONT_STACK = '"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
+
+var COLORS = {
+  midnight: { name: '미드나잇 골드', bg: ['#070b16', '#111a2e', '#1d2942'], accent: '#f6c453', accent2: '#f59e0b', accent3: '#fde68a', text: '#ffffff', sub: '#d7def0' },
+  neon:     { name: '네온 시안',   bg: ['#040914', '#081a2c', '#0f2a45'], accent: '#22d3ee', accent2: '#8b5cf6', accent3: '#a5f3fc', text: '#ffffff', sub: '#cfe9ff' },
+  rose:     { name: '로즈 선셋',   bg: ['#1a0812', '#34101f', '#4c1a26'], accent: '#fb7185', accent2: '#f59e0b', accent3: '#fecdd3', text: '#ffffff', sub: '#ffe4e6' },
+  forest:   { name: '포레스트 앰버', bg: ['#06120d', '#0c2318', '#153524'], accent: '#fbbf24', accent2: '#34d399', accent3: '#fde68a', text: '#ffffff', sub: '#d9f7e7' },
+  mono:     { name: '모노크롬 에디토리얼', bg: ['#09090b', '#18181b', '#27272a'], accent: '#fafafa', accent2: '#a1a1aa', accent3: '#e4e4e7', text: '#ffffff', sub: '#d4d4d8' }
+};
+
+/* ─────────── state ─────────── */
+var state = {
+  theme: 'dark', ratio: '16x9', quality: 'hd',
+  viz: 'ring', colorTheme: 'midnight',
+  lyricLayout: 'center', fontScale: 50, shadowAmt: 60, outlineAmt: 2,
+  coverZoom: 30, coverBlur: 0, coverDarken: 45,
+  title: '', artist: '', titleTouched: false, artistTouched: false,
+  loaded: false, isDemo: false, trackName: '', duration: 0, sampleRate: 0, channels: 0,
+  playing: false, position: 0,
+  analyzing: false, analysisDone: false, frames: 0,
+  lyricsRaw: '', lyricFormat: 'none', lyrics: [], beatframeMode: true,
+  hasCover: false,
+  renderState: 'idle', renderProgress: 0, renderElapsed: 0, renderRemain: 0,
+  renderOutputSize: 0, renderMime: '', renderFilename: '', renderError: '', renderUrl: '',
+  thumbFilename: '', thumbSize: 0,
+  webcodecs: (typeof window.VideoEncoder !== 'undefined' && typeof window.AudioEncoder !== 'undefined')
+};
+
+/* ─────────── audio engine vars ─────────── */
+var actx = null, audioBuffer = null, analysis = null, analysisToken = 0;
+var srcNode = null, gainNode = null, analyserNode = null, analyserData = null, liveRaw = new Float32Array(BANDS);
+var startedAt = 0, srcOffset = 0;
+var coverImage = null, coverURL = null;
+var liveBands = new Float32Array(BANDS);
+var liveData = { bass: 0, mid: 0, high: 0, level: 0, beat: 0, fresh: false };
+var liveBeat = 0, lastLiveBass = 0, lastFluxMs = 0;
+var idleBands = new Float32Array(BANDS);
+
+function ensureCtx(){
+  if (!actx){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    actx = new AC();
+  }
+  if (actx.state === 'suspended'){ try { actx.resume(); } catch(e){} }
+  return actx;
+}
+
+/* ─────────── FFT (radix-2 iterative) ─────────── */
+function makeFFT(N){
+  var levels = Math.round(Math.log(N) / Math.LN2);
+  var rev = new Uint32Array(N);
+  for (var i = 0; i < N; i++){
+    var x = i, r = 0;
+    for (var j = 0; j < levels; j++){ r = (r << 1) | (x & 1); x >>= 1; }
+    rev[i] = r;
+  }
+  var cosT = new Float32Array(N / 2), sinT = new Float32Array(N / 2);
+  for (i = 0; i < N / 2; i++){
+    cosT[i] = Math.cos(-2 * Math.PI * i / N);
+    sinT[i] = Math.sin(-2 * Math.PI * i / N);
+  }
+  return function(re, im){
+    var k, j2, t;
+    for (k = 0; k < N; k++){
+      j2 = rev[k];
+      if (j2 > k){ t = re[k]; re[k] = re[j2]; re[j2] = t; t = im[k]; im[k] = im[j2]; im[j2] = t; }
+    }
+    for (var size = 2; size <= N; size <<= 1){
+      var half = size >> 1, step = N / size;
+      for (var base = 0; base < N; base += size){
+        for (var m = 0, tw = 0; m < half; m++, tw += step){
+          var a = base + m, b = a + half;
+          var tr = re[b] * cosT[tw] - im[b] * sinT[tw];
+          var ti = re[b] * sinT[tw] + im[b] * cosT[tw];
+          re[b] = re[a] - tr; im[b] = im[a] - ti;
+          re[a] += tr; im[a] += ti;
+        }
+      }
+    }
+  };
+}
+var fft = makeFFT(FFT_N);
+var hann = new Float32Array(FFT_N);
+for (var hn = 0; hn < FFT_N; hn++) hann[hn] = 0.5 - 0.5 * Math.cos(2 * Math.PI * hn / (FFT_N - 1));
+var bandEdges = new Float32Array(BANDS + 1);
+for (var be = 0; be <= BANDS; be++) bandEdges[be] = 40 * Math.pow(16000 / 40, be / BANDS);
+
+/* ─────────── built-in 10s demo track (synthesized) ─────────── */
+function buildDemoBuffer(){
+  var sr = DECODE_SR;
+  var dur = 10.0;
+  var len = Math.round(sr * dur);
+  var buf = new AudioBuffer({ length: len, numberOfChannels: 2, sampleRate: sr });
+  var L = buf.getChannelData(0), R = buf.getChannelData(1);
+  var i, n, start, t, s, ph, v, prev;
+  var seed = 1234567;
+  function noise(){
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return (seed / 4294967296) * 2 - 1;
+  }
+  // ── kick: every beat (120 BPM = 0.5s) ──
+  for (var b = 0; b < 20; b++){
+    start = Math.round(b * 0.5 * sr); n = Math.round(0.26 * sr);
+    for (i = 0; i < n && start + i < len; i++){
+      t = i / sr;
+      ph = 2 * Math.PI * (44 * t + 118 * (1 - Math.exp(-t * 30)) / 30);
+      s = Math.sin(ph) * Math.exp(-t * 12) * 0.95;
+      // click transient
+      if (t < 0.008) s += Math.sin(2 * Math.PI * 1800 * t) * (1 - t / 0.008) * 0.25;
+      L[start + i] += s; R[start + i] += s;
+    }
+  }
+  // ── snare / clap on beats 2 & 4 ──
+  for (b = 0; b < 20; b++){
+    if (b % 4 !== 1 && b % 4 !== 3) continue;
+    start = Math.round(b * 0.5 * sr); n = Math.round(0.20 * sr); prev = 0;
+    for (i = 0; i < n && start + i < len; i++){
+      t = i / sr;
+      var nz = noise();
+      var hp = nz - prev * 0.86; prev = nz;
+      s = hp * Math.exp(-t * 28) * 0.30 + Math.sin(2 * Math.PI * 190 * t) * Math.exp(-t * 36) * 0.16;
+      L[start + i] += s * 0.95; R[start + i] += s * 1.0;
+    }
+  }
+  // ── hi-hat: 8th notes ──
+  for (var h = 0; h < 40; h++){
+    start = Math.round(h * 0.25 * sr); n = Math.round(0.07 * sr); prev = 0;
+    var amp = (h % 2 === 0) ? 0.085 : 0.055;
+    for (i = 0; i < n && start + i < len; i++){
+      t = i / sr; nz = noise(); hp = nz - prev * 0.92; prev = nz;
+      s = hp * Math.exp(-t * 90) * amp;
+      L[start + i] += s * 0.9; R[start + i] += s * 1.1;
+    }
+  }
+  // ── chords: Am – F – C – G (2.5s each) ──
+  var chords = [
+    [110.00, 220.00, 261.63, 329.63],
+    [87.31, 174.61, 220.00, 261.63],
+    [130.81, 196.00, 261.63, 329.63],
+    [98.00, 196.00, 246.94, 293.66]
+  ];
+  for (var c = 0; c < 4; c++){
+    start = Math.round(c * 2.5 * sr); n = Math.round(2.5 * sr);
+    for (i = 0; i < n && start + i < len; i++){
+      t = i / sr;
+      var env = Math.min(1, t / 0.25) * Math.min(1, (2.5 - t) / 0.35);
+      s = 0;
+      for (var k = 0; k < chords[c].length; k++){
+        var f = chords[c][k];
+        s += Math.sin(2 * Math.PI * f * t) * 0.070;
+        s += Math.sin(2 * Math.PI * f * 2 * t + 0.4) * 0.022;
+        s += Math.sin(2 * Math.PI * f * 0.5 * t) * 0.030;
+      }
+      s *= env * (0.88 + 0.12 * Math.sin(2 * Math.PI * 0.4 * t));
+      L[start + i] += s * 0.95; R[start + i] += s * 1.05;
+    }
+  }
+  // ── melody: 8th-note pentatonic pluck ──
+  var scale = [440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 659.25, 587.33, 523.25, 659.25, 783.99, 1046.50];
+  var seq = [0, 2, 4, 2, 3, 5, 4, 2, 1, 3, 5, 4, 2, 0, 3, 4, 5, 6, 5, 4, 2, 3, 4, 6, 5, 4, 3, 2, 1, 3, 5, 4, 2, 3, 5, 7, 6, 4, 3, 2];
+  for (var m = 0; m < 40; m++){
+    var fq = scale[seq[m] % scale.length] * 2;
+    start = Math.round(m * 0.25 * sr); n = Math.round(0.34 * sr);
+    for (i = 0; i < n && start + i < len; i++){
+      t = i / sr;
+      ph = Math.sin(2 * Math.PI * fq * t) + 0.35 * Math.sin(4 * Math.PI * fq * t) + 0.12 * Math.sin(6 * Math.PI * fq * t);
+      var envm = (1 - Math.exp(-t * 500)) * Math.exp(-t * 8.5);
+      s = ph * envm * 0.115;
+      var pan = (m % 2 === 0) ? 0.85 : 1.15;
+      L[start + i] += s * pan; R[start + i] += s * (2 - pan);
+    }
+  }
+  // normalize to peak 0.9
+  var peak = 0.0001;
+  for (i = 0; i < len; i++){
+    v = Math.abs(L[i]); if (v > peak) peak = v;
+    v = Math.abs(R[i]); if (v > peak) peak = v;
+  }
+  var g = 0.9 / peak;
+  for (i = 0; i < len; i++){ L[i] *= g; R[i] *= g; }
+  return buf;
+}
+
+/* ─────────── offline FFT analysis (precomputed spectrum) ─────────── */
+function updateAnalysisProgress(done, total){
+  var el = $('analysisStatus');
+  if (el) el.textContent = 'FFT 스펙트럼 분석 중… ' + Math.round(done / total * 100) + '%';
+}
+async function analyzeBuffer(buffer){
+  var token = ++analysisToken;
+  state.analyzing = true; state.analysisDone = false; state.frames = 0;
+  analysis = null;
+  var sr = buffer.sampleRate, dur = buffer.duration;
+  var nCh = buffer.numberOfChannels;
+  var ch0 = buffer.getChannelData(0), ch1 = nCh > 1 ? buffer.getChannelData(1) : null;
+  var mono = new Float32Array(buffer.length);
+  var i, b, f, j, k;
+  if (ch1){ for (i = 0; i < mono.length; i++) mono[i] = (ch0[i] + ch1[i]) * 0.5; }
+  else { mono.set(ch0); }
+  var nFrames = Math.max(1, Math.ceil(dur * FPS));
+  var rawBands = new Float32Array(nFrames * BANDS);
+  var levels = new Float32Array(nFrames);
+  var bassRaw = new Float32Array(nFrames);
+  var re = new Float32Array(FFT_N), im = new Float32Array(FFT_N);
+  var binHz = sr / FFT_N;
+  var b0 = new Int32Array(BANDS), b1 = new Int32Array(BANDS);
+  for (b = 0; b < BANDS; b++){
+    var lo = Math.floor(bandEdges[b] / binHz), hi = Math.floor(bandEdges[b + 1] / binHz);
+    if (hi <= lo) hi = lo + 1;
+    b0[b] = clamp(lo, 1, FFT_N / 2 - 2);
+    b1[b] = clamp(hi, b0[b] + 1, FFT_N / 2);
+  }
+  var globalMax = 1e-9, levelMax = 1e-9, pos, sum, v, acc, bs;
+  var CHUNK = 150;
+  for (f = 0; f < nFrames; f++){
+    pos = Math.round(f * sr / FPS) - (FFT_N >> 1);
+    sum = 0;
+    for (j = 0; j < FFT_N; j++){
+      k = pos + j;
+      v = (k >= 0 && k < mono.length) ? mono[k] : 0;
+      re[j] = v * hann[j]; im[j] = 0; sum += v * v;
+    }
+    levels[f] = Math.sqrt(sum / FFT_N);
+    if (levels[f] > levelMax) levelMax = levels[f];
+    fft(re, im);
+    bs = 0;
+    for (b = 0; b < BANDS; b++){
+      acc = 0;
+      for (k = b0[b]; k < b1[b]; k++) acc += re[k] * re[k] + im[k] * im[k];
+      v = Math.sqrt(acc) / (FFT_N * 0.5);
+      rawBands[f * BANDS + b] = v;
+      if (v > globalMax) globalMax = v;
+      if (b < 8) bs += v;
+    }
+    bassRaw[f] = bs / 8;
+    if ((f % CHUNK) === CHUNK - 1){
+      updateAnalysisProgress(f + 1, nFrames);
+      await new Promise(function(res){ setTimeout(res, 0); });
+      if (token !== analysisToken) return;
+    }
+  }
+  // beat / onset detection on bass flux + normalize
+  var fluxHist = new Float32Array(nFrames);
+  for (f = 1; f < nFrames; f++) fluxHist[f] = Math.max(0, bassRaw[f] - bassRaw[f - 1]);
+  var frames = new Array(nFrames);
+  var pulse = 0, lastBeat = -99, beatCount = 0;
+  for (f = 0; f < nFrames; f++){
+    var bandsN = new Float32Array(BANDS);
+    var bass = 0, mid = 0, high = 0;
+    for (b = 0; b < BANDS; b++){
+      bandsN[b] = Math.pow(Math.min(1, rawBands[f * BANDS + b] / globalMax), 0.62);
+      if (b < 8) bass += bandsN[b];
+      else if (b < 20) mid += bandsN[b];
+      else high += bandsN[b];
+    }
+    bass /= 8; mid /= 12; high /= 12;
+    var lvl = Math.pow(Math.min(1, levels[f] / levelMax), 0.7);
+    var a0 = Math.max(0, f - 18), a1 = Math.min(nFrames - 1, f + 18), favg = 0, cnt = 0;
+    for (j = a0; j <= a1; j++){ favg += fluxHist[j]; cnt++; }
+    favg /= cnt;
+    var isBeat = fluxHist[f] > favg * 1.5 + globalMax * 0.015 && (f - lastBeat) >= 4;
+    if (isBeat){ pulse = 1.0; lastBeat = f; beatCount++; }
+    else { pulse *= 0.86; }
+    frames[f] = { bands: bandsN, bass: bass, mid: mid, high: high, level: lvl, beat: pulse };
+  }
+  if (token !== analysisToken) return;
+  analysis = { frames: frames, fps: FPS, nFrames: nFrames, duration: dur, beats: beatCount };
+  state.analyzing = false; state.analysisDone = true; state.frames = nFrames;
+  var el = $('analysisStatus');
+  if (el){
+    el.className = 'analysis-status done';
+    el.textContent = 'FFT 분석 완료 · ' + nFrames + '프레임 · 비트 ' + beatCount + '개';
+  }
+}
+
+/* ─────────── audio loading ─────────── */
+function stopSource(){
+  if (srcNode){
+    try { srcNode.onended = null; } catch(e){}
+    try { srcNode.stop(); } catch(e){}
+    try { srcNode.disconnect(); } catch(e){}
+    srcNode = null;
+  }
+}
+function pausePlayback(){
+  if (!state.playing) return;
+  state.position = currentPosition();
+  state.playing = false;
+  liveData.fresh = false;
+  stopSource();
+  syncTransport();
+  var tc = $('trackCard'); if (tc) tc.classList.remove('spinning');
+}
+function currentPosition(){
+  if (state.playing && actx) return clamp(srcOffset + (actx.currentTime - startedAt), 0, state.duration || 0);
+  return state.position;
+}
+function startPlayback(from){
+  if (!audioBuffer) return;
+  var ctx = ensureCtx();
+  stopSource();
+  srcNode = ctx.createBufferSource();
+  srcNode.buffer = audioBuffer;
+  if (!gainNode){
+    gainNode = ctx.createGain(); gainNode.gain.value = 0.9;
+    analyserNode = ctx.createAnalyser();
+    analyserNode.fftSize = 2048;
+    analyserNode.smoothingTimeConstant = 0.72;
+    analyserNode.minDecibels = -85;
+    analyserNode.maxDecibels = -15;
+  }
+  srcNode.connect(gainNode); gainNode.connect(analyserNode); analyserNode.connect(ctx.destination);
+  analyserData = new Uint8Array(analyserNode.frequencyBinCount);
+  srcNode.onended = function(){
+    if (state.playing && audioBuffer === srcNode.buffer){
+      state.playing = false; state.position = state.duration; liveData.fresh = false;
+      syncTransport();
+      var tc = $('trackCard'); if (tc) tc.classList.remove('spinning');
+    }
+  };
+  var offset = clamp(from, 0, Math.max(0, state.duration - 0.02));
+  var t0 = ctx.currentTime + 0.02;
+  srcNode.start(t0, offset);
+  srcOffset = offset; startedAt = t0;
+  state.playing = true; state.position = offset;
+  lastLiveBass = 0; liveBeat = 0;
+  var tc = $('trackCard'); if (tc) tc.classList.add('spinning');
+  syncTransport();
+}
+function togglePlay(){
+  if (!audioBuffer){ toast('먼저 음원을 넣거나 내장 데모 트랙을 불러오세요'); return; }
+  if (state.playing){ pausePlayback(); }
+  else {
+    if (state.position >= state.duration - 0.05) state.position = 0;
+    startPlayback(state.position);
+  }
+}
+function seekTo(t){
+  t = clamp(t, 0, state.duration || 0);
+  state.position = t;
+  if (state.playing) startPlayback(t);
+  syncTransport();
+}
+
+async function loadAudioBuffer(buffer, name, isDemo){
+  pausePlayback();
+  stopSource();
+  audioBuffer = buffer;
+  state.loaded = true; state.isDemo = !!isDemo; state.trackName = name;
+  state.duration = buffer.duration; state.sampleRate = buffer.sampleRate; state.channels = buffer.numberOfChannels;
+  state.position = 0; state.playing = false;
+  state.analysisDone = false; state.frames = 0; state.analyzing = true;
+  if (isDemo){
+    if (!state.titleTouched){ state.title = 'Neon Pulse'; $('titleInput').value = state.title; }
+    if (!state.artistTouched){ state.artist = 'BEAT FRAME DEMO'; $('artistInput').value = state.artist; }
+  } else if (!state.titleTouched && name){
+    state.title = name.replace(/\.[^.]+$/, ''); $('titleInput').value = state.title;
+  }
+  $('stageEmpty').hidden = true;
+  $('trackCard').hidden = false;
+  $('tcName').textContent = name;
+  $('tcMeta').textContent = fmtShort(state.duration) + ' · ' + (state.sampleRate / 1000).toFixed(1) + 'kHz · ' + (state.channels > 1 ? '스테레오' : '모노');
+  $('tcBadge').textContent = isDemo ? 'DEMO' : 'LOCAL';
+  $('tcBadge').className = 'badge ' + (isDemo ? 'teal' : 'on');
+  $('analysisStatus').hidden = false;
+  $('analysisStatus').className = 'analysis-status';
+  $('analysisStatus').textContent = 'FFT 스펙트럼 분석 준비 중…';
+  $('rangeStart').value = '0';
+  $('rangeEnd').value = state.duration.toFixed(1);
+  $('rangeFull').textContent = '전체 곡 ' + fmtShort(state.duration);
+  reparseLyrics();
+  syncTransport();
+  updateRenderUI();
+  await analyzeBuffer(buffer);
+  if (audioBuffer !== buffer) return;
+  seekTo(0);
+  updateRenderUI();
+}
+
+async function handleAudioFile(file){
+  if (!file) return;
+  if (file.size > 150 * 1024 * 1024){ toast('파일이 너무 큽니다. 150MB 이하 음원을 사용하세요.'); return; }
+  toast('음원을 디코딩하는 중…');
+  try {
+    var ab = await file.arrayBuffer();
+    var octx = new OfflineAudioContext(2, 4800, DECODE_SR);
+    var buf = await octx.decodeAudioData(ab.slice(0));
+    await loadAudioBuffer(buf, file.name, false);
+    toast('음원을 불러왔습니다 · ' + fmtShort(buf.duration) + ' (' + file.name + ')');
+  } catch(err){
+    toast('이 파일은 디코딩할 수 없습니다. MP3·WAV·M4A·OGG 음원인지 확인하세요.');
+    if (window.console) console.warn('[BEAT FRAME] decode failed', err);
+  }
+}
+
+async function loadDemo(){
+  try {
+    ensureCtx();
+    toast('내장 데모 트랙을 합성하는 중…');
+    var buf = buildDemoBuffer();
+    await loadAudioBuffer(buf, '내장 데모 트랙 (10초 합성)', true);
+    toast('내장 데모 트랙 준비 완료 · ▶ 재생을 눌러 비주얼라이저를 체험하세요');
+  } catch(err){
+    toast('데모 트랙을 만들 수 없습니다: ' + (err && err.message ? err.message : err));
+  }
+}
+
+/* ─────────── cover image ─────────── */
+function handleCoverFile(file){
+  if (!file || !/^image\//.test(file.type || '')){ toast('이미지 파일을 선택하세요 (JPG·PNG·WebP 등)'); return; }
+  if (coverURL){ try { URL.revokeObjectURL(coverURL); } catch(e){} coverURL = null; }
+  var url = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function(){
+    coverImage = img; coverURL = url; state.hasCover = true;
+    $('coverName').textContent = file.name.length > 22 ? file.name.slice(0, 20) + '…' : file.name;
+    toast('커버 이미지를 불러왔습니다 (' + img.naturalWidth + '×' + img.naturalHeight + ')');
+  };
+  img.onerror = function(){
+    try { URL.revokeObjectURL(url); } catch(e){}
+    toast('이미지를 불러올 수 없습니다. 다른 이미지 파일을 시도하세요.');
+  };
+  img.src = url;
+}
+function clearCover(){
+  if (coverURL){ try { URL.revokeObjectURL(coverURL); } catch(e){} coverURL = null; }
+  coverImage = null; state.hasCover = false;
+  $('coverInput').value = '';
+  $('coverName').textContent = '미업로드 · 절차적 배경';
+}
+
+/* ─────────── lyrics parsing ─────────── */
+function parseSRT(src){
+  var blocks = src.split(/\n\s*\n/);
+  var out = [];
+  var re = /(\d{1,2}):(\d{2}):(\d{2})[,.](\d{1,3})\s*-->\s*(\d{1,2}):(\d{2}):(\d{2})[,.](\d{1,3})/;
+  for (var i = 0; i < blocks.length; i++){
+    var bl = blocks[i].trim(); if (!bl) continue;
+    var ls = bl.split('\n');
+    var ti = -1, m = null;
+    for (var j = 0; j < ls.length; j++){ m = ls[j].match(re); if (m){ ti = j; break; } }
+    if (!m) continue;
+    var st = (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) + (+(m[4] + '000').slice(0, 3)) / 1000;
+    var en = (+m[5]) * 3600 + (+m[6]) * 60 + (+m[7]) + (+(m[8] + '000').slice(0, 3)) / 1000;
+    var txt = ls.slice(ti + 1).join(' ').replace(/<[^>]+>/g, '').trim();
+    if (!txt) continue;
+    if (en <= st) en = st + 0.6;
+    out.push({ start: Math.max(0, st), end: en, text: txt });
+  }
+  out.sort(function(a, b){ return a.start - b.start; });
+  return out;
+}
+function parseLRC(src, duration){
+  var ls = src.split('\n'); var out = [];
+  var re = /\[(\d{1,3}):(\d{2})(?:[.,:](\d{1,3}))?\]/g;
+  for (var i = 0; i < ls.length; i++){
+    var line = ls[i]; var times = []; var m;
+    re.lastIndex = 0;
+    while ((m = re.exec(line)) !== null){
+      var sec = (+m[1]) * 60 + (+m[2]) + (m[3] ? (+(m[3] + '000').slice(0, 3)) / 1000 : 0);
+      times.push(sec);
+    }
+    if (!times.length) continue;
+    var txt = line.replace(re, '').replace(/<[^>]+>/g, '').trim();
+    if (!txt) continue;
+    for (var k = 0; k < times.length; k++) out.push({ start: times[k], end: 0, text: txt });
+  }
+  out.sort(function(a, b){ return a.start - b.start; });
+  for (var n = 0; n < out.length; n++){
+    var nxt = n + 1 < out.length ? out[n + 1].start : 0;
+    var end = (nxt && nxt > out[n].start + 0.05) ? nxt : out[n].start + 4;
+    if (duration > 0) end = Math.min(end, duration);
+    if (end <= out[n].start + 0.05) end = out[n].start + 0.4;
+    out[n].end = end;
+  }
+  return out;
+}
+function parsePlain(src, duration){
+  var ls = src.split('\n').map(function(s){ return s.trim(); }).filter(function(s){ return s.length > 0; });
+  if (!ls.length) return [];
+  var dur = duration > 0 ? duration : 60;
+  var step = dur / ls.length;
+  var out = [];
+  for (var i = 0; i < ls.length; i++) out.push({ start: i * step, end: (i + 1) * step, text: ls[i] });
+  return out;
+}
+function finalizeLines(lines, duration){
+  var out = [];
+  for (var i = 0; i < lines.length; i++){
+    var ln = lines[i];
+    if (!ln || !ln.text) continue;
+    var st = Math.max(0, ln.start), en = Math.max(st + 0.1, ln.end);
+    if (duration > 0){
+      if (st >= duration - 0.03) continue;
+      if (en > duration) en = duration;
+      if (en <= st + 0.02) en = Math.min(duration, st + 0.1);
+    }
+    out.push({ start: st, end: en, text: ln.text });
+  }
+  return out;
+}
+function parseLyrics(text, duration){
+  var src = String(text || '').replace(/\r/g, '').trim();
+  if (!src) return { format: 'none', lines: [] };
+  var lines;
+  if (/-->/.test(src)){
+    lines = finalizeLines(parseSRT(src), duration);
+    if (lines.length) return { format: 'srt', lines: lines };
+  }
+  if (/\[\d{1,3}:\d{2}(?:[.,:]\d{1,3})?\]/.test(src)){
+    lines = finalizeLines(parseLRC(src, duration), duration);
+    if (lines.length) return { format: 'lrc', lines: lines };
+  }
+  lines = finalizeLines(parsePlain(src, duration), duration);
+  return { format: lines.length ? 'text' : 'none', lines: lines };
+}
+function reparseLyrics(){
+  var text = state.lyricsRaw || '';
+  var dur = state.duration > 0 ? state.duration : 60;
+  var res = parseLyrics(text, dur);
+  state.lyricFormat = res.format;
+  state.lyrics = res.lines;
+  state.beatframeMode = res.lines.length === 0;
+  var el = $('lyricsStatus');
+  if (el){
+    if (!text.trim()){
+      el.className = 'lyrics-status beatframe';
+      el.textContent = '가사 없음 — BEAT FRAME 비주얼라이저 전용 모드로 자동 전환됩니다.';
+    } else if (res.format === 'lrc'){
+      el.className = 'lyrics-status ok';
+      el.textContent = 'LRC 감지 · ' + res.lines.length + '줄 타임스탬프 적용';
+    } else if (res.format === 'srt'){
+      el.className = 'lyrics-status ok';
+      el.textContent = 'SRT 감지 · ' + res.lines.length + '줄 구간 적용';
+    } else if (res.lines.length){
+      el.className = 'lyrics-status ok';
+      el.textContent = '일반 텍스트 · ' + res.lines.length + '줄' + (state.duration > 0 ? ' 균등 배분(' + fmtShort(dur) + ' 기준)' : ' (음원을 불러오면 곡 길이에 맞춰 재배분)');
+    } else {
+      el.className = 'lyrics-status';
+      el.textContent = '해석 가능한 가사 줄이 없습니다.';
+    }
+  }
+  updateModeBadge();
+}
+function lyricsAt(t){
+  var lines = state.lyrics;
+  if (!lines.length) return { cur: null, idx: -1, prev: null, next: null };
+  var i, idx = -1;
+  for (i = 0; i < lines.length; i++){
+    if (t >= lines[i].start && t < lines[i].end){ idx = i; break; }
+  }
+  if (idx >= 0) return { cur: lines[idx], idx: idx, prev: lines[idx - 1] || null, next: lines[idx + 1] || null };
+  var next = null, prev = null;
+  for (i = 0; i < lines.length; i++){
+    if (lines[i].start > t){ next = lines[i]; break; }
+    prev = lines[i];
+  }
+  return { cur: null, idx: -1, prev: prev, next: next };
+}
+/* ─────────── frame data ─────────── */
+function idleFrame(t){
+  for (var b = 0; b < BANDS; b++){
+    var v = 0.20 + 0.15 * Math.sin(t * 1.25 + b * 0.45) + 0.08 * Math.sin(t * 0.7 + b * 1.31);
+    idleBands[b] = clamp(v, 0.03, 0.55);
+  }
+  var bp = (t % 1);
+  return { bands: idleBands, bass: 0.30 + 0.12 * Math.sin(t * 1.7), mid: 0.25, high: 0.17, level: 0.32, beat: bp < 0.14 ? (1 - bp / 0.14) : 0.2 };
+}
+function frameAtTime(t){
+  if (analysis && analysis.nFrames > 0){
+    var idx = clamp(Math.floor(t * FPS), 0, analysis.nFrames - 1);
+    var f = analysis.frames[idx];
+    return { bands: f.bands, bass: f.bass, mid: f.mid, high: f.high, level: f.level, beat: f.beat };
+  }
+  return idleFrame(t);
+}
+function getPreviewFrame(t){
+  var pre = null;
+  if (analysis && analysis.nFrames > 0){
+    var idx = clamp(Math.floor(t * FPS), 0, analysis.nFrames - 1);
+    pre = analysis.frames[idx];
+  }
+  if (state.playing && liveData.fresh){
+    return { bands: liveBands, bass: liveData.bass, mid: liveData.mid, high: liveData.high, level: liveData.level,
+      beat: Math.max(liveData.beat, pre ? pre.beat : 0) };
+  }
+  if (pre) return { bands: pre.bands, bass: pre.bass, mid: pre.mid, high: pre.high, level: pre.level, beat: pre.beat };
+  return idleFrame(t);
+}
+function readLiveAnalysis(){
+  if (!analyserNode || !analyserData || !actx) return;
+  analyserNode.getByteFrequencyData(analyserData);
+  var sr = actx.sampleRate, N = analyserNode.fftSize, binHz = sr / N;
+  var len = analyserData.length, b, i;
+  for (b = 0; b < BANDS; b++){
+    var lo = Math.floor(bandEdges[b] / binHz), hi = Math.floor(bandEdges[b + 1] / binHz);
+    if (hi <= lo) hi = lo + 1;
+    var acc = 0, cnt = 0;
+    for (i = lo; i < hi && i < len; i++){ acc += analyserData[i]; cnt++; }
+    var v = cnt ? (acc / cnt) / 255 : 0;
+    liveBands[b] = Math.pow(v, 1.5);
+  }
+  var bass = 0, mid = 0, high = 0;
+  for (b = 0; b < 8; b++) bass += liveBands[b];
+  for (b = 8; b < 20; b++) mid += liveBands[b];
+  for (b = 20; b < 32; b++) high += liveBands[b];
+  bass /= 8; mid /= 12; high /= 12;
+  var flux = bass - lastLiveBass;
+  if (flux > 0.05 && performance.now() - lastFluxMs > 130){ liveBeat = 1; lastFluxMs = performance.now(); }
+  else liveBeat *= 0.86;
+  lastLiveBass = bass;
+  liveData.bass = bass; liveData.mid = mid; liveData.high = high;
+  liveData.level = clamp(bass * 0.5 + mid * 0.35 + high * 0.15, 0, 1);
+  liveData.beat = liveBeat; liveData.fresh = true;
+}
+
+/* ─────────── canvas text helpers ─────────── */
+function measureSpaced(ctx, text, sp){
+  var w = 0;
+  for (var i = 0; i < text.length; i++) w += ctx.measureText(text[i]).width + sp;
+  return w - (text.length ? sp : 0);
+}
+function drawSpaced(ctx, text, x, y, sp, align){
+  var total = measureSpaced(ctx, text, sp);
+  var cx = align === 'center' ? x - total / 2 : x;
+  var prevAlign = ctx.textAlign;
+  ctx.textAlign = 'left';
+  for (var i = 0; i < text.length; i++){
+    ctx.fillText(text[i], cx, y);
+    cx += ctx.measureText(text[i]).width + sp;
+  }
+  ctx.textAlign = prevAlign;
+}
+function drawSpacedFit(ctx, text, x, y, fs, spRatio, align, maxW){
+  ctx.font = '800 ' + fs.toFixed(1) + 'px ' + FONT_STACK;
+  var sp = fs * spRatio;
+  var total = measureSpaced(ctx, text, sp);
+  if (total > maxW && total > 0){
+    fs = Math.max(8, fs * maxW / total);
+    ctx.font = '800 ' + fs.toFixed(1) + 'px ' + FONT_STACK;
+    sp = fs * spRatio;
+  }
+  drawSpaced(ctx, text, x, y, sp, align);
+}
+function fitText(ctx, text, x, y, maxW){
+  var m = ctx.measureText(text).width;
+  if (m > maxW && m > 0){
+    var mm = /(\d+(?:\.\d+)?)px/.exec(ctx.font);
+    if (mm){
+      var cur = parseFloat(mm[1]);
+      var next = Math.max(8, cur * maxW / m);
+      ctx.font = ctx.font.replace(mm[0], next.toFixed(1) + 'px');
+    }
+  }
+  ctx.fillText(text, x, y);
+}
+function wrapLines(ctx, text, maxW){
+  var words = String(text).split(/\s+/).filter(Boolean);
+  var out = [], cur = '';
+  for (var i = 0; i < words.length; i++){
+    var trial = cur ? cur + ' ' + words[i] : words[i];
+    if (!cur || ctx.measureText(trial).width <= maxW) cur = trial;
+    else { out.push(cur); cur = words[i]; }
+  }
+  if (cur) out.push(cur);
+  var final = [];
+  for (i = 0; i < out.length; i++){
+    if (ctx.measureText(out[i]).width <= maxW){ final.push(out[i]); continue; }
+    var s = out[i], chunk = '';
+    for (var j = 0; j < s.length; j++){
+      if (chunk && ctx.measureText(chunk + s[j]).width > maxW){ final.push(chunk); chunk = s[j]; }
+      else chunk += s[j];
+    }
+    if (chunk) final.push(chunk);
+  }
+  return final.length ? final : [''];
+}
+
+/* ─────────── background ─────────── */
+function blob(ctx, x, y, r, color, alpha){
+  var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, hexA(color, alpha));
+  g.addColorStop(0.55, hexA(color, alpha * 0.45));
+  g.addColorStop(1, hexA(color, 0));
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+}
+function drawBackground(ctx, W, H, t, fd, th, isPortrait){
+  var S = Math.min(W, H);
+  var g = ctx.createLinearGradient(0, 0, W * 0.3, H);
+  g.addColorStop(0, th.bg[0]); g.addColorStop(0.55, th.bg[1]); g.addColorStop(1, th.bg[2]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  var cyF = isPortrait ? H * 0.42 : H * 0.52;
+
+  if (coverImage && state.hasCover && coverImage.naturalWidth > 0){
+    var zoomAmt = state.coverZoom / 100;
+    var blurPx = (state.coverBlur / 100) * S * 0.045;
+    var kb = 1.06 + 0.14 * zoomAmt * (0.5 + 0.5 * Math.sin(t * 0.085 + 0.4));
+    var scale = Math.max(W / coverImage.naturalWidth, H / coverImage.naturalHeight) * kb;
+    var dw = coverImage.naturalWidth * scale, dh = coverImage.naturalHeight * scale;
+    var px = W / 2 - dw / 2 + Math.sin(t * 0.06) * W * 0.025 * zoomAmt;
+    var py = H / 2 - dh / 2 + Math.cos(t * 0.045) * H * 0.025 * zoomAmt;
+    ctx.save();
+    if (blurPx > 0.3 && 'filter' in ctx) ctx.filter = 'blur(' + blurPx.toFixed(1) + 'px)';
+    try { ctx.drawImage(coverImage, px, py, dw, dh); } catch(e){}
+    ctx.restore();
+    // audio-reactive accent glow over the cover
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    var glowR = S * (0.50 + 0.38 * fd.bass + 0.10 * fd.beat);
+    var rg = ctx.createRadialGradient(W * 0.5, cyF, 0, W * 0.5, cyF, glowR);
+    rg.addColorStop(0, hexA(th.accent, 0.10 + 0.24 * fd.bass + 0.14 * fd.beat));
+    rg.addColorStop(1, hexA(th.accent, 0));
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+    // cover darken overlay
+    var dk = state.coverDarken / 100;
+    if (dk > 0.001){ ctx.fillStyle = 'rgba(3,5,10,' + (dk * 0.86).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H); }
+  } else {
+    // procedural gradient + audio-reactive blobs
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    blob(ctx, W * 0.5 + Math.sin(t * 0.21) * W * 0.10, cyF + Math.cos(t * 0.17) * H * 0.06, S * (0.46 + 0.24 * fd.bass + 0.12 * fd.beat), th.accent, 0.30 + 0.30 * fd.bass);
+    blob(ctx, W * 0.5 + Math.cos(t * 0.13 + 1.2) * W * 0.28, H * 0.30 + Math.sin(t * 0.19) * H * 0.12, S * (0.34 + 0.20 * fd.mid), th.accent2, 0.22 + 0.22 * fd.mid);
+    blob(ctx, W * 0.5 + Math.sin(t * 0.27 + 2.1) * W * 0.30, H * 0.72 + Math.cos(t * 0.23 + 0.5) * H * 0.10, S * (0.26 + 0.16 * fd.high), th.accent3, 0.12 + 0.16 * fd.high);
+    // slow diagonal light sweep
+    var sweepX = ((t * 0.055) % 1) * (W * 1.6) - W * 0.3;
+    var sg = ctx.createLinearGradient(sweepX - W * 0.1, 0, sweepX + W * 0.14, H);
+    sg.addColorStop(0, hexA(th.accent, 0)); sg.addColorStop(0.5, hexA(th.accent2, 0.05 + 0.06 * fd.level)); sg.addColorStop(1, hexA(th.accent, 0));
+    ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  // vignette + text legibility gradients
+  var vg = ctx.createRadialGradient(W * 0.5, H * 0.5, S * 0.25, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.52)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  var top = ctx.createLinearGradient(0, 0, 0, H * 0.32);
+  top.addColorStop(0, 'rgba(0,0,0,0.40)'); top.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = top; ctx.fillRect(0, 0, W, H * 0.32);
+  var bot = ctx.createLinearGradient(0, H * 0.66, 0, H);
+  bot.addColorStop(0, 'rgba(0,0,0,0)'); bot.addColorStop(1, 'rgba(0,0,0,0.46)');
+  ctx.fillStyle = bot; ctx.fillRect(0, H * 0.66, W, H * 0.34);
+}
+
+/* ─────────── visualizers ─────────── */
+function drawRing(ctx, W, H, t, fd, th, isPortrait){
+  var S = Math.min(W, H);
+  var cx = W * 0.5, cy = isPortrait ? H * 0.44 : H * 0.56;
+  var baseR = (isPortrait ? W * 0.200 : H * 0.215) * (1 + 0.06 * fd.beat + 0.05 * fd.bass);
+  var bands = fd.bands;
+  // outer glow
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  var gr = ctx.createRadialGradient(cx, cy, baseR * 0.2, cx, cy, baseR * (2.2 + 0.5 * fd.bass));
+  gr.addColorStop(0, hexA(th.accent, 0.20 + 0.28 * fd.bass + 0.18 * fd.beat));
+  gr.addColorStop(0.5, hexA(th.accent2, 0.07 + 0.10 * fd.mid));
+  gr.addColorStop(1, hexA(th.accent, 0));
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(cx, cy, baseR * 2.8, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  // inner disc
+  var disc = ctx.createRadialGradient(cx, cy, baseR * 0.1, cx, cy, baseR);
+  disc.addColorStop(0, 'rgba(0,0,0,0.30)'); disc.addColorStop(0.72, 'rgba(0,0,0,0.16)'); disc.addColorStop(1, hexA(th.accent, 0.12));
+  ctx.fillStyle = disc; ctx.beginPath(); ctx.arc(cx, cy, baseR, 0, Math.PI * 2); ctx.fill();
+  // thin inner ring
+  ctx.save();
+  ctx.strokeStyle = hexA(th.accent, 0.9); ctx.lineWidth = Math.max(1.5, S * 0.0035);
+  ctx.beginPath(); ctx.arc(cx, cy, baseR * 0.86, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+  // radial bars: low frequencies anchored at bottom, mirrored left/right
+  var n = 72;
+  var bw = Math.max(1.5, (2 * Math.PI * baseR / n) * 0.52);
+  for (var i = 0; i < n; i++){
+    var ang = (-Math.PI / 2) + (i / n) * Math.PI * 2;
+    var dd = Math.abs((((ang - Math.PI / 2 + Math.PI * 3) % (Math.PI * 2)) - Math.PI)) / Math.PI; // 0 bottom → 1 top
+    var bi = Math.min(31, Math.floor(dd * 32));
+    var v = bands[bi] || 0;
+    var len = baseR * (0.06 + 0.52 * Math.pow(v, 1.15) * (0.85 + 0.15 * fd.beat));
+    var r0 = baseR * 1.05;
+    var x1 = cx + Math.cos(ang) * r0, y1 = cy + Math.sin(ang) * r0;
+    var x2 = cx + Math.cos(ang) * (r0 + len), y2 = cy + Math.sin(ang) * (r0 + len);
+    var col = mixColor(th.accent, th.accent2, 1 - dd);
+    ctx.strokeStyle = hexA(col, 0.62 + 0.38 * v);
+    ctx.lineWidth = bw; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    if (v > 0.55){
+      ctx.fillStyle = hexA(th.accent3, 0.85 * v);
+      ctx.beginPath(); ctx.arc(x2, y2, bw * 0.42, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  // rotating thin arcs
+  ctx.save();
+  ctx.strokeStyle = hexA(th.accent3, 0.5); ctx.lineWidth = Math.max(1, S * 0.002);
+  for (var a = 0; a < 3; a++){
+    var rA = baseR * (1.52 + 0.17 * a + 0.05 * fd.mid);
+    var a0 = t * (0.35 + a * 0.14) + a * 2.1;
+    ctx.beginPath(); ctx.arc(cx, cy, rA, a0, a0 + 0.45 + 0.45 * fd.mid); ctx.stroke();
+  }
+  ctx.restore();
+  // center bass orb
+  ctx.fillStyle = hexA(th.accent3, 0.55 + 0.4 * fd.beat);
+  ctx.beginPath(); ctx.arc(cx, cy, baseR * (0.03 + 0.05 * fd.bass + 0.03 * fd.beat), 0, Math.PI * 2); ctx.fill();
+}
+
+function drawBars(ctx, W, H, t, fd, th, isPortrait){
+  var S = Math.min(W, H);
+  var bands = fd.bands;
+  var n = 52;
+  var totalW = W * 0.84, x0 = W * 0.08;
+  var slot = totalW / n, bw = slot * 0.58;
+  var baseY = isPortrait ? H * 0.45 : H * 0.57;
+  var maxH = isPortrait ? W * 0.30 : H * 0.27;
+  // glow
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  var g = ctx.createRadialGradient(W * 0.5, baseY, 0, W * 0.5, baseY, maxH * 2.5);
+  g.addColorStop(0, hexA(th.accent, 0.16 + 0.24 * fd.bass + 0.12 * fd.beat));
+  g.addColorStop(1, hexA(th.accent, 0));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+  // baseline
+  ctx.strokeStyle = hexA(th.accent, 0.5); ctx.lineWidth = Math.max(1, S * 0.0025);
+  ctx.beginPath(); ctx.moveTo(x0, baseY); ctx.lineTo(x0 + totalW, baseY); ctx.stroke();
+  for (var i = 0; i < n; i++){
+    var fdist = Math.abs(i - (n - 1) / 2) / ((n - 1) / 2); // 0 center → 1 edges
+    var bi = Math.min(31, Math.floor(fdist * 31.999));
+    var v = bands[bi] || 0;
+    var h = maxH * (0.02 + 0.98 * Math.pow(v, 1.15) * (0.9 + 0.1 * fd.beat));
+    var x = x0 + i * slot + (slot - bw) / 2;
+    var grad = ctx.createLinearGradient(0, baseY - h, 0, baseY);
+    grad.addColorStop(0, th.accent3); grad.addColorStop(0.45, th.accent); grad.addColorStop(1, th.accent2);
+    ctx.fillStyle = grad;
+    roundRect(ctx, x, baseY - h, bw, h, bw * 0.35); ctx.fill();
+    var grad2 = ctx.createLinearGradient(0, baseY, 0, baseY + h * 0.62);
+    grad2.addColorStop(0, hexA(th.accent, 0.28)); grad2.addColorStop(1, hexA(th.accent, 0));
+    ctx.fillStyle = grad2;
+    roundRect(ctx, x, baseY + 2, bw, h * 0.62, bw * 0.35); ctx.fill();
+  }
+  // beat flash tick marks along the base
+  ctx.save();
+  ctx.fillStyle = hexA(th.accent3, 0.35 + 0.5 * fd.beat);
+  var tickY = baseY + maxH * 0.72;
+  for (var k = 0; k < 7; k++){
+    var tx = x0 + (k / 6) * totalW;
+    ctx.fillRect(tx - 1, tickY, 2, S * 0.012 * (0.5 + fd.beat));
+  }
+  ctx.restore();
+}
+
+function drawWave(ctx, W, H, t, fd, th, isPortrait){
+  var S = Math.min(W, H), sc = S / 720;
+  var bands = fd.bands;
+  var cy = isPortrait ? H * 0.45 : H * 0.57;
+  var amp = (isPortrait ? W * 0.30 : H * 0.30) * (0.55 + 0.45 * fd.level) * (1 + 0.12 * fd.beat);
+  var N = 80;
+  var layers = [
+    { scale: 0.55, phase: 1.9, alpha: 0.24, lw: 1.6, col: th.accent2, wob: 0.9, fq: 2.2 },
+    { scale: 0.78, phase: 0.9, alpha: 0.52, lw: 2.2, col: th.accent2, wob: 1.2, fq: 2.8 },
+    { scale: 1.00, phase: 0.0, alpha: 1.00, lw: 3.8, col: th.accent, wob: 1.0, fq: 3.4 }
+  ];
+  function sampleY(u, layer){
+    var bp = u * 31;
+    var i0 = Math.floor(bp), f = bp - i0;
+    var v0 = bands[Math.min(31, i0)] || 0, v1 = bands[Math.min(31, i0 + 1)] || 0;
+    var v = v0 * (1 - f) + v1 * f;
+    var env = Math.pow(Math.sin(clamp(u, 0, 1) * Math.PI), 0.8);
+    var wob = Math.sin(u * Math.PI * layer.fq * 2 + t * 1.15 + layer.phase) * 0.085 * layer.wob * (0.45 + fd.level);
+    return cy + ((v - 0.42) * layer.scale + wob * layer.scale) * amp * env;
+  }
+  // glow
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  var rg = ctx.createRadialGradient(W * 0.5, cy, 0, W * 0.5, cy, Math.max(W, H) * 0.42);
+  rg.addColorStop(0, hexA(th.accent, 0.10 + 0.16 * fd.level + 0.08 * fd.beat));
+  rg.addColorStop(1, hexA(th.accent, 0));
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+  // center guide
+  ctx.save();
+  ctx.strokeStyle = hexA(th.text, 0.12); ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(W * 0.06, cy); ctx.lineTo(W * 0.94, cy); ctx.stroke();
+  ctx.restore();
+  // fill under main layer
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(0, cy);
+  var prevX = 0, prevY = sampleY(0, layers[2]);
+  ctx.lineTo(0, prevY);
+  for (var i = 1; i <= N; i++){
+    var u = i / N, x = u * W, y = sampleY(u, layers[2]);
+    var mx = (prevX + x) / 2, my = (prevY + y) / 2;
+    ctx.quadraticCurveTo(prevX, prevY, mx, my);
+    prevX = x; prevY = y;
+  }
+  ctx.lineTo(W, prevY); ctx.lineTo(W, cy); ctx.closePath();
+  var fg = ctx.createLinearGradient(0, cy - amp * 0.55, 0, cy + amp * 0.55);
+  fg.addColorStop(0, hexA(th.accent, 0.20 + 0.10 * fd.level));
+  fg.addColorStop(0.5, hexA(th.accent, 0.03));
+  fg.addColorStop(1, hexA(th.accent2, 0.16));
+  ctx.fillStyle = fg; ctx.fill();
+  ctx.restore();
+  // stroke layers
+  for (var li = 0; li < layers.length; li++){
+    var ly = layers[li];
+    ctx.save();
+    ctx.beginPath();
+    var pxx = 0, pyy = sampleY(0, ly);
+    ctx.moveTo(0, pyy);
+    for (var k = 1; k <= N; k++){
+      var uu = k / N, xx = uu * W, yy = sampleY(uu, ly);
+      var mx2 = (pxx + xx) / 2, my2 = (pyy + yy) / 2;
+      ctx.quadraticCurveTo(pxx, pyy, mx2, my2);
+      pxx = xx; pyy = yy;
+    }
+    ctx.lineTo(W, pyy);
+    ctx.strokeStyle = hexA(ly.col, ly.alpha);
+    ctx.lineWidth = Math.max(1, ly.lw * sc);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.shadowColor = hexA(ly.col, 0.75 * ly.alpha); ctx.shadowBlur = ly.lw * sc * 5;
+    ctx.stroke();
+    ctx.restore();
+  }
+  // pulsing bass orb at center
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  var orbR = Math.max(6, S * 0.012) * (1 + 1.2 * fd.beat + 0.6 * fd.bass);
+  var og = ctx.createRadialGradient(W * 0.5, cy, 0, W * 0.5, cy, orbR * 3);
+  og.addColorStop(0, hexA(th.accent3, 0.85)); og.addColorStop(0.35, hexA(th.accent, 0.35)); og.addColorStop(1, hexA(th.accent, 0));
+  ctx.fillStyle = og; ctx.beginPath(); ctx.arc(W * 0.5, cy, orbR * 3, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function drawRain(ctx, W, H, t, fd, th, isPortrait){
+  var S = Math.min(W, H);
+  var bands = fd.bands;
+  var i, k;
+  // bokeh orbs (deterministic)
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (i = 0; i < 28; i++){
+    var r1 = rnd(i * 3 + 1), r2 = rnd(i * 3 + 2), r3 = rnd(i * 3 + 3);
+    var bi = Math.floor(r1 * 32);
+    var v = bands[bi] || 0;
+    var rad = S * (0.018 + 0.055 * r2) * (0.55 + 0.95 * v + 0.25 * fd.beat);
+    var speed = 0.016 + 0.05 * r3;
+    var yy = ((((r2 + 1) - (t * speed + r1)) % 1) + 1) % 1;
+    var x = (((r1 * W + Math.sin(t * 0.5 + i * 1.7) * W * 0.03) % W) + W) % W;
+    var y = yy * H;
+    var col = (i % 3 === 0) ? th.accent2 : ((i % 3 === 1) ? th.accent : th.accent3);
+    var al = 0.05 + 0.30 * v + 0.10 * fd.beat;
+    var g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+    g.addColorStop(0, hexA(col, al)); g.addColorStop(0.6, hexA(col, al * 0.35)); g.addColorStop(1, hexA(col, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+  // rain streaks
+  ctx.save(); ctx.lineCap = 'round';
+  for (k = 0; k < 84; k++){
+    var a = rnd(k * 5 + 11), b = rnd(k * 5 + 12), c = rnd(k * 5 + 13);
+    var sp = 0.45 + 1.1 * c;
+    var len = H * (0.035 + 0.075 * c) * (0.7 + 0.9 * fd.high);
+    var py = (((b - t * sp) % 1) + 1) % 1 * (H + len) - len;
+    var pxx = a * W + (1 - py / H) * H * 0.06;
+    ctx.strokeStyle = hexA(th.text, 0.06 + 0.26 * fd.high + 0.10 * fd.mid);
+    ctx.lineWidth = Math.max(1, S * 0.0016) * (0.7 + 0.7 * c);
+    ctx.beginPath(); ctx.moveTo(pxx, py); ctx.lineTo(pxx - len * 0.16, py + len); ctx.stroke();
+  }
+  ctx.restore();
+  // water-glow bottom edge reacting to bass
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  var wg = ctx.createLinearGradient(0, H * 0.82, 0, H);
+  wg.addColorStop(0, hexA(th.accent, 0)); wg.addColorStop(1, hexA(th.accent, 0.14 + 0.25 * fd.bass + 0.12 * fd.beat));
+  ctx.fillStyle = wg; ctx.fillRect(0, H * 0.82, W, H * 0.18);
+  ctx.restore();
+}
+
+function drawAmbient(ctx, W, H, t, fd, th, isPortrait){
+  var S = Math.min(W, H);
+  var bands = fd.bands;
+  var cy = isPortrait ? H * 0.46 : H * 0.58;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  var g = ctx.createRadialGradient(W * 0.5, cy, 0, W * 0.5, cy, S * (0.55 + 0.25 * fd.bass));
+  g.addColorStop(0, hexA(th.accent, 0.10 + 0.16 * fd.bass + 0.10 * fd.beat));
+  g.addColorStop(1, hexA(th.accent, 0));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+  // minimal spectrum tick row
+  var n = 48;
+  var lineW = W * 0.62, x0 = (W - lineW) / 2;
+  for (var i = 0; i < n; i++){
+    var bi = Math.min(31, Math.floor((i / n) * 32));
+    var v = bands[bi] || 0;
+    var h = Math.max(1.5, S * 0.012 + S * 0.075 * Math.pow(v, 1.3));
+    var x = x0 + (i / (n - 1)) * lineW;
+    ctx.strokeStyle = hexA(th.text, 0.16 + 0.45 * v);
+    ctx.lineWidth = Math.max(1.2, S * 0.0022);
+    ctx.beginPath(); ctx.moveTo(x, cy + S * 0.05); ctx.lineTo(x, cy + S * 0.05 + h); ctx.stroke();
+  }
+  // hairline + travelling dot
+  var lg = ctx.createLinearGradient(x0, 0, x0 + lineW, 0);
+  lg.addColorStop(0, hexA(th.accent, 0)); lg.addColorStop(0.5, hexA(th.accent, 0.75)); lg.addColorStop(1, hexA(th.accent, 0));
+  ctx.strokeStyle = lg; ctx.lineWidth = Math.max(1.2, S * 0.0022);
+  ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x0 + lineW, cy); ctx.stroke();
+  var prog = state.duration > 0 ? clamp(t / state.duration, 0, 1) : 0.5;
+  var dx = x0 + lineW * prog;
+  ctx.save();
+  ctx.shadowColor = hexA(th.accent, 0.9); ctx.shadowBlur = S * 0.03 * (0.5 + fd.beat);
+  ctx.fillStyle = th.accent3;
+  ctx.beginPath(); ctx.arc(dx, cy, Math.max(2.5, S * 0.008) * (1 + 0.8 * fd.beat), 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  ctx.save();
+  ctx.strokeStyle = hexA(th.text, 0.10); ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(W * 0.5, cy, S * (0.30 + 0.02 * fd.bass), Math.PI * 0.15, Math.PI * 0.85); ctx.stroke();
+  ctx.restore();
+}
+
+function drawVisualizer(ctx, W, H, t, fd, th, isPortrait){
+  switch (state.viz){
+    case 'bars': drawBars(ctx, W, H, t, fd, th, isPortrait); break;
+    case 'wave': drawWave(ctx, W, H, t, fd, th, isPortrait); break;
+    case 'rain': drawRain(ctx, W, H, t, fd, th, isPortrait); break;
+    case 'ambient': drawAmbient(ctx, W, H, t, fd, th, isPortrait); break;
+    default: drawRing(ctx, W, H, t, fd, th, isPortrait); break;
+  }
+}
+
+/* ─────────── title / lyrics / progress ─────────── */
+function drawTitle(ctx, W, H, th, isPortrait){
+  var title = String(state.title || '').trim() || 'Untitled Track';
+  var artist = String(state.artist || '').trim();
+  ctx.save();
+  ctx.textBaseline = 'alphabetic';
+  if (isPortrait){
+    var fsT = W * 0.098, fsA = W * 0.034, yA = H * 0.072;
+    ctx.textAlign = 'center';
+    if (artist){
+      ctx.fillStyle = th.accent;
+      ctx.globalAlpha = 0.95;
+      drawSpacedFit(ctx, artist.toUpperCase(), W * 0.5, yA, fsA, 0.16, 'center', W * 0.86);
+      ctx.globalAlpha = 1;
+    }
+    var yT = yA + fsT * 1.15;
+    ctx.font = '900 ' + fsT.toFixed(1) + 'px ' + FONT_STACK;
+    ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = fsT * 0.22; ctx.shadowOffsetY = fsT * 0.05;
+    ctx.fillStyle = th.text;
+    fitText(ctx, title, W * 0.5, yT, W * 0.86);
+    ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.fillStyle = th.accent;
+    var lw = Math.max(28, W * 0.085), lh = Math.max(2.5, W * 0.0065);
+    ctx.fillRect(W * 0.5 - lw / 2, yT + fsT * 0.24, lw, lh);
+  } else {
+    var fsT2 = H * 0.075, fsA2 = H * 0.029, x = W * 0.055;
+    ctx.textAlign = 'left';
+    if (artist){
+      ctx.fillStyle = th.accent;
+      ctx.globalAlpha = 0.95;
+      drawSpacedFit(ctx, artist.toUpperCase(), x, H * 0.105, fsA2, 0.16, 'left', W * 0.62);
+      ctx.globalAlpha = 1;
+    }
+    var yT2 = H * 0.105 + fsT2 * 1.10;
+    ctx.font = '900 ' + fsT2.toFixed(1) + 'px ' + FONT_STACK;
+    ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = fsT2 * 0.2; ctx.shadowOffsetY = fsT2 * 0.05;
+    ctx.fillStyle = th.text;
+    fitText(ctx, title, x, yT2, W * 0.60);
+    ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.fillStyle = th.accent;
+    ctx.fillRect(x, yT2 + fsT2 * 0.22, Math.min(W * 0.095, 150 * (W / 1280)), Math.max(2, H * 0.0055));
+  }
+  ctx.restore();
+}
+
+function drawLyricLine(ctx, line, W, cy, px, th, alpha, isCurrent, maxW, karaoke, prog){
+  ctx.save();
+  ctx.font = '800 ' + px.toFixed(1) + 'px ' + FONT_STACK;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  var lines = wrapLines(ctx, line.text, maxW);
+  var lh = px * 1.2;
+  var startY = cy - (lines.length - 1) * lh / 2;
+  var outW = px * 0.16 * (state.outlineAmt / 10);
+  var shOn = state.shadowAmt > 0;
+  var shBlur = px * (0.10 + 0.55 * state.shadowAmt / 100);
+  var i, yy;
+  if (!isCurrent){
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = th.sub;
+    for (i = 0; i < lines.length; i++){
+      yy = startY + i * lh;
+      if (outW > 0.3){ ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.lineWidth = outW; ctx.lineJoin = 'round'; ctx.strokeText(lines[i], W / 2, yy); }
+      ctx.fillText(lines[i], W / 2, yy);
+    }
+    ctx.restore();
+    return;
+  }
+  if (outW > 0.3){
+    ctx.strokeStyle = 'rgba(0,0,0,0.82)'; ctx.lineWidth = outW; ctx.lineJoin = 'round'; ctx.miterLimit = 2;
+    for (i = 0; i < lines.length; i++) ctx.strokeText(lines[i], W / 2, startY + i * lh);
+  }
+  if (shOn){
+    ctx.shadowColor = 'rgba(0,0,0,0.72)'; ctx.shadowBlur = shBlur; ctx.shadowOffsetY = px * 0.055;
+  }
+  if (karaoke){
+    ctx.fillStyle = 'rgba(255,255,255,0.44)';
+    for (i = 0; i < lines.length; i++) ctx.fillText(lines[i], W / 2, startY + i * lh);
+    ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    var totalW = 0, widths = [];
+    for (i = 0; i < lines.length; i++){ var wl = ctx.measureText(lines[i]).width; widths.push(wl); totalW += wl; }
+    var remainW = totalW * clamp(prog, 0, 1);
+    for (i = 0; i < lines.length && remainW > 0.5; i++){
+      var part = Math.min(widths[i], remainW);
+      var lx = W / 2 - widths[i] / 2;
+      var lyy = startY + i * lh;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(lx - 2, lyy - px * 0.78, part + 2, px * 1.56);
+      ctx.clip();
+      ctx.fillStyle = th.accent3;
+      ctx.fillText(lines[i], W / 2, lyy);
+      ctx.restore();
+      remainW -= part;
+    }
+  } else {
+    ctx.fillStyle = th.text;
+    for (i = 0; i < lines.length; i++) ctx.fillText(lines[i], W / 2, startY + i * lh);
+  }
+  ctx.restore();
+}
+
+function drawLyrics(ctx, W, H, t, th, isPortrait, ly){
+  var S = isPortrait ? W : H;
+  var px = S * lerp(0.034, 0.088, state.fontScale / 100);
+  var layout = state.lyricLayout;
+  var cur = ly.cur, prev = ly.prev, next = ly.next;
+  var maxW = W * 0.86;
+  var isCenter = layout === 'center';
+  var cy = isCenter ? (isPortrait ? H * 0.50 : H * 0.52) : (isPortrait ? H * 0.80 : H * 0.77);
+  ctx.save();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (!cur){
+    if (next && (next.start - t) < 0.45 && next.start - t > -0.05){
+      drawLyricLine(ctx, next, W, cy, px * 0.58, th, 0.5, false, maxW, false, 0);
+    }
+    ctx.restore();
+    return;
+  }
+  if (isCenter){
+    if (prev) drawLyricLine(ctx, prev, W, cy - px * 2.05, px * 0.48, th, 0.45, false, maxW, false, 0);
+    if (next) drawLyricLine(ctx, next, W, cy + px * 2.10, px * 0.48, th, 0.45, false, maxW, false, 0);
+  } else {
+    if (prev) drawLyricLine(ctx, prev, W, cy - px * 1.50, px * 0.46, th, 0.42, false, maxW, false, 0);
+    if (next) drawLyricLine(ctx, next, W, cy + (layout === 'karaoke' ? px * 1.78 : px * 1.55), px * 0.46, th, 0.42, false, maxW, false, 0);
+  }
+  var prog = clamp((t - cur.start) / Math.max(0.01, cur.end - cur.start), 0, 1);
+  drawLyricLine(ctx, cur, W, cy, px, th, 1, true, maxW, layout === 'karaoke', prog);
+  if (layout === 'karaoke'){
+    var barW = Math.min(maxW * 0.72, px * 11), bx = W / 2 - barW / 2, by = cy + px * 1.02;
+    var bh = Math.max(2, px * 0.07);
+    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+    roundRect(ctx, bx, by, barW, bh, 99); ctx.fill();
+    var g = ctx.createLinearGradient(bx, 0, bx + barW, 0);
+    g.addColorStop(0, th.accent); g.addColorStop(1, th.accent3);
+    ctx.fillStyle = g;
+    roundRect(ctx, bx, by, Math.max(bh, barW * prog), bh, 99); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawProgress(ctx, W, H, t, progress, th, isPortrait){
+  var y = H - (isPortrait ? H * 0.032 : H * 0.045);
+  var x0 = W * 0.055, x1 = W * 0.945;
+  ctx.save();
+  ctx.strokeStyle = hexA(th.text, 0.16);
+  ctx.lineWidth = Math.max(2, Math.min(W, H) * 0.0045);
+  ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+  if (progress > 0){
+    var g = ctx.createLinearGradient(x0, 0, x1, 0);
+    g.addColorStop(0, th.accent); g.addColorStop(1, th.accent3);
+    ctx.strokeStyle = g;
+    ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + (x1 - x0) * progress, y); ctx.stroke();
+    ctx.fillStyle = th.accent3;
+    ctx.shadowColor = hexA(th.accent, 0.9); ctx.shadowBlur = Math.min(W, H) * 0.014;
+    ctx.beginPath(); ctx.arc(x0 + (x1 - x0) * progress, y, Math.max(2.5, Math.min(W, H) * 0.008), 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+/* ─────────── scene ─────────── */
+function drawScene(ctx, W, H, t, fd){
+  var th = COLORS[state.colorTheme] || COLORS.midnight;
+  var isPortrait = H > W;
+  var dur = state.duration || 0;
+  var progress = dur > 0 ? clamp(t / dur, 0, 1) : 0;
+  ctx.save();
+  drawBackground(ctx, W, H, t, fd, th, isPortrait);
+  var ly = state.lyrics.length ? lyricsAt(t) : { cur: null, prev: null, next: null };
+  ctx.save();
+  if (state.lyricLayout === 'center' && ly.cur) ctx.globalAlpha = 0.52;
+  drawVisualizer(ctx, W, H, t, fd, th, isPortrait);
+  ctx.restore();
+  drawTitle(ctx, W, H, th, isPortrait);
+  if (state.lyrics.length) drawLyrics(ctx, W, H, t, th, isPortrait, ly);
+  drawProgress(ctx, W, H, t, progress, th, isPortrait);
+  ctx.restore();
+}
+
+/* ─────────── preview loop / meter ─────────── */
+function drawMeter(fd){
+  var c = $('liveMeter'); if (!c) return;
+  var ctx = c.getContext('2d');
+  var W = c.width, H = c.height;
+  ctx.clearRect(0, 0, W, H);
+  var n = 26, bw = W / n;
+  var g = ctx.createLinearGradient(0, H, 0, 0);
+  g.addColorStop(0, '#ffb454'); g.addColorStop(1, '#5eead4');
+  ctx.fillStyle = g;
+  for (var i = 0; i < n; i++){
+    var bi = Math.min(31, Math.floor((i / n) * 32));
+    var v = (fd && fd.bands) ? (fd.bands[bi] || 0) : 0;
+    var h = Math.max(2, v * (H - 4));
+    ctx.fillRect(i * bw + 1, H - h, Math.max(1, bw - 2), h);
+  }
+}
+var previewRaf = 0;
+function previewLoop(){
+  previewRaf = requestAnimationFrame(previewLoop);
+  if (state.renderState === 'rendering') return;
+  var c = $('preview');
+  if (!c) return;
+  var clockT = performance.now() / 1000;
+  var t;
+  if (state.loaded) t = state.playing ? currentPosition() : state.position;
+  else t = clockT;
+  if (state.playing) readLiveAnalysis(); else liveData.fresh = false;
+  var fd = state.loaded ? getPreviewFrame(t) : idleFrame(t);
+  drawScene(c.getContext('2d'), c.width, c.height, t, fd);
+  drawMeter(fd);
+  if (state.playing) updateTransportTime(t);
+}
+
+/* ─────────── canvas sizing / transport / UI sync ─────────── */
+function previewDims(){ return state.ratio === '9x16' ? { w: 540, h: 960 } : { w: 960, h: 540 }; }
+function targetSize(){
+  if (state.ratio === '16x9') return state.quality === 'fhd' ? { w: 1920, h: 1080 } : { w: 1280, h: 720 };
+  return state.quality === 'fhd' ? { w: 1080, h: 1920 } : { w: 720, h: 1280 };
+}
+function fitPreview(){
+  if (state.renderState === 'rendering') return;
+  var c = $('preview'), frame = $('stageFrame');
+  if (!c || !frame) return;
+  var aw = c.width, ah = c.height;
+  var cw = Math.max(120, frame.clientWidth - 16);
+  var maxH = Math.max(220, Math.min(window.innerHeight * 0.66, 640));
+  var w = Math.min(cw, maxH * aw / ah);
+  c.style.width = Math.round(w) + 'px';
+  c.style.height = Math.round(w * ah / aw) + 'px';
+}
+function resizePreview(){
+  if (state.renderState === 'rendering') return;
+  var d = previewDims(), c = $('preview');
+  if (c.width !== d.w) c.width = d.w;
+  if (c.height !== d.h) c.height = d.h;
+  fitPreview();
+}
+function restorePreviewCanvas(){
+  var d = previewDims(), c = $('preview');
+  c.width = d.w; c.height = d.h;
+  fitPreview();
+}
+function syncTransport(){
+  $('playBtn').textContent = state.playing ? '❚❚' : '▶';
+  $('playBtn').setAttribute('aria-label', state.playing ? '일시정지' : '재생');
+  $('timeDur').textContent = fmtShort(state.duration || 0);
+  var t = state.loaded ? currentPosition() : 0;
+  $('timeNow').textContent = fmtClock(t);
+  if (document.activeElement !== $('seekBar')) $('seekBar').value = state.duration > 0 ? Math.round(t / state.duration * 1000) : 0;
+}
+function updateTransportTime(t){
+  $('timeNow').textContent = fmtClock(t);
+  if (document.activeElement !== $('seekBar')) $('seekBar').value = state.duration > 0 ? Math.round(t / state.duration * 1000) : 0;
+}
+function syncResolutionUI(){
+  var sel = $('resSelect'), isP = state.ratio === '9x16';
+  sel.options[0].textContent = isP ? 'HD · 720×1280' : 'HD · 1280×720';
+  sel.options[1].textContent = isP ? 'Full HD · 1080×1920' : 'Full HD · 1920×1080';
+  sel.value = state.quality;
+}
+function updateModeBadge(){
+  var el = $('modeBadge'); if (!el) return;
+  if (state.beatframeMode){ el.textContent = 'BEAT FRAME 모드'; el.className = 'badge teal'; el.title = '가사 없이 비주얼라이저 전용 모드'; }
+  else { el.textContent = 'LYRIC MV 모드 · ' + state.lyrics.length + '줄'; el.className = 'badge on'; el.title = '가사 싱크 모드'; }
+}
+function updateWcBadge(){
+  var el = $('wcBadge'); if (!el) return;
+  if (state.webcodecs){
+    el.textContent = 'WebCodecs 지원 · 고속 인코딩 향후 확장';
+    el.className = 'badge on';
+    el.title = '이 브라우저는 WebCodecs를 지원합니다. 현재 버전은 MediaRecorder로 렌더링하며 WebCodecs 고속 인코딩은 향후 확장 예정입니다.';
+  } else {
+    el.textContent = 'WebCodecs 미지원 · MediaRecorder 렌더링';
+    el.className = 'badge';
+    el.title = '이 브라우저는 WebCodecs를 노출하지 않아 MediaRecorder + canvas.captureStream으로 렌더링합니다.';
+  }
+}
+function updateUI(){
+  document.querySelectorAll('#ratioSeg .seg-btn').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-ratio') === state.ratio)); });
+  document.querySelectorAll('#vizChips .chip').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-viz') === state.viz)); });
+  document.querySelectorAll('#themeSwatches .swatch').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-color') === state.colorTheme)); });
+  document.querySelectorAll('#lyricLayoutSeg .seg-btn').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-layout') === state.lyricLayout)); });
+  $('fontSizeVal').textContent = state.fontScale;
+  $('shadowAmtVal').textContent = state.shadowAmt;
+  $('outlineAmtVal').textContent = state.outlineAmt;
+  $('coverZoomVal').textContent = state.coverZoom;
+  $('coverBlurVal').textContent = state.coverBlur;
+  $('coverDarkenVal').textContent = state.coverDarken;
+  document.documentElement.setAttribute('data-theme', state.theme);
+  $('themeIcon').textContent = state.theme === 'dark' ? '☀︎' : '☾';
+  $('themeLabel').textContent = state.theme === 'dark' ? '라이트 모드' : '다크 모드';
+  updateModeBadge();
+}
+
+/* ─────────── rendering (MediaRecorder + captureStream + MediaStreamDestination) ─────────── */
+var renderCtl = null;
+var lastRenderUI = 0;
+function updateRenderUI(){
+  var fill = $('renderFill'), pct = $('renderPct'), remain = $('renderRemain'), st = $('renderStatus');
+  var rs = state.renderState;
+  var p = clamp(state.renderProgress, 0, 1);
+  fill.style.width = Math.round(p * 100) + '%';
+  pct.textContent = Math.round(p * 100) + '%';
+  var rendering = rs === 'rendering';
+  if (typeof state.renderOutputSize === 'number' && rs !== 'rendering'){ /* noop */ }
+  $('renderBtn').disabled = rendering;
+  $('cancelBtn').hidden = !rendering;
+  $('thumbBtn').disabled = rendering;
+  $('renderBtn').textContent = rendering ? '⏳ 렌더링 중…' : '🎬 WebM 영상 렌더링';
+  if (rendering){
+    st.className = 'render-status';
+    remain.textContent = '남은 시간 ' + fmtShort(state.renderRemain);
+    var total = renderCtl ? (renderCtl.endT - renderCtl.startT) : 0;
+    st.textContent = '렌더링 중… ' + state.renderElapsed.toFixed(1) + '초 / ' + total.toFixed(1) + '초 · 실시간 녹화 중이니 탭을 유지하세요.';
+  } else if (rs === 'done'){
+    st.className = 'render-status ok';
+    remain.textContent = '완료';
+    st.textContent = '렌더링 완료 · ' + state.renderFilename + ' (' + (state.renderOutputSize / 1024 / 1024).toFixed(2) + ' MB) · 아래 플레이어에서 재생해 확인한 뒤 다운로드하세요.';
+  } else if (rs === 'cancelled'){
+    st.className = 'render-status';
+    remain.textContent = '중단됨';
+    st.textContent = '렌더링이 중단되었습니다. 구간을 줄여 다시 시도해 보세요.';
+  } else if (rs === 'error'){
+    st.className = 'render-status err';
+    remain.textContent = '오류';
+    st.textContent = '렌더링 오류: ' + (state.renderError || '알 수 없는 오류');
+  } else {
+    st.className = 'render-status';
+    remain.textContent = state.loaded ? '대기 중' : '음원 필요';
+    st.textContent = state.loaded ? '렌더 구간을 정하고 버튼을 누르면 오디오가 포함된 WebM 영상이 만들어집니다. 실시간 녹화 방식이라 구간 길이만큼 걸립니다.' : '음원을 불러오면 구간을 정해 영상을 렌더링할 수 있습니다. 실시간 녹화 방식이라 곡 길이만큼 시간이 걸립니다.';
+  }
+}
+
+async function startRender(){
+  if (state.renderState === 'rendering') return;
+  if (!audioBuffer || !analysis || !state.analysisDone){ toast('먼저 음원을 불러오고 FFT 분석이 끝날 때까지 기다려 주세요'); return; }
+  var dur = state.duration;
+  var st = clamp(parseFloat($('rangeStart').value) || 0, 0, Math.max(0, dur - 0.1));
+  var en = clamp(parseFloat($('rangeEnd').value) || dur, 0, dur);
+  if (!(en > st + 0.3)){ toast('렌더 구간이 올바르지 않습니다. 종료 시간을 시작 시간보다 크게 입력하세요.'); return; }
+  if (en - st > 600){ toast('한 번에 렌더링할 수 있는 구간은 최대 10분입니다.'); return; }
+  if (typeof window.MediaRecorder === 'undefined'){ toast('이 브라우저는 MediaRecorder를 지원하지 않습니다.'); return; }
+  pausePlayback();
+  var sz = targetSize(), W = sz.w, H = sz.h;
+  var canvas = $('preview');
+  var mimes = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  var mime = '';
+  for (var i = 0; i < mimes.length; i++){
+    try { if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(mimes[i])){ mime = mimes[i]; break; } } catch(e){}
+  }
+  canvas.width = W; canvas.height = H;
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var rctx = new AC();
+    if (rctx.state === 'suspended'){ try { await rctx.resume(); } catch(e){} }
+    var dest = rctx.createMediaStreamDestination();
+    var g = rctx.createGain(); g.gain.value = 1.0;
+    var src = rctx.createBufferSource(); src.buffer = audioBuffer;
+    src.connect(g); g.connect(dest);
+    var stream = canvas.captureStream(30);
+    var at = dest.stream.getAudioTracks()[0];
+    if (at) stream.addTrack(at);
+    var opts = { videoBitsPerSecond: (W * H >= 1900000) ? 8000000 : 5000000, audioBitsPerSecond: 128000 };
+    if (mime) opts.mimeType = mime;
+    var mr = new MediaRecorder(stream, opts);
+    var chunks = [];
+    mr.ondataavailable = function(e){ if (e.data && e.data.size > 0) chunks.push(e.data); };
+    var stopped = new Promise(function(res){ mr.onstop = function(){ res(); }; });
+    renderCtl = { mr: mr, rctx: rctx, src: src, stream: stream, chunks: chunks, cancelled: false, finishing: false,
+      startT: st, endT: en, t0Perf: performance.now(), W: W, H: H, mime: mime, raf: 0, stopped: stopped };
+    state.renderState = 'rendering'; state.renderProgress = 0; state.renderElapsed = 0;
+    state.renderRemain = en - st; state.renderError = '';
+    lastRenderUI = 0;
+    updateRenderUI();
+    mr.start(250);
+    src.start(0, st, en - st);
+    var loop = function(){
+      if (!renderCtl || renderCtl.cancelled || renderCtl.finishing) return;
+      var el = (performance.now() - renderCtl.t0Perf) / 1000;
+      var total = renderCtl.endT - renderCtl.startT;
+      var t = Math.min(renderCtl.endT, renderCtl.startT + el);
+      drawScene(canvas.getContext('2d'), renderCtl.W, renderCtl.H, t, frameAtTime(t));
+      state.renderElapsed = Math.min(el, total);
+      state.renderProgress = clamp(el / total, 0, 1);
+      state.renderRemain = Math.max(0, total - el);
+      var now = performance.now();
+      if (now - lastRenderUI > 120){ lastRenderUI = now; updateRenderUI(); }
+      if (el < total) renderCtl.raf = requestAnimationFrame(loop);
+      else finishRender();
+    };
+    renderCtl.raf = requestAnimationFrame(loop);
+  } catch(err){
+    if (window.console) console.warn('[BEAT FRAME] render start failed', err);
+    state.renderState = 'error'; state.renderError = String(err && err.message ? err.message : err);
+    renderCtl = null;
+    try { restorePreviewCanvas(); } catch(e){}
+    updateRenderUI();
+    toast('렌더링을 시작할 수 없습니다: ' + state.renderError);
+  }
+}
+
+async function finishRender(){
+  if (!renderCtl || renderCtl.finishing) return;
+  var ctl = renderCtl;
+  ctl.finishing = true;
+  try { cancelAnimationFrame(ctl.raf); } catch(e){}
+  try {
+    var tEnd = Math.max(ctl.startT, ctl.endT - 0.001);
+    drawScene($('preview').getContext('2d'), ctl.W, ctl.H, tEnd, frameAtTime(tEnd));
+  } catch(e){}
+  await new Promise(function(r){ setTimeout(r, 220); });
+  try { if (ctl.mr.state !== 'inactive') ctl.mr.stop(); } catch(e){}
+  try { await ctl.stopped; } catch(e){}
+  try { ctl.src.stop(); } catch(e){}
+  try { ctl.rctx.close(); } catch(e){}
+  try { ctl.stream.getTracks().forEach(function(tr){ try { tr.stop(); } catch(e){} }); } catch(e){}
+  var cancelled = ctl.cancelled;
+  var blob = new Blob(ctl.chunks, { type: (ctl.mime ? ctl.mime.split(';')[0] : 'video/webm') });
+  if (renderCtl === ctl) renderCtl = null;
+  restorePreviewCanvas();
+  if (cancelled){
+    state.renderState = 'cancelled'; state.renderProgress = 0; state.renderElapsed = 0; state.renderRemain = 0;
+    updateRenderUI();
+    return;
+  }
+  if (!blob.size){
+    state.renderState = 'error'; state.renderError = '빈 파일이 생성되었습니다. 다시 시도해 주세요.';
+    updateRenderUI();
+    return;
+  }
+  if (state.renderUrl){ try { URL.revokeObjectURL(state.renderUrl); } catch(e){} }
+  var url = URL.createObjectURL(blob);
+  var safe = safeName(state.title || 'beatframe');
+  var tag = state.ratio === '9x16' ? '9x16' : '16x9';
+  var fname = safe + '_' + tag + '.webm';
+  state.renderState = 'done'; state.renderProgress = 1;
+  state.renderElapsed = ctl.endT - ctl.startT; state.renderRemain = 0;
+  state.renderOutputSize = blob.size; state.renderMime = ctl.mime || 'video/webm';
+  state.renderFilename = fname; state.renderUrl = url;
+  var v = $('resultVideo');
+  v.onloadedmetadata = function(){
+    if (v.duration === Infinity || isNaN(v.duration)){
+      try {
+        var back = function(){
+          v.removeEventListener('timeupdate', back);
+          try { v.currentTime = 0; } catch(e){}
+        };
+        v.addEventListener('timeupdate', back);
+        v.currentTime = 1e7;
+      } catch(e){}
+    }
+  };
+  v.src = url;
+  try { v.load(); } catch(e){}
+  $('resultWrap').hidden = false;
+  var dl = $('downloadBtn');
+  dl.href = url; dl.download = fname;
+  $('resultMeta').textContent = fname + ' · ' + (blob.size / 1024 / 1024).toFixed(2) + ' MB · ' + (ctl.endT - ctl.startT).toFixed(1) + '초 · ' + state.renderMime;
+  updateRenderUI();
+  toast('렌더링 완료 · ' + fname + ' (' + (blob.size / 1024 / 1024).toFixed(2) + ' MB)');
+  if (window.console) console.info('[BEAT FRAME] render done', fname, blob.size, state.renderMime);
+}
+
+function cancelRender(){
+  if (!renderCtl || state.renderState !== 'rendering') return;
+  renderCtl.cancelled = true;
+  try { cancelAnimationFrame(renderCtl.raf); } catch(e){}
+  finishRender();
+}
+
+async function exportThumb(){
+  if (!state.loaded || !audioBuffer || !state.analysisDone){ toast('먼저 음원을 불러오고 FFT 분석이 끝날 때까지 기다려 주세요'); return; }
+  var sz = state.ratio === '9x16' ? { w: 1080, h: 1920 } : { w: 1280, h: 720 };
+  var t = currentPosition();
+  var off = document.createElement('canvas');
+  off.width = sz.w; off.height = sz.h;
+  drawScene(off.getContext('2d'), sz.w, sz.h, t, frameAtTime(t));
+  var blob = await new Promise(function(res){ off.toBlob(res, 'image/png'); });
+  if (!blob){ toast('썸네일 생성에 실패했습니다'); return; }
+  var url = URL.createObjectURL(blob);
+  var safe = safeName(state.title || 'beatframe');
+  var tag = state.ratio === '9x16' ? '9x16' : '16x9';
+  var fname = safe + '_' + tag + '_thumb.png';
+  var a = document.createElement('a');
+  a.href = url; a.download = fname;
+  document.body.appendChild(a); a.click(); a.remove();
+  state.thumbFilename = fname; state.thumbSize = blob.size;
+  setTimeout(function(){ try { URL.revokeObjectURL(url); } catch(e){} }, 5000);
+  toast('썸네일 PNG(' + sz.w + '×' + sz.h + ')를 저장했습니다');
+}
+
+/* ─────────── events ─────────── */
+function bindEvents(){
+  $('themeToggle').addEventListener('click', function(){
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('yunhaer-bf-theme', state.theme); } catch(e){}
+    updateUI();
+  });
+
+  // source
+  $('audioInput').addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0];
+    if (f) handleAudioFile(f);
+    e.target.value = '';
+  });
+  $('demoBtn').addEventListener('click', loadDemo);
+  $('demoBtn2').addEventListener('click', loadDemo);
+
+  $('coverInput').addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0];
+    if (f) handleCoverFile(f);
+    e.target.value = '';
+  });
+  $('coverClear').addEventListener('click', clearCover);
+
+  $('titleInput').addEventListener('input', function(){ state.title = this.value; state.titleTouched = true; });
+  $('artistInput').addEventListener('input', function(){ state.artist = this.value; state.artistTouched = true; });
+
+  $('lyricsInput').addEventListener('input', function(){ state.lyricsRaw = this.value; reparseLyrics(); });
+  $('lyricsClear').addEventListener('click', function(){ $('lyricsInput').value = ''; state.lyricsRaw = ''; reparseLyrics(); });
+
+  // drag & drop
+  function dropBind(el, onFile){
+    ['dragenter', 'dragover'].forEach(function(ev){
+      el.addEventListener(ev, function(e){ e.preventDefault(); el.classList.add('drag-over'); });
+    });
+    ['dragleave', 'drop'].forEach(function(ev){
+      el.addEventListener(ev, function(e){ e.preventDefault(); el.classList.remove('drag-over'); });
+    });
+    el.addEventListener('drop', function(e){
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) onFile(f);
+    });
+  }
+  dropBind($('audioDrop'), handleAudioFile);
+  dropBind($('coverDrop'), handleCoverFile);
+  dropBind($('stageFrame'), function(f){ if (/^image\//.test(f.type || '')) handleCoverFile(f); else handleAudioFile(f); });
+  [$('audioDrop'), $('coverDrop')].forEach(function(el){
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); var inp = el.getAttribute('for'); if (inp) $(inp).click(); }
+    });
+  });
+
+  // sliders
+  function slider(id, key, cb){
+    $(id).addEventListener('input', function(){ state[key] = parseInt(this.value, 10) || 0; updateUI(); if (cb) cb(); });
+  }
+  slider('coverZoom', 'coverZoom');
+  slider('coverBlur', 'coverBlur');
+  slider('coverDarken', 'coverDarken');
+  slider('fontSize', 'fontScale');
+  slider('shadowAmt', 'shadowAmt');
+  slider('outlineAmt', 'outlineAmt');
+
+  // ratio / resolution
+  document.querySelectorAll('#ratioSeg .seg-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      state.ratio = b.getAttribute('data-ratio');
+      state.quality = state.ratio === '9x16' ? 'fhd' : 'hd';
+      syncResolutionUI(); updateUI(); resizePreview();
+    });
+  });
+  $('resSelect').addEventListener('change', function(){ state.quality = this.value; });
+
+  // style chips
+  document.querySelectorAll('#vizChips .chip').forEach(function(b){
+    b.addEventListener('click', function(){ state.viz = b.getAttribute('data-viz'); updateUI(); });
+  });
+  document.querySelectorAll('#themeSwatches .swatch').forEach(function(b){
+    b.addEventListener('click', function(){ state.colorTheme = b.getAttribute('data-color'); updateUI(); });
+  });
+  document.querySelectorAll('#lyricLayoutSeg .seg-btn').forEach(function(b){
+    b.addEventListener('click', function(){ state.lyricLayout = b.getAttribute('data-layout'); updateUI(); });
+  });
+
+  // transport
+  $('playBtn').addEventListener('click', togglePlay);
+  $('seekBar').addEventListener('input', function(){
+    if (!state.loaded) return;
+    seekTo((parseFloat(this.value) / 1000) * state.duration);
+  });
+
+  // render range
+  $('rangeFullBtn').addEventListener('click', function(){
+    $('rangeStart').value = '0';
+    $('rangeEnd').value = state.duration > 0 ? state.duration.toFixed(1) : ($('rangeEnd').value || '10');
+  });
+  document.querySelectorAll('.len-chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      var len = parseInt(b.getAttribute('data-len'), 10) || 10;
+      $('rangeStart').value = '0';
+      var end = state.duration > 0 ? Math.min(state.duration, len) : len;
+      $('rangeEnd').value = end.toFixed(1);
+    });
+  });
+
+  // export
+  $('renderBtn').addEventListener('click', startRender);
+  $('cancelBtn').addEventListener('click', cancelRender);
+  $('thumbBtn').addEventListener('click', exportThumb);
+}
+
+/* ─────────── public state (for QA) ─────────── */
+window.BF = {
+  getState: function(){
+    var sz = targetSize();
+    return {
+      theme: state.theme, ratio: state.ratio, quality: state.quality, width: sz.w, height: sz.h,
+      visualizer: state.viz, colorTheme: state.colorTheme, lyricLayout: state.lyricLayout,
+      fontScale: state.fontScale, shadowAmt: state.shadowAmt, outlineAmt: state.outlineAmt,
+      coverZoom: state.coverZoom, coverBlur: state.coverBlur, coverDarken: state.coverDarken,
+      loaded: state.loaded, isDemo: state.isDemo, trackName: state.trackName,
+      duration: state.duration, sampleRate: state.sampleRate, channels: state.channels,
+      title: state.title, artist: state.artist,
+      playing: state.playing, position: currentPosition(),
+      analyzing: state.analyzing, analysisDone: state.analysisDone, frames: state.frames,
+      beats: analysis ? analysis.beats : 0,
+      lyricsFormat: state.lyricFormat, lyricCount: state.lyrics.length,
+      lyricLines: state.lyrics.map(function(l){ return { start: l.start, end: l.end, text: l.text }; }),
+      beatframeMode: state.beatframeMode,
+      hasCover: state.hasCover,
+      renderState: state.renderState, renderProgress: state.renderProgress,
+      renderElapsed: state.renderElapsed, renderRemain: state.renderRemain,
+      renderOutputSize: state.renderOutputSize, renderMime: state.renderMime,
+      renderFilename: state.renderFilename, renderUrl: state.renderUrl || '', renderError: state.renderError || '',
+      thumbFilename: state.thumbFilename, thumbSize: state.thumbSize,
+      webcodecs: state.webcodecs
+    };
+  }
+};
+
+/* ─────────── init ─────────── */
+function init(){
+  try {
+    var saved = localStorage.getItem('yunhaer-bf-theme');
+    if (saved === 'light' || saved === 'dark') state.theme = saved;
+  } catch(e){}
+  $('titleInput').value = state.title;
+  $('artistInput').value = state.artist;
+  syncResolutionUI();
+  updateUI();
+  updateWcBadge();
+  reparseLyrics();
+  syncTransport();
+  updateRenderUI();
+  resizePreview();
+  bindEvents();
+  window.addEventListener('resize', fitPreview);
+  if (typeof ResizeObserver !== 'undefined'){
+    try { new ResizeObserver(function(){ fitPreview(); }).observe($('stageFrame')); } catch(e){}
+  }
+  requestAnimationFrame(previewLoop);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+
+</script>
+</body>
+</html>
