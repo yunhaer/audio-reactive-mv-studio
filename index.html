@@ -2677,7 +2677,7 @@ function drawRain(ctx, W, H, t, fd, th, isPortrait, cfg){
     var a = rnd(k * 5 + 11), b = rnd(k * 5 + 12), c = rnd(k * 5 + 13);
     var sp = 0.45 + 1.1 * c;
     var len = H * (0.035 + 0.075 * c) * vsc * (0.7 + 0.9 * fd.high);
-    var py = (((b - t * sp) % 1) + 1) % 1 * (H + len) - len;
+    var py = (((b + t * sp) % 1) + 1) % 1 * (H + len) - len;
     var pxx = a * W + (1 - py / H) * H * 0.06;
     ctx.strokeStyle = hexA(th.text, 0.06 + 0.26 * fd.high + 0.10 * fd.mid);
     ctx.lineWidth = Math.max(1, S * 0.0016) * (0.7 + 0.7 * c);
