@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BEAT FRAME v2 — 무업로드 오디오 반응형 가사 MV·쇼츠 스튜디오 | 무료 웹 영상 제작</title>
-<meta name="description" content="음원·커버 여러 장·가사를 넣으면 브라우저 안에서만 오디오에 반응하는 16:9 롱폼·9:16 쇼츠 MV(WebM)와 썸네일 PNG를 만드는 무료 스튜디오. 자막 파일(.srt/.lrc/.txt) 업로드, 다중 이미지 크로스페이드, 자동 카메라 무빙, 시작~끝 구간 추출, 사용자 메모 워터마크. 업로드 0바이트, 회원가입 없음, 무워터마크. OfflineAudioContext FFT 분석과 MediaRecorder 렌더링.">
+<title>BEAT FRAME v3.0 — 무업로드 오디오 반응형 가사 MV·쇼츠 스튜디오 | 무료 웹 영상 제작</title>
+<meta name="description" content="음원·커버 여러 장·가사를 넣으면 브라우저 안에서만 오디오에 반응하는 16:9 롱폼·9:16 쇼츠 MV와 썸네일 PNG를 만드는 무료 스튜디오. v3.0은 로컬 영상 첨부 → 9:16 쇼츠 구간 추출(꽉 채우기·배경 블러 크롭), 비·보케·반짝임 파티클 독립 오버레이, 카라오케 진행 바 4가지 스타일을 더합니다. 자막 파일(.srt/.lrc/.txt) 업로드, 다중 이미지 크로스페이드, 자동 카메라 무빙, 시작~끝 구간 추출, 사용자 메모 워터마크. 업로드 0바이트, 회원가입 없음, 무워터마크, 외부 요청 0.">
 <meta name="keywords" content="오디오 반응형,가사 MV,쇼츠 만들기,음악 영상 만들기,비주얼라이저,오디오 스펙트럼 영상,9:16 영상,유튜브 쇼츠,릴스,무업로드,브라우저 영상 편집,Web Audio API,MediaRecorder,WebM,썸네일 만들기,무료 MV 제작">
 <meta name="author" content="YUNHAER STUDIO">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -26,7 +26,7 @@
 <meta property="og:url" content="https://yunhaer.com/audio-reactive-mv-studio/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="🎬 BEAT FRAME — 오디오 반응형 가사 MV·쇼츠 스튜디오">
-<meta name="twitter:description" content="브라우저에서만 처리하는 오디오 반응형 MV·쇼츠 스튜디오. 16:9·9:16 전환, 비주얼라이저 다섯 가지(음파 끄기 옵션 포함), 컬러 테마 다섯 가지, 가사 LRC·SRT·텍스트 자동 파싱, WebM 영상·PNG 썸네일 저장.">
+<meta name="twitter:description" content="브라우저에서만 처리하는 오디오 반응형 MV·쇼츠 스튜디오 v3.0. 16:9·9:16 전환, 비주얼라이저 다섯 가지(음파 끄기 옵션 포함), 로컬 영상 → 9:16 쇼츠 구간 추출, 비·보케·반짝임 오버레이, 카라오케 진행 바 4가지, 컬러 테마 다섯 가지, 가사 LRC·SRT·텍스트 자동 파싱, 영상·PNG 썸네일 저장.">
 <meta name="twitter:image" content="https://yunhaer.com/audio-reactive-mv-studio/og-image.png">
 
 <script type="application/ld+json">
@@ -35,13 +35,13 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "BEAT FRAME v2 — 오디오 반응형 가사 MV·쇼츠 스튜디오",
+      "name": "BEAT FRAME v3.0 — 오디오 반응형 가사 MV·쇼츠 스튜디오",
       "url": "https://yunhaer.com/audio-reactive-mv-studio/",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any modern web browser",
       "browserRequirements": "Web Audio API, OfflineAudioContext, MediaRecorder, HTMLCanvasElement.captureStream 지원 브라우저",
       "inLanguage": "ko-KR",
-      "description": "음원·커버 이미지·가사(LRC·SRT·일반 텍스트)를 100% 브라우저 로컬에서 처리해 오디오에 반응하는 16:9 롱폼·9:16 쇼츠 MV를 WebM 영상으로 렌더링하고 고해상도 썸네일 PNG를 저장하는 무료 스튜디오. OfflineAudioContext 기반 사전 FFT 스펙트럼 분석, 실시간 AnalyserNode 프리뷰, MediaRecorder + canvas.captureStream + MediaStreamDestination 렌더링을 사용합니다.",
+      "description": "음원·커버 이미지·가사(LRC·SRT·일반 텍스트)를 100% 브라우저 로컬에서 처리해 오디오에 반응하는 16:9 롱폼·9:16 쇼츠 MV를 영상으로 렌더링하고 고해상도 썸네일 PNG를 저장하는 무료 스튜디오. v3.0은 로컬 영상 첨부 → 9:16 쇼츠 구간 추출, 비·보케·반짝임 파티클 독립 오버레이, 카라오케 진행 바 스타일 4가지를 더합니다. OfflineAudioContext 기반 사전 FFT 스펙트럼 분석, 실시간 AnalyserNode 프리뷰, MediaRecorder + canvas.captureStream + MediaStreamDestination 렌더링을 사용합니다.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "isAccessibleForFree": true,
       "publisher": { "@type": "Organization", "name": "YUNHAER", "email": "contact@yunhaer.com" }
@@ -313,7 +313,7 @@
   }
   #preview{ display:block; border-radius:10px; background:#05070d; max-width:100%; }
   .stage-empty{
-    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
     background:radial-gradient(circle at 50% 45%, rgba(8,12,22,.35), rgba(4,6,12,.78));
     text-align:center; padding:16px; pointer-events:none;
   }
@@ -321,6 +321,7 @@
   .stage-empty strong{ font-size:.95rem; font-weight:800; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.8); }
   .stage-empty span{ font-size:.72rem; color:#c6d2e6; max-width:340px; word-break:keep-all; text-shadow:0 1px 8px rgba(0,0,0,.8); }
   .stage-empty button{ pointer-events:auto; margin-top:4px; }
+  .stage-empty label.btn{ pointer-events:auto; margin-top:4px; cursor:pointer; }
 
   .transport{
     display:flex; align-items:center; gap:8px;
@@ -550,6 +551,58 @@
   .footer-brand a{ color:var(--soft); text-decoration:none; border-bottom:1px dotted var(--line-hi); font-family:var(--mono); font-size:.63rem; overflow-wrap:anywhere; }
   .footer-brand a:hover{ color:var(--acc); }
 
+  /* ═══════════ V3 ADDITIONS ═══════════ */
+  .mode-tabs{
+    display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+    margin:0 0 12px; padding:6px; background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow);
+  }
+  .mode-tab{
+    display:inline-flex; align-items:center; gap:6px; min-height:42px; padding:0 14px;
+    border:1px solid transparent; border-radius:10px; background:transparent; color:var(--muted);
+    font-size:.82rem; font-weight:800; cursor:pointer; white-space:nowrap; transition:color .15s, background .15s;
+  }
+  .mode-tab:hover{ color:var(--text); }
+  .mode-tab[aria-selected="true"]{ background:linear-gradient(120deg, #ffc46b, #ffb454 55%, #f59e0b); color:#1a1103; box-shadow:0 8px 22px -12px var(--acc); }
+  .mode-tab .new-tag{
+    font-family:var(--mono); font-size:.5rem; font-weight:800; letter-spacing:.04em; padding:1px 5px; border-radius:99px;
+    background:var(--acc2-soft); color:var(--acc2); border:1px solid var(--acc2-line);
+  }
+  .mode-tab[aria-selected="true"] .new-tag{ background:rgba(4,32,28,.16); color:#04201c; border-color:rgba(4,32,28,.3); }
+  .mode-note{ margin-left:auto; padding-right:6px; font-size:.64rem; color:var(--muted); word-break:keep-all; }
+
+  .p-swatches{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:2px; }
+  .p-swatch{
+    width:28px; height:28px; border-radius:50%; border:2px solid var(--line-hi); cursor:pointer; padding:0;
+    box-shadow:0 0 0 2px transparent;
+  }
+  .p-swatch[aria-pressed="true"]{ border-color:var(--acc); box-shadow:0 0 0 2px var(--acc-soft); }
+  input[type="color"]{
+    width:44px; height:30px; padding:2px; border:1px solid var(--line); border-radius:8px;
+    background:var(--panel-lo); cursor:pointer;
+  }
+
+  .warn-box{
+    margin-top:6px; padding:7px 9px; border-radius:9px; border:1px solid rgba(248,113,113,.5);
+    background:rgba(248,113,113,.08); color:var(--danger); font-size:.64rem; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .info-box{
+    margin-top:6px; padding:7px 9px; border-radius:9px; border:1px dashed var(--line);
+    background:var(--panel-lo); color:var(--soft); font-size:.64rem; line-height:1.55; word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .info-box.err{ border-color:rgba(248,113,113,.55); border-style:solid; color:var(--danger); background:rgba(248,113,113,.08); }
+  .info-box.ok{ border-color:var(--acc2-line); color:var(--acc2); }
+  code.kbd-inline{ font-family:var(--mono); font-size:.62rem; padding:1px 4px; border:1px solid var(--line-hi); border-radius:5px; background:var(--panel-hi); color:var(--text); }
+
+  .sh-stage-frame .sh-video-src{
+    position:absolute; inset:8px; width:calc(100% - 16px); height:calc(100% - 16px); object-fit:contain;
+    opacity:0; z-index:0; pointer-events:none;
+  }
+  #shPreview{ position:relative; z-index:1; display:block; border-radius:10px; background:#05070d; max-width:100%; }
+  .sh-range-row{ display:flex; align-items:center; gap:6px; }
+  .sh-range-row .tmono{ min-width:52px; }
+  .sh-range-row input[type="range"]{ flex:1 1 auto; min-width:0; }
+  .sh-preset{ flex:0 0 auto; }
+
   /* ═══════════ RESPONSIVE ═══════════ */
   @media (max-width: 1180px){
     .studio-grid{
@@ -561,7 +614,7 @@
     .dock-right{ display:grid; grid-template-columns:1fr 1fr; align-items:start; }
     .dock-right > .panel:last-child{ grid-column:1 / -1; }
   }
-  @media (max-width: 760px){
+  @media (max-width: 768px){
     .wrap-wide{ padding:0 12px; }
     .hero{ padding:18px 0 4px; }
     .dock-left, .dock-right{ display:flex; }
@@ -604,6 +657,10 @@
     .faq-list summary{ padding:14px 36px 14px 12px; }
     .range-tag{ width:30px; font-size:.72rem; }
     .policy-nav a{ padding:4px 0; }
+    .mode-tab{ flex:1 1 auto; justify-content:center; min-height:46px; font-size:.76rem; padding:0 10px; }
+    .mode-note{ flex:1 1 100%; margin-left:0; padding:2px 4px 0; }
+    .p-swatch{ width:40px; height:40px; }
+    input[type="color"]{ width:52px; height:40px; }
   }
   @media (max-width: 400px){
     .chip-grid.cols-2{ grid-template-columns:1fr; }
@@ -655,13 +712,16 @@
       <h1>오디오 반응형 <em>가사 MV · 쇼츠</em> 스튜디오</h1>
       <p class="lede">
         음원과 커버 여러 장, 가사 파일만 넣으면 비트에 맞춰 춤추는 <strong>16:9 롱폼</strong>과 <strong>9:16 쇼츠·릴스</strong> 영상을
-        브라우저 안에서 바로 렌더링합니다. 자막 파일(.srt/.lrc/.txt) 업로드, 다중 이미지 크로스페이드, 자동 카메라 무빙, 시작~끝 구간 추출까지
+        브라우저 안에서 바로 렌더링합니다. v3.0에서는 로컬 <strong>영상 → 9:16 쇼츠 구간 추출</strong>, <strong>비·보케·반짝임 파티클 오버레이</strong>,
+        <strong>카라오케 진행 바 4가지 스타일</strong>이 더해졌습니다. 자막 파일(.srt/.lrc/.txt) 업로드, 다중 이미지 크로스페이드, 자동 카메라 무빙, 시작~끝 구간 추출까지
         설치·회원가입·워터마크 없이, 파일은 기기 밖으로 나가지 않습니다(업로드 0바이트).
       </p>
       <ul class="hero-badges">
         <li><b>100%</b> 브라우저 로컬 처리</li>
         <li><b>업로드 0바이트</b> · API 키 불필요</li>
-        <li><b>무워터마크</b> WebM 영상 + PNG 썸네일</li>
+        <li><b>무워터마크</b> 영상 + PNG 썸네일</li>
+        <li><b>NEW</b> 영상 → 9:16 쇼츠 추출</li>
+        <li><b>NEW</b> 파티클 오버레이 · 카라오케 바 4가지</li>
         <li><b>무료</b> · 회원가입 없음</li>
       </ul>
     </div>
@@ -669,7 +729,12 @@
 
   <!-- ══════════════ STUDIO ══════════════ -->
   <section class="studio wrap-wide" id="studio" aria-label="BEAT FRAME 스튜디오">
-    <div class="studio-grid">
+    <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="제작 모드 선택">
+      <button class="mode-tab" id="tabMv" type="button" role="tab" data-mode="mv" aria-selected="true" aria-controls="mvGrid">🎵 음원 + 이미지 MV</button>
+      <button class="mode-tab" id="tabShorts" type="button" role="tab" data-mode="shorts" aria-selected="false" aria-controls="shortsGrid">📱 영상 → 9:16 쇼츠 추출<span class="new-tag">NEW v3.0</span></button>
+      <span class="mode-note" id="modeNote">100% 브라우저 로컬 · 업로드 0바이트 · 외부 요청 0</span>
+    </div>
+    <div class="studio-grid" id="mvGrid" role="tabpanel" aria-labelledby="tabMv">
 
       <!-- ────── LEFT DOCK: SOURCE ────── -->
       <aside class="dock dock-left" aria-label="소스 입력">
@@ -807,7 +872,7 @@
       </section>
 
       <!-- ────── RIGHT DOCK: STYLE & EXPORT ────── -->
-      <aside class="dock dock-right" aria-label="스타일과 내보내기">
+      <aside class="dock dock-right" id="mvDockRight" aria-label="스타일과 내보내기">
         <section class="panel" id="panelViz">
           <h2 class="panel-title"><span class="num">03</span> 비주얼라이저 <small>5 STYLES + OFF</small></h2>
           <div class="chip-grid cols-2" id="vizChips">
@@ -848,6 +913,13 @@
             <button class="seg-btn" type="button" data-layout="center" aria-pressed="true">중앙 강조</button>
             <button class="seg-btn" type="button" data-layout="bottom" aria-pressed="false">자막형</button>
             <button class="seg-btn" type="button" data-layout="karaoke" aria-pressed="false">카라오케</button>
+          </div>
+          <div class="field-label"><span>카라오케 진행 바 스타일</span><span class="hint" style="margin:0" id="karaokeBarHint">카라오케 배치에서 표시</span></div>
+          <div class="chip-grid cols-2" id="karaokeBarChips">
+            <button class="chip" type="button" data-kbar="none" aria-pressed="false">없음<small>글자만 채우기</small></button>
+            <button class="chip" type="button" data-kbar="thin" aria-pressed="true">얇은 직선 바<small>Thin Line</small></button>
+            <button class="chip" type="button" data-kbar="glow" aria-pressed="false">글로우 도트 바<small>Glow Dot</small></button>
+            <button class="chip" type="button" data-kbar="wave" aria-pressed="false">물결 · 점선 바<small>Wave · Dotted</small></button>
           </div>
           <div class="field-label"><span>가사 글꼴 (외부 폰트 요청 없음)</span><output id="lyricFontName">고딕 산세리프</output></div>
           <select id="lyricFont" aria-label="가사 글꼴">
@@ -902,8 +974,40 @@
           <p class="hint">메모는 이 브라우저에서만 쓰는 내 표시입니다. 토글을 켰을 때만 미리보기·WebM·PNG에 그려지고, 꺼져 있으면 1픽셀도 그리지 않습니다.</p>
         </section>
 
+        <section class="panel" id="panelParticles">
+          <h2 class="panel-title"><span class="num" id="pNum">06</span> 파티클 오버레이 <small>RAIN · BOKEH · SPARKLE</small></h2>
+          <div class="chip-grid cols-2" id="particleChips">
+            <button class="chip" type="button" data-particles="none" aria-pressed="true">없음<small>Off · 끄기</small></button>
+            <button class="chip" type="button" data-particles="rain" aria-pressed="false">비<small>Rain</small></button>
+            <button class="chip" type="button" data-particles="bokeh" aria-pressed="false">보케<small>Bokeh</small></button>
+            <button class="chip" type="button" data-particles="sparkle" aria-pressed="false">반짝임<small>별빛 · 빛먼지</small></button>
+            <button class="chip" type="button" data-particles="rainBokeh" aria-pressed="false">비 + 보케<small>Rain + Bokeh</small></button>
+            <button class="chip" type="button" data-particles="all" aria-pressed="false">둘 다<small>비 + 보케 + 반짝임</small></button>
+          </div>
+          <div class="field-label"><span>파티클 색상</span><output id="pColorVal">#ffffff</output></div>
+          <div class="p-swatches" id="pColorPresets" role="group" aria-label="파티클 색상 프리셋">
+            <button class="p-swatch" type="button" data-pcolor="#ffffff" aria-pressed="true" style="background:#ffffff" aria-label="화이트"></button>
+            <button class="p-swatch" type="button" data-pcolor="#ffd27a" aria-pressed="false" style="background:#ffd27a" aria-label="골드"></button>
+            <button class="p-swatch" type="button" data-pcolor="#7dd3fc" aria-pressed="false" style="background:#7dd3fc" aria-label="스카이"></button>
+            <button class="p-swatch" type="button" data-pcolor="#f9a8d4" aria-pressed="false" style="background:#f9a8d4" aria-label="핑크"></button>
+            <button class="p-swatch" type="button" data-pcolor="#c4b5fd" aria-pressed="false" style="background:#c4b5fd" aria-label="바이올렛"></button>
+            <button class="p-swatch" type="button" data-pcolor="#5eead4" aria-pressed="false" style="background:#5eead4" aria-label="민트"></button>
+            <input id="pColorPicker" type="color" value="#ffffff" aria-label="파티클 색상 직접 선택">
+          </div>
+          <div class="field-label"><span>속도</span><output id="pSpeedVal">50</output></div>
+          <input id="pSpeed" type="range" min="0" max="100" value="50" aria-label="파티클 속도">
+          <div class="field-label"><span>밀도</span><output id="pDensityVal">50</output></div>
+          <input id="pDensity" type="range" min="0" max="100" value="50" aria-label="파티클 밀도">
+          <div class="field-label"><span>방향</span><span class="hint" style="margin:0" id="pDirHint">하강 = 비·별빛 하강 · 보케 상승</span></div>
+          <div class="seg" id="pDirSeg" role="group" aria-label="파티클 방향">
+            <button class="seg-btn" type="button" data-pdir="down" aria-pressed="true">하강</button>
+            <button class="seg-btn" type="button" data-pdir="up" aria-pressed="false">상승</button>
+          </div>
+          <p class="hint">어떤 음파 위에든 독립적으로 겹치는 레이어입니다. <code>없음</code>이면 1픽셀도 그리지 않으며, MV 모드와 쇼츠 추출 모드 모두에 적용됩니다.</p>
+        </section>
+
         <section class="panel" id="panelExport">
-          <h2 class="panel-title"><span class="num">06</span> 영상 렌더링 · 저장 <small>EXPORT</small></h2>
+          <h2 class="panel-title"><span class="num">07</span> 영상 렌더링 · 저장 <small>EXPORT</small></h2>
 
           <div class="field-label"><span>렌더 구간 · 시작 ~ 끝</span><span class="hint" style="margin:0" id="rangeFull">전체 곡</span></div>
           <div class="range-grid">
@@ -957,6 +1061,144 @@
             <p class="result-meta" id="resultMeta"></p>
             <a class="btn teal wide" id="downloadBtn" href="#" download="beatframe.webm">⬇ WebM 영상 다운로드</a>
           </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- ══════════ SHORTS EXTRACTION MODE (v3.0) ══════════ -->
+    <div class="studio-grid" id="shortsGrid" role="tabpanel" aria-labelledby="tabShorts" hidden>
+
+      <!-- ────── LEFT DOCK: VIDEO SOURCE + RANGE ────── -->
+      <aside class="dock dock-left" aria-label="영상 소스와 추출 구간">
+        <section class="panel" id="shPanelSource">
+          <h2 class="panel-title"><span class="num">01</span> 영상 첨부 <small>VIDEO → 9:16</small></h2>
+
+          <label class="drop" id="shVideoDrop" for="videoInput" tabindex="0">
+            <span class="drop-ico" aria-hidden="true">📱</span>
+            <strong>영상 드래그&amp;드롭 · 파일 선택</strong>
+            <span>.MP4(H.264) · .WEBM · .MOV(호환 제한) · 최대 500MiB (약 524MB)</span>
+          </label>
+          <input id="videoInput" type="file" accept="video/mp4,video/webm,video/quicktime,video/*,.mp4,.webm,.mov,.m4v">
+
+          <div class="track-card" id="shTrackCard" hidden>
+            <span class="track-disc" aria-hidden="true"></span>
+            <div class="track-info">
+              <strong id="shVidName">—</strong>
+              <small id="shVidMeta">—</small>
+            </div>
+            <span class="badge on" id="shVidBadge">LOCAL</span>
+          </div>
+          <div class="info-box" id="shVideoMsg" hidden></div>
+
+          <div class="sub-head">코덱 · 저작권 안내</div>
+          <p class="hint"><strong>iPhone HEVC(.mov) 호환 안내</strong> — 아이폰 기본 영상(HEVC·.mov)은 브라우저·기기에 따라 재생되지 않을 수 있습니다. 그때는 아이폰 <code class="kbd-inline">설정 → 카메라 → 포맷 → 높은 호환성</code>으로 바꿔 촬영하거나, PC에서 <strong>H.264 .mp4</strong>(또는 WebM)로 변환해 올려 주세요.</p>
+          <p class="hint"><strong>저작권 안내</strong> — 타인의 영상(방송·드라마·타 채널 영상 등)을 무단으로 잘라 사용하지 마세요. 본인이 촬영했거나 이용 허락을 받은 영상에만 사용하세요. 결과물의 게시·이용 책임은 이용자 본인에게 있습니다.</p>
+        </section>
+
+        <section class="panel" id="shPanelRange">
+          <h2 class="panel-title"><span class="num">02</span> 추출 구간 <small>MAX 60s 권장</small></h2>
+          <div class="field-label"><span>시작 지점</span><output id="shStartVal">0:00.0</output></div>
+          <input id="shStart" type="range" min="0" max="10" step="0.1" value="0" aria-label="추출 시작 지점">
+          <div class="field-label"><span>끝 지점</span><output id="shEndVal">0:10.0</output></div>
+          <input id="shEnd" type="range" min="0" max="10" step="0.1" value="10" aria-label="추출 끝 지점">
+          <div class="row" style="margin-top:6px;flex-wrap:wrap;gap:4px">
+            <button class="btn small sh-preset" type="button" data-shpreset="first15">앞 15초</button>
+            <button class="btn small sh-preset" type="button" data-shpreset="first30">앞 30초</button>
+            <button class="btn small sh-preset" type="button" data-shpreset="first60">앞 60초</button>
+            <button class="btn small sh-preset" type="button" data-shpreset="full">전체</button>
+          </div>
+          <div class="row" style="margin-top:6px;flex-wrap:wrap">
+            <button class="btn small" id="shSetStart" type="button">⏺ 현재 위치를 시작으로</button>
+            <button class="btn small" id="shSetEnd" type="button">현재 위치를 끝으로</button>
+          </div>
+          <div class="range-info" id="shRangeInfo">영상을 첨부하면 구간이 여기에 표시됩니다.</div>
+          <div class="warn-box" id="shRangeWarn" hidden>⚠ 구간이 60초를 넘으면 쇼츠·릴스 업로드에 불리할 수 있습니다.</div>
+          <p class="hint">슬라이더를 움직여 9:16으로 잘라낼 시작과 끝을 정합니다. 오른쪽 내보내기를 누르면 그 구간만 정확히 다시 재생하며 녹화합니다.</p>
+        </section>
+      </aside>
+
+      <!-- ────── CENTER: 9:16 STAGE ────── -->
+      <section class="stage-col" aria-label="9:16 쇼츠 미리보기와 재생">
+        <div class="stage-head">
+          <span class="badge teal">📱 9:16 쇼츠 추출 모드</span>
+          <select id="shResSelect" aria-label="쇼츠 출력 해상도">
+            <option value="hd">HD · 720×1280</option>
+            <option value="fhd" selected>Full HD · 1080×1920</option>
+          </select>
+          <span class="spacer"></span>
+          <span class="badge" id="shCropBadge">꽉 채우기 · 크롭 50/50</span>
+          <span class="badge on" id="shCodecBadge">코덱 확인 중</span>
+        </div>
+
+        <div class="stage-frame sh-stage-frame" id="shStageFrame">
+          <canvas id="shPreview" width="540" height="960" aria-label="9:16 쇼츠 미리보기 캔버스"></canvas>
+          <video id="shVideo" class="sh-video-src" playsinline preload="metadata" aria-label="첨부한 로컬 영상"></video>
+          <div class="stage-empty" id="shEmpty">
+            <span class="se-ico" aria-hidden="true">📱</span>
+            <strong>영상을 넣으면 9:16 세로 크롭 프리뷰가 나타납니다</strong>
+            <span>로컬 MP4·WebM을 첨부하고 구간을 고르면 브라우저 안에서 바로 쇼츠 클립으로 내보낼 수 있어요.</span>
+            <label class="btn primary small" for="videoInput" role="button" tabindex="0">📁 영상 파일 선택</label>
+          </div>
+        </div>
+
+        <div class="transport" aria-label="쇼츠 타임라인과 재생 바">
+          <button class="play-btn" id="shPlayBtn" type="button" aria-label="재생">▶</button>
+          <span class="tmono" id="shTimeNow">0:00.0</span>
+          <input id="shSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="영상 재생 위치">
+          <span class="tmono" id="shTimeDur">0:00</span>
+        </div>
+      </section>
+
+      <!-- ────── RIGHT DOCK: CROP + EXPORT (particle panel moves in) ────── -->
+      <aside class="dock dock-right" id="shDockRight" aria-label="쇼츠 크롭과 내보내기">
+        <section class="panel" id="shPanelCrop">
+          <h2 class="panel-title"><span class="num">03</span> 9:16 크롭 · 배치 <small>CROP · FIT</small></h2>
+          <div class="field-label"><span>배치 방식</span></div>
+          <div class="seg" id="shFitSeg" role="group" aria-label="9:16 배치 방식">
+            <button class="seg-btn" type="button" data-fit="cover" aria-pressed="true">꽉 채우기</button>
+            <button class="seg-btn" type="button" data-fit="blur" aria-pressed="false">배경 블러</button>
+          </div>
+          <p class="hint" id="shFitHint">꽉 채우기 — 영상이 9:16 화면을 가득 채우도록 확대·크롭합니다. 가로 영상은 좌우가 잘려요.</p>
+          <div class="field-label"><span>크롭 X (좌 ↔ 우)</span><output id="shCropXVal">50</output></div>
+          <input id="shCropX" type="range" min="0" max="100" value="50" aria-label="크롭 가로 위치">
+          <div class="field-label"><span>크롭 Y (상 ↔ 하)</span><output id="shCropYVal">50</output></div>
+          <input id="shCropY" type="range" min="0" max="100" value="50" aria-label="크롭 세로 위치">
+          <div class="row" style="margin-top:6px;flex-wrap:wrap">
+            <button class="btn small" id="shCropCenter" type="button">↺ 가운데로</button>
+            <span class="hint" style="margin:0">인물·피사체가 가운데 오게 조절하세요</span>
+          </div>
+          <div class="sub-head">9:16 프리뷰 · 1080×1920 비율</div>
+          <p class="hint">프리뷰는 540×960(9:16) 캔버스에 실시간으로 그려지며, 내보낼 때는 선택한 해상도(720×1280 또는 1080×1920)로 다시 그려 녹화합니다. <strong>배경 블러</strong>는 원본 비율을 유지한 채 위아래를 블러 배경으로 채웁니다.</p>
+        </section>
+
+        <section class="panel" id="shPanelExport">
+          <h2 class="panel-title"><span class="num">05</span> 쇼츠 내보내기 <small>EXPORT · LOCAL</small></h2>
+          <div class="field-label"><span>출력 형식 (지원 코덱 자동 감지)</span></div>
+          <select id="shFormat" aria-label="쇼츠 출력 형식">
+            <option value="auto">자동 (지원 코덱 중 최적)</option>
+          </select>
+          <p class="hint" id="shFormatHint">브라우저가 지원하는 형식만 목록에 표시됩니다. MP4(H.264+AAC)를 지원하지 않으면 WebM으로 저장돼요.</p>
+          <div class="render-actions">
+            <button class="btn primary" id="shRenderBtn" type="button">📱 9:16 쇼츠 내보내기</button>
+            <button class="btn danger" id="shCancelBtn" type="button" hidden>중단</button>
+          </div>
+          <div class="render-progress">
+            <div class="prog-track"><div class="prog-fill" id="shFill"></div></div>
+            <div class="prog-meta">
+              <span id="shPct">0%</span>
+              <span id="shRemain">대기 중</span>
+            </div>
+            <div class="render-status" id="shStatus">영상을 첨부하고 구간을 고른 뒤 버튼을 누르면 9:16 클립이 만들어집니다. 실시간 녹화 방식이라 구간 길이만큼 시간이 걸립니다.</div>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <button class="btn wide" id="shThumbBtn" type="button">🖼️ 현재 프레임 9:16 PNG</button>
+          </div>
+          <div class="result-wrap" id="shResultWrap" hidden>
+            <video id="shResultVideo" controls playsinline preload="metadata" aria-label="내보낸 쇼츠 미리보기"></video>
+            <p class="result-meta" id="shResultMeta"></p>
+            <a class="btn teal wide" id="shDownloadBtn" href="#" download="shorts_9x16.webm">⬇ 쇼츠 영상 다운로드</a>
+          </div>
+          <p class="hint">실시간 녹화 방식이라 짧은 클립은 몇 초, 60초 클립은 약 1분 걸립니다. 내보내는 동안 탭을 닫거나 백그라운드로 보내지 마세요. 결과물에는 제작자 정보·워터마크를 넣지 않습니다.</p>
         </section>
       </aside>
     </div>
@@ -1087,6 +1329,45 @@
           <li>음원·이미지·자막은 기기 밖으로 나가지 않아요(업로드 0바이트).</li>
         </ul>
       </article>
+
+      <article class="manual-card" id="manual-shorts">
+        <span class="step-n">TIP 08 · v3.0 영상 → 9:16 쇼츠 추출</span>
+        <h3>가진 영상에서 60초 쇼츠 구간만 뜯어요</h3>
+        <p>스튜디오 위쪽 <kbd>📱 영상 → 9:16 쇼츠 추출</kbd> 탭을 누르고, 로컬 영상(.mp4·.webm 등)을 끌어다 놓거나 <kbd>영상 파일 선택</kbd>으로 불러옵니다.</p>
+        <ul class="manual-list">
+          <li><strong>구간 슬라이더</strong> — 시작·끝 지점을 끌거나 <kbd>앞 15초</kbd>·<kbd>앞 30초</kbd>·<kbd>앞 60초</kbd>로 잡으세요. 60초를 넘으면 경고가 뜨고, 쇼츠·릴스는 60초 이하를 권장합니다.</li>
+          <li><strong>9:16 프리뷰</strong> — 540×960 캔버스에 바로 보입니다. 내보내기 해상도는 HD(720×1280) 또는 Full HD(1080×1920).</li>
+          <li><strong>꽉 채우기</strong> — 영상이 9:16을 가득 채우게 확대·크롭합니다. 가로 영상은 좌우가 잘리니 <strong>크롭 X</strong>로 인물을 가운데에 맞추세요.</li>
+          <li><strong>배경 블러</strong> — 원본 비율을 유지한 채 위아래 빈 곳을 블러 배경으로 채웁니다. 세로 영상이 아니어도 피사체가 안 잘려요.</li>
+          <li><strong>내보내기</strong> — 브라우저가 지원하는 코덱을 자동 감지해 WebM(VP9·VP8+Opus) 또는 MP4(H.264)로 저장합니다. 실시간 녹화라 구간 길이만큼 걸려요.</li>
+          <li><strong>iPhone HEVC(.mov)</strong> — 재생되지 않으면 아이폰 <kbd>설정 → 카메라 → 포맷 → 높은 호환성</kbd>으로 바꿔 촬영하거나 PC에서 H.264 .mp4로 변환해 올리세요.</li>
+        </ul>
+        <p>타인이 만든 영상(방송·드라마·타 채널)을 무단으로 잘라 올리지 마세요. 본인 촬영·이용 허락을 받은 영상에만 사용하세요.</p>
+      </article>
+
+      <article class="manual-card" id="manual-particles">
+        <span class="step-n">TIP 09 · v3.0 파티클 오버레이</span>
+        <h3>음파와 무관하게 비·보케·반짝임을 겹쳐요</h3>
+        <p>오른쪽 <kbd>파티클 오버레이</kbd> 패널에서 <kbd>없음</kbd>·<kbd>비</kbd>·<kbd>보케</kbd>·<kbd>반짝임</kbd>·<kbd>비 + 보케</kbd>·<kbd>둘 다</kbd> 중 골라요. 어떤 음파(미러 바·원형 링·웨이브폼·없음) 위에든 따로 겹치고, MV 모드와 쇼츠 추출 모드 둘 다 적용됩니다.</p>
+        <ul class="manual-list">
+          <li><strong>색상</strong> — 프리셋 6색(화이트·골드·스카이·핑크·바이올렛·민트) 또는 색상 피커로 직접 고르세요.</li>
+          <li><strong>속도 · 밀도</strong> — 느리게/빠르게, 성기게/촘촘하게 조절합니다.</li>
+          <li><strong>방향</strong> — 기본 <kbd>하강</kbd>은 비·별빛이 아래로 내리고 보케가 위로 떠오릅니다(기존 drawRain과 같은 방향). <kbd>상승</kbd>은 반대로 뒤집습니다.</li>
+          <li><strong>반짝임</strong>은 별빛(4꼭지 별)과 빛먼지를 함께 그리며, 밝은 씬에서도 과하지 않도록 투명도를 낮게 누릅니다.</li>
+          <li><code>없음</code>을 고르면 1픽셀도 그리지 않아요.</li>
+        </ul>
+      </article>
+
+      <article class="manual-card" id="manual-kbar">
+        <span class="step-n">TIP 10 · v3.0 카라오케 진행 바 4가지</span>
+        <h3>가사 진행률에 맞춰 바 모양을 골라요</h3>
+        <p>가사 타이포그래피 패널의 <kbd>카라오케 진행 바 스타일</kbd>에서 <kbd>없음(글자만 채우기)</kbd> · <kbd>얇은 직선 바</kbd> · <kbd>글로우 도트 바</kbd> · <kbd>물결 · 점선 바</kbd> 중 고르세요.</p>
+        <ul class="manual-list">
+          <li>바는 현재 가사 줄의 <strong>재생 진행률</strong>에 맞춰 채워지고, 16:9 MV와 9:16 쇼츠 비율 모두에서 가사 아래에 그려집니다.</li>
+          <li>바 스타일을 고르면 <kbd>카라오케</kbd> 배치로 자동 전환되고, <kbd>없음</kbd>은 글자만 진행률만큼 채워요.</li>
+          <li>내보내는 영상에도 미리보기와 똑같이 들어갑니다.</li>
+        </ul>
+      </article>
     </div>
   </section>
 
@@ -1101,6 +1382,9 @@
       <li><strong>긴 곡은 PC 권장 · 렌더 중 탭 유지</strong>렌더링은 실시간 녹화 방식이라 곡 길이만큼 시간이 걸립니다. 렌더 중 탭을 닫거나 백그라운드로 보내면 중단될 수 있으니 탭을 켜 두고, 3분 이상 곡은 PC 크롬·엣지를 권장합니다.</li>
       <li><strong>출력 형식은 WebM</strong>MP4가 아닌 WebM(VP9·VP8 + Opus 오디오)으로 저장됩니다. 유튜브·쇼츠·릴스에는 대부분 그대로 업로드할 수 있으며, MP4가 꼭 필요하면 편집 앱에서 변환하세요(위 TIP 06 참고).</li>
       <li><strong>저작권 및 게시 책임은 이용자 본인</strong>입력한 음원·커버 이미지·가사·자막 파일의 저작권 확인, 결과물의 게시·상업적 이용 가능 여부, 플랫폼 약관 준수 책임은 이용자 본인에게 있습니다. 타인의 음원·이미지를 무단으로 사용하지 마세요.</li>
+      <li><strong>영상 첨부 시 저작권 주의 (v3.0)</strong>타인이 촬영·제작한 영상(방송·드라마·타 채널·타 크리에이터 영상 등)을 무단으로 잘라 쇼츠·릴스에 올리면 저작권침해가 될 수 있습니다. 본인 촬영 영상이나 이용 허락을 받은 영상에만 사용하세요.</li>
+      <li><strong>쇼츠 구간은 60초 이하 권장 · 실시간 녹화 (v3.0)</strong>쇼츠 추출 내보내기는 선택한 구간을 다시 재생하며 녹화하므로 구간 길이만큼 시간이 걸리고, 60초를 넘으면 경고가 표시됩니다. 내보낼 수 있는 최대 길이는 한 번에 3분이며, 내보내는 동안 탭을 유지하세요.</li>
+      <li><strong>영상 코덱 호환 (v3.0)</strong>브라우저가 읽을 수 있는 영상은 MP4(H.264)·WebM 등이며, iPhone HEVC(.mov)는 브라우저·기기에 따라 재생되지 않을 수 있습니다. 그때는 H.264 .mp4로 변환해 올리세요. 내보내기 형식은 브라우저가 지원하는 코덱을 자동으로 고릅니다.</li>
     </ul>
   </section>
 
@@ -1159,6 +1443,22 @@
         <summary>만든 영상의 저작권과 게시 책임은 누구에게 있나요?</summary>
         <p>이 도구는 브라우저 로컬 제작 도구이며, 입력한 음원·커버·가사와 결과물의 저작권 확인, 상업적 이용 가능 여부, 각 플랫폼 약관·저작권 정책 준수 및 게시에 대한 책임은 이용자 본인에게 있습니다. 타인의 음원·이미지를 무단으로 사용하지 마세요.</p>
       </details>
+      <details>
+        <summary>영상 파일을 넣어 9:16 쇼츠 구간만 추출할 수 있나요? (v3.0)</summary>
+        <p>네. 스튜디오 위쪽 <strong>📱 영상 → 9:16 쇼츠 추출</strong> 탭에서 로컬 영상(.mp4·.webm 등)을 첨부하면 1080×1920 비율의 9:16 크롭 프리뷰가 나오고, 시작·끝 슬라이더로 구간을 정해 브라우저 안에서 바로 영상으로 내보냅니다(파일은 서버로 전송되지 않음). 쇼츠·릴스는 60초 이하를 권장하며, 60초를 넘으면 경고가 표시됩니다.</p>
+      </details>
+      <details>
+        <summary>아이폰 HEVC(.mov) 영상이 열리지 않아요. (v3.0)</summary>
+        <p>아이폰 기본 영상(HEVC·.mov)은 브라우저·운영체제에 따라 재생되지 않을 수 있습니다. 아이폰 <strong>설정 → 카메라 → 포맷 → 높은 호환성</strong>으로 바꿔 다시 촬영하거나 PC에서 H.264 .mp4(또는 WebM)로 변환해 올려 주세요. 이 도구는 영상을 서버로 보내지 않으므로 변환도 기기에서 직접 하셔야 합니다.</p>
+      </details>
+      <details>
+        <summary>쇼츠 내보내기는 어떤 형식으로 저장되나요? MP4도 되나요? (v3.0)</summary>
+        <p>브라우저의 MediaRecorder가 지원하는 코덱을 자동으로 감지해 목록에 보여 줍니다. MP4(H.264)를 지원하는 브라우저(크롬·엣지 최신 등)는 MP4, 지원하지 않는 브라우저는 WebM(VP9·VP8 + Opus)으로 저장됩니다. 브라우저에 따라 MP4의 오디오가 AAC 대신 Opus로 들어갈 수 있어 일부 기기·편집 앱 호환이 다를 수 있어요.</p>
+      </details>
+      <details>
+        <summary>비·보케·반짝임 오버레이는 음파를 꺼도 나오나요? (v3.0)</summary>
+        <p>네. 파티클 오버레이는 음파(비주얼라이저)와 무관한 독립 레이어라 <code>없음</code>·미러 바·원형 링·웨이브폼 어느 위에든 따로 겹치게 할 수 있고, MV 모드와 쇼츠 추출 모드 둘 다에 적용됩니다. 기본값은 <code>없음</code>(그리지 않음)입니다.</p>
+      </details>
     </div>
   </section>
 
@@ -1167,7 +1467,7 @@
     <h2>면책 안내 · 공식 출처</h2>
     <p class="tool-disclaimer-main"><strong>이 도구는 비전문가가 제작한 브라우저 로컬 처리 참고용 MV·쇼츠 제작 도구입니다.</strong> 음원·커버·가사는 서버 없이 기기 안에서만 처리되며, 렌더링은 실시간 녹화 방식이라 렌더 중 탭을 닫으면 결과가 저장되지 않을 수 있으니 <strong>탭을 유지하고, 긴 곡은 PC에서 렌더링하세요.</strong> 출력물은 WebM 형식이며 일부 편집 앱·기기에서는 호환이 다를 수 있습니다. 입력한 음원·커버·가사의 저작권과 결과물의 게시·상업적 이용 가능 여부를 최종 확인하고 사용할 책임은 이용자 본인에게 있으며, <strong>저작권 침해·플랫폼 약관 위반에 대한 책임은 지지 않습니다.</strong></p>
     <p class="tool-disclaimer-src"><strong>공식 출처</strong> — <a href="https://developer.mozilla.org/ko/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener">MDN Web Audio API</a> · <a href="https://developer.mozilla.org/ko/docs/Web/API/OfflineAudioContext" target="_blank" rel="noopener">MDN OfflineAudioContext</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder" target="_blank" rel="noopener">MDN MediaRecorder</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/captureStream" target="_blank" rel="noopener">MDN HTMLCanvasElement.captureStream</a> · <a href="https://developer.mozilla.org/ko/docs/Web/API/AnalyserNode" target="_blank" rel="noopener">MDN AnalyserNode</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioDestinationNode" target="_blank" rel="noopener">MDN MediaStreamAudioDestinationNode</a> · <a href="https://webaudio.github.io/web-audio-api/" target="_blank" rel="noopener">W3C Web Audio API 명세</a> · <a href="https://www.w3.org/TR/mediacapture-fromelement/" target="_blank" rel="noopener">W3C Media Capture from DOM Elements</a></p>
-    <p class="tool-disclaimer-note">음원·커버·가사는 서버로 전송되지 않으며(업로드 0바이트), 모든 처리는 이 브라우저 안에서만 이뤄집니다. 테마(다크/라이트) 설정만 이 브라우저의 localStorage에 저장됩니다.</p>
+    <p class="tool-disclaimer-note">음원·커버·가사는 서버로 전송되지 않으며(업로드 0바이트), 모든 처리는 이 브라우저 안에서만 이뤄집니다. 테마(다크/라이트) 설정만 이 브라우저의 localStorage에 저장됩니다. <strong>본 도구는 제작자 정보·워터마크를 결과 영상에 넣지 않습니다.</strong> (사용자가 직접 켜서 입력한 메모만 선택적으로 표시)</p>
   </section>
 
 </main>
@@ -1186,7 +1486,7 @@
       </nav>
     </div>
     <div class="meta">
-      <span>© 2026 BEAT FRAME v2 — 오디오 반응형 MV·쇼츠 스튜디오 · 문의 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a> (수신 전용)</span>
+      <span>© 2026 BEAT FRAME v3.0 — 오디오 반응형 MV·쇼츠 스튜디오 · 문의 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a> (수신 전용)</span>
       <nav class="policy-nav" aria-label="전체 도구 모음 및 정책 안내">
         <a href="https://yunhaer.com/" target="_blank" rel="noopener">전체 도구 모음</a><span class="sep">·</span>
         <a href="https://yunhaer.com/about.html" target="_blank" rel="noopener">소개</a><span class="sep">·</span>
@@ -1404,7 +1704,10 @@ var state = {
   renderState: 'idle', renderProgress: 0, renderElapsed: 0, renderRemain: 0,
   renderOutputSize: 0, renderMime: '', renderFilename: '', renderError: '', renderUrl: '',
   thumbFilename: '', thumbSize: 0,
-  webcodecs: (typeof window.VideoEncoder !== 'undefined' && typeof window.AudioEncoder !== 'undefined')
+  webcodecs: (typeof window.VideoEncoder !== 'undefined' && typeof window.AudioEncoder !== 'undefined'),
+  mode: 'mv',
+  karaokeBar: 'thin',
+  particles: 'none', pColor: '#ffffff', pSpeed: 50, pDensity: 50, pDir: 'down'
 };
 
 /* ─────────── audio engine vars ─────────── */
@@ -2748,6 +3051,175 @@ function drawVisualizer(ctx, W, H, t, fd, th, isPortrait){
   }
 }
 
+/* ─────────── v3.0 particle overlay (independent of visualizer) ─────────── */
+var PARTICLE_FLAGS = { none: 0, rain: 1, bokeh: 2, sparkle: 4, rainBokeh: 3, all: 7 };
+function particleFlags(){ return PARTICLE_FLAGS[state.particles] || 0; }
+function particleSpeedFactor(){ return lerp(0.35, 2.0, clamp(state.pSpeed, 0, 100) / 100); }
+function particleDensityFactor(){ return lerp(0.25, 2.0, clamp(state.pDensity, 0, 100) / 100); }
+function drawParticleOverlay(ctx, W, H, t, fd, th, isPortrait){
+  var f = particleFlags();
+  if (!f) return;
+  var S = Math.min(W, H);
+  var col = /^#[0-9a-fA-F]{6}$/.test(state.pColor || '') ? state.pColor : '#ffffff';
+  var sf = particleSpeedFactor(), df = particleDensityFactor();
+  var dirUp = state.pDir === 'up';
+  var hi = fd && typeof fd.high === 'number' ? fd.high : 0;
+  var mid = fd && typeof fd.mid === 'number' ? fd.mid : 0;
+  var lvBass = fd && typeof fd.bass === 'number' ? fd.bass : 0;
+  var bt = fd && typeof fd.beat === 'number' ? fd.beat : 0;
+  var k, i;
+
+  // ── rain streaks · default direction = falling (Δy > 0 with time), same as drawRain ──
+  if (f & 1){
+    var n = Math.round(84 * df);
+    ctx.save(); ctx.lineCap = 'round';
+    for (k = 0; k < n; k++){
+      var a = rnd(k * 5 + 11), b = rnd(k * 5 + 12), c = rnd(k * 5 + 13);
+      var sp = (0.30 + 0.75 * c) * sf;
+      var len = H * (0.030 + 0.070 * c) * (0.7 + 0.6 * hi);
+      var ph = ((((b + (dirUp ? -1 : 1) * t * sp) % 1) + 1) % 1);
+      var py = ph * (H + len) - len;
+      var pxx = a * W + (1 - py / H) * H * 0.06;
+      var al = clamp(0.12 + 0.30 * hi + 0.10 * mid, 0.08, 0.5);
+      ctx.strokeStyle = hexA(col, al);
+      ctx.lineWidth = Math.max(1, S * 0.0017) * (0.7 + 0.7 * c);
+      ctx.beginPath(); ctx.moveTo(pxx, py); ctx.lineTo(pxx - len * 0.16, py + len); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // ── bokeh orbs · default direction = rising (keeps v2 drawRain bokeh behaviour) ──
+  if (f & 2){
+    var nb = Math.round(26 * df);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (i = 0; i < nb; i++){
+      var r1 = rnd(i * 3 + 1), r2 = rnd(i * 3 + 2), r3 = rnd(i * 3 + 3);
+      var bi = Math.floor(r1 * 32);
+      var v = (fd && fd.bands && fd.bands[bi]) || 0.2;
+      var rad = S * (0.016 + 0.050 * r2) * (0.7 + 0.8 * v + 0.2 * bt);
+      var spB = (0.014 + 0.042 * r3) * sf;
+      var yy = ((((r2 + 1) + (dirUp ? 1 : -1) * t * spB) % 1) + 1) % 1;
+      var x = (((r1 * W + Math.sin(t * 0.5 + i * 1.7) * W * 0.03) % W) + W) % W;
+      var y = yy * (H + rad * 2) - rad;
+      var al2 = 0.06 + 0.22 * v + 0.08 * bt;
+      var g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+      g.addColorStop(0, hexA(col, al2)); g.addColorStop(0.6, hexA(col, al2 * 0.35)); g.addColorStop(1, hexA(col, 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // ── sparkle: star light + light dust · capped alpha so bright scenes stay calm ──
+  if (f & 4){
+    var ns = Math.round(46 * df);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (var j = 0; j < ns; j++){
+      var q1 = rnd(j * 7 + 21), q2 = rnd(j * 7 + 22), q3 = rnd(j * 7 + 23), q4 = rnd(j * 7 + 24);
+      var ssp = (0.022 + 0.05 * q4) * sf;
+      var sy = ((((q2 + (dirUp ? -1 : 1) * t * ssp) % 1) + 1) % 1) * (H + 20) - 10;
+      var sx = (((q1 * W + Math.sin(t * 0.35 + j * 2.3) * W * 0.02) % W) + W) % W;
+      var tw = 0.5 + 0.5 * Math.sin(t * (1.4 + q3 * 2.2) * (0.5 + sf * 0.5) + j * 1.9);
+      tw = Math.pow(tw, 2.2);
+      var isDust = (j % 3 !== 0);
+      var al3 = (isDust ? 0.16 : 0.40) * (0.22 + 0.78 * tw);
+      if (isDust){
+        var dr = Math.max(0.7, (0.7 + 1.2 * q3) * (S / 720));
+        ctx.fillStyle = hexA(col, al3);
+        ctx.beginPath(); ctx.arc(sx, sy, dr, 0, Math.PI * 2); ctx.fill();
+      } else {
+        var R = S * (0.0045 + 0.0065 * q3);
+        ctx.save();
+        ctx.translate(sx, sy); ctx.rotate(t * 0.25 + j);
+        ctx.fillStyle = hexA(col, al3);
+        ctx.beginPath();
+        for (var p = 0; p < 8; p++){
+          var ang = p * Math.PI / 4;
+          var rad2 = (p % 2 === 0) ? R : R * 0.28;
+          var xx = Math.cos(ang) * rad2, yyy = Math.sin(ang) * rad2;
+          if (p === 0) ctx.moveTo(xx, yyy); else ctx.lineTo(xx, yyy);
+        }
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+}
+
+/* ─────────── v3.0 karaoke progress bar styles ─────────── */
+function drawKaraokeBar(ctx, th, px, cy, prog, maxW, ax, align, t, lineCount){
+  var style = state.karaokeBar || 'thin';
+  if (style === 'none') return;
+  var barW = Math.min(maxW * 0.72, px * 11);
+  if (!(barW > 4)) return;
+  var bx = align === 'center' ? ax - barW / 2 : (align === 'right' ? ax - barW : ax);
+  // wrapped lyrics: sit the bar below the LAST wrapped line (+ margin), not through it
+  var nLines = Math.max(1, lineCount || 1);
+  var cY = cy + (nLines - 1) * px * 1.2 / 2 + px * 1.05;
+  var bh = Math.max(2, px * 0.07);
+  var p = clamp(prog, 0, 1);
+  var g = ctx.createLinearGradient(bx, 0, bx + barW, 0);
+  g.addColorStop(0, th.accent); g.addColorStop(1, th.accent3);
+  ctx.save();
+  if (style === 'glow'){
+    var gh = Math.max(1.5, px * 0.045);
+    ctx.fillStyle = 'rgba(255,255,255,0.16)';
+    roundRect(ctx, bx, cY - gh / 2, barW, gh, 99); ctx.fill();
+    ctx.save();
+    ctx.shadowColor = hexA(th.accent, 0.95); ctx.shadowBlur = px * 0.5;
+    ctx.fillStyle = g;
+    roundRect(ctx, bx, cY - gh / 2, Math.max(gh, barW * p), gh, 99); ctx.fill();
+    ctx.restore();
+    if (p > 0.004){
+      var dx = bx + Math.max(gh, barW * p);
+      var rr = Math.max(3, px * 0.085);
+      var og = ctx.createRadialGradient(dx, cY, 0, dx, cY, rr * 3.2);
+      og.addColorStop(0, hexA(th.accent3, 0.9)); og.addColorStop(0.4, hexA(th.accent, 0.45)); og.addColorStop(1, hexA(th.accent, 0));
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = og; ctx.beginPath(); ctx.arc(dx, cY, rr * 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(dx, cY, rr, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (style === 'wave'){
+    // dashed baseline + undulating dotted wave
+    ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+    ctx.lineWidth = Math.max(1, px * 0.018);
+    ctx.setLineDash([Math.max(2, barW / 64), Math.max(2, barW / 64)]);
+    ctx.beginPath(); ctx.moveTo(bx, cY); ctx.lineTo(bx + barW, cY); ctx.stroke();
+    ctx.setLineDash([]);
+    var N = 28;
+    var dotR = Math.max(1.4, px * 0.032);
+    var amp = Math.max(1.5, px * 0.055);
+    for (var i = 0; i < N; i++){
+      var u = (i + 0.5) / N;
+      var wy = cY + Math.sin(i * 0.85 + t * 3.0) * amp * (0.35 + 0.65 * u);
+      if (u <= p){
+        ctx.save();
+        ctx.shadowColor = hexA(th.accent, 0.9); ctx.shadowBlur = px * 0.3;
+        ctx.fillStyle = (i % 2 === 0) ? th.accent3 : th.accent;
+        ctx.beginPath(); ctx.arc(bx + u * barW, wy, dotR * 1.3, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      } else {
+        ctx.fillStyle = hexA(th.text, 0.22);
+        ctx.beginPath(); ctx.arc(bx + u * barW, wy, dotR, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  } else {
+    // thin straight bar (v2 default)
+    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+    roundRect(ctx, bx, cY - bh / 2, barW, bh, 99); ctx.fill();
+    ctx.fillStyle = g;
+    roundRect(ctx, bx, cY - bh / 2, Math.max(bh, barW * p), bh, 99); ctx.fill();
+    if (p > 0.004){
+      var kx = bx + Math.max(bh, barW * p);
+      ctx.fillStyle = th.accent3;
+      ctx.beginPath(); ctx.arc(kx, cY, Math.max(2, bh * 0.95), 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
 /* ─────────── title / lyrics / progress ─────────── */
 function drawTitle(ctx, W, H, th, isPortrait){
   var title = String(state.title || '').trim() || 'Untitled Track';
@@ -2826,7 +3298,7 @@ function drawLyricLine(ctx, line, W, cy, px, th, alpha, isCurrent, maxW, karaoke
       ctx.fillText(lines[i], tx, yy);
     }
     ctx.restore();
-    return;
+    return lines.length;
   }
   if (outW > 0.3){
     ctx.strokeStyle = 'rgba(0,0,0,0.82)'; ctx.lineWidth = outW; ctx.lineJoin = 'round'; ctx.miterLimit = 2;
@@ -2860,6 +3332,17 @@ function drawLyricLine(ctx, line, W, cy, px, th, alpha, isCurrent, maxW, karaoke
     for (i = 0; i < lines.length; i++) ctx.fillText(lines[i], tx, startY + i * lh);
   }
   ctx.restore();
+  return lines.length;
+}
+
+function lyricWrapCount(ctx, text, px, maxW){
+  var f = lyricFontMeta();
+  ctx.save();
+  ctx.font = lyricFontCss(px);
+  if ('letterSpacing' in ctx) ctx.letterSpacing = (px * f.spacing).toFixed(2) + 'px';
+  var n = wrapLines(ctx, lyricDisplayText(text), maxW).length;
+  ctx.restore();
+  return n;
 }
 
 function drawLyrics(ctx, W, H, t, th, isPortrait, ly){
@@ -2887,20 +3370,19 @@ function drawLyrics(ctx, W, H, t, th, isPortrait, ly){
     if (next) drawLyricLine(ctx, next, W, cy + px * 2.10, px * 0.48, th, 0.45, false, maxW, false, 0, ax, align);
   } else {
     if (prev) drawLyricLine(ctx, prev, W, cy - px * 1.50, px * 0.46, th, 0.42, false, maxW, false, 0, ax, align);
-    if (next) drawLyricLine(ctx, next, W, cy + (layout === 'karaoke' ? px * 1.78 : px * 1.55), px * 0.46, th, 0.42, false, maxW, false, 0, ax, align);
+    if (next){
+      var nextShift = 0;
+      if (layout === 'karaoke'){
+        var curWrap = Math.max(1, lyricWrapCount(ctx, cur.text, px, maxW));
+        nextShift = (curWrap - 1) * px * 1.2 / 2;
+      }
+      drawLyricLine(ctx, next, W, cy + (layout === 'karaoke' ? px * 1.78 : px * 1.55) + nextShift, px * 0.46, th, 0.42, false, maxW, false, 0, ax, align);
+    }
   }
   var prog = clamp((t - cur.start) / Math.max(0.01, cur.end - cur.start), 0, 1);
-  drawLyricLine(ctx, cur, W, cy, px, th, 1, true, maxW, layout === 'karaoke', prog, ax, align);
+  var curLines = drawLyricLine(ctx, cur, W, cy, px, th, 1, true, maxW, layout === 'karaoke', prog, ax, align);
   if (layout === 'karaoke'){
-    var barW = Math.min(maxW * 0.72, px * 11), bh = Math.max(2, px * 0.07);
-    var bx = align === 'center' ? ax - barW / 2 : (align === 'right' ? ax - barW : ax);
-    var by = cy + px * 1.02;
-    ctx.fillStyle = 'rgba(255,255,255,0.22)';
-    roundRect(ctx, bx, by, barW, bh, 99); ctx.fill();
-    var g = ctx.createLinearGradient(bx, 0, bx + barW, 0);
-    g.addColorStop(0, th.accent); g.addColorStop(1, th.accent3);
-    ctx.fillStyle = g;
-    roundRect(ctx, bx, by, Math.max(bh, barW * prog), bh, 99); ctx.fill();
+    drawKaraokeBar(ctx, th, px, cy, prog, maxW, ax, align, t, curLines);
   }
   ctx.restore();
 }
@@ -2965,9 +3447,10 @@ function drawScene(ctx, W, H, t, fd){
   drawBackground(ctx, W, H, t, fd, th, isPortrait);
   var ly = state.lyrics.length ? lyricsAt(t) : { cur: null, prev: null, next: null };
   ctx.save();
-  if (state.lyricLayout === 'center' && ly.cur) ctx.globalAlpha = 0.52;
+  if ((state.lyricLayout === 'center' || state.lyricLayout === 'karaoke') && ly.cur) ctx.globalAlpha = 0.52;
   drawVisualizer(ctx, W, H, t, fd, th, isPortrait);
   ctx.restore();
+  drawParticleOverlay(ctx, W, H, t, fd, th, isPortrait);
   drawTitle(ctx, W, H, th, isPortrait);
   lastDrawTexts.push(String(state.title || '').trim() || 'Untitled Track');
   var artistTxt = String(state.artist || '').trim();
@@ -3002,6 +3485,7 @@ var previewRaf = 0;
 function previewLoop(){
   previewRaf = requestAnimationFrame(previewLoop);
   if (state.renderState === 'rendering') return;
+  if (state.mode !== 'mv') return;
   var c = $('preview');
   if (!c) return;
   var clockT = performance.now() / 1000;
@@ -3184,6 +3668,20 @@ function updateUI(){
   $('themeIcon').textContent = state.theme === 'dark' ? '☀︎' : '☾';
   $('themeLabel').textContent = state.theme === 'dark' ? '라이트 모드' : '다크 모드';
   updateModeBadge();
+  // v3.0 #2 particles
+  document.querySelectorAll('#particleChips .chip').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-particles') === state.particles)); });
+  document.querySelectorAll('#pColorPresets .p-swatch').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-pcolor').toLowerCase() === String(state.pColor).toLowerCase())); });
+  if ($('pColorVal')) $('pColorVal').textContent = state.pColor;
+  var cp = $('pColorPicker'); if (cp && cp.value.toLowerCase() !== String(state.pColor).toLowerCase()) cp.value = state.pColor;
+  if ($('pSpeedVal')) $('pSpeedVal').textContent = state.pSpeed;
+  if ($('pDensityVal')) $('pDensityVal').textContent = state.pDensity;
+  setSegPressed('#pDirSeg', 'data-pdir', state.pDir);
+  var pdh = $('pDirHint');
+  if (pdh) pdh.textContent = state.pDir === 'up' ? '상승 = 비·별빛 상승 · 보케 하강' : '하강 = 비·별빛 하강 · 보케 상승';
+  // v3.0 #3 karaoke bar style
+  document.querySelectorAll('#karaokeBarChips .chip').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-kbar') === state.karaokeBar)); });
+  var kbh = $('karaokeBarHint');
+  if (kbh) kbh.textContent = state.lyricLayout === 'karaoke' ? (state.karaokeBar === 'none' ? '글자만 채우기 · 바 없음' : '카라오케 배치에 표시') : '카라오케 배치에서 표시';
 }
 
 /* ─────────── rendering (MediaRecorder + captureStream + MediaStreamDestination) ─────────── */
@@ -3383,6 +3881,797 @@ async function exportThumb(){
   state.thumbFilename = fname; state.thumbSize = blob.size;
   setTimeout(function(){ try { URL.revokeObjectURL(url); } catch(e){} }, 5000);
   toast('썸네일 PNG(' + sz.w + '×' + sz.h + ')를 저장했습니다');
+}
+
+/* ─────────── v3.0 shorts extraction engine (local video → 9:16) ─────────── */
+var SH_MAX = 500 * 1024 * 1024;
+var SH_QUALITIES = { hd: { w: 720, h: 1280 }, fhd: { w: 1080, h: 1920 } };
+var sh = {
+  loaded: false, name: '', url: '', duration: 0, vw: 0, vh: 0, size: 0,
+  start: 0, end: 0, quality: 'fhd', fit: 'cover', cropX: 50, cropY: 50,
+  playing: false, probing: false,
+  exportState: 'idle', exportProgress: 0, exportElapsed: 0, exportRemain: 0,
+  exportSize: 0, exportMime: '', exportFilename: '', exportUrl: '', exportError: '',
+  thumbFilename: '', thumbSize: 0,
+  codecs: [], formatSel: 'auto', errText: ''
+};
+var shCtl = null;
+var shAudio = { ctx: null, src: null, gain: null, el: null, dest: null, routed: '' };
+var shLastExportUI = 0;
+
+function shDelay(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+function shTimeTag(sec){
+  sec = Math.max(0, sec || 0);
+  var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+  return (m < 10 ? '0' : '') + m + 'm' + (s < 10 ? '0' : '') + s + 's';
+}
+function shortsTargetSize(){
+  var q = SH_QUALITIES[sh.quality] || SH_QUALITIES.fhd;
+  return { w: q.w, h: q.h };
+}
+function shortsCodecCandidates(){
+  return [
+    { id: 'mp4-aac', label: 'MP4 · H.264 + AAC', mimes: ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2'], ext: 'mp4', base: 'video/mp4' },
+    { id: 'mp4', label: 'MP4 · H.264 (오디오 AAC/Opus)', mimes: ['video/mp4;codecs=avc1', 'video/mp4'], ext: 'mp4', base: 'video/mp4' },
+    { id: 'webm-vp9', label: 'WebM · VP9 + Opus', mimes: ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp9'], ext: 'webm', base: 'video/webm' },
+    { id: 'webm-vp8', label: 'WebM · VP8 + Opus', mimes: ['video/webm;codecs=vp8,opus', 'video/webm;codecs=vp8'], ext: 'webm', base: 'video/webm' },
+    { id: 'webm', label: 'WebM (브라우저 기본)', mimes: ['video/webm'], ext: 'webm', base: 'video/webm' }
+  ];
+}
+function detectShortsCodecs(){
+  var out = [];
+  if (typeof window.MediaRecorder === 'undefined'){ sh.codecs = []; return out; }
+  var cands = shortsCodecCandidates();
+  for (var i = 0; i < cands.length; i++){
+    var c = cands[i], mime = '';
+    for (var j = 0; j < c.mimes.length; j++){
+      try { if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(c.mimes[j])){ mime = c.mimes[j]; break; } } catch(e){}
+    }
+    if (mime) out.push({ id: c.id, label: c.label, mime: mime, ext: c.ext, base: c.base });
+  }
+  sh.codecs = out;
+  return out;
+}
+function pickShortsFormat(){
+  var list = sh.codecs && sh.codecs.length ? sh.codecs : detectShortsCodecs();
+  if (!list.length) return null;
+  var sel = $('shFormat') ? $('shFormat').value : 'auto';
+  for (var i = 0; i < list.length; i++) if (list[i].id === sel) return list[i];
+  return list[0];
+}
+function refreshShortsFormatUI(){
+  var list = detectShortsCodecs();
+  var sel = $('shFormat'), hint = $('shFormatHint'), badge = $('shCodecBadge');
+  if (sel){
+    var cur = sel.value || 'auto';
+    while (sel.firstChild) sel.removeChild(sel.firstChild);
+    var o0 = document.createElement('option');
+    o0.value = 'auto';
+    o0.textContent = list.length ? ('자동 (권장 · ' + list[0].label + ')') : '지원 코덱 없음';
+    sel.appendChild(o0);
+    for (var i = 0; i < list.length; i++){
+      var o = document.createElement('option');
+      o.value = list[i].id; o.textContent = list[i].label;
+      sel.appendChild(o);
+    }
+    var found = false;
+    for (var k = 0; k < list.length; k++) if (list[k].id === cur) found = true;
+    sel.value = (cur === 'auto' || found) ? cur : 'auto';
+    sh.formatSel = sel.value;
+  }
+  if (hint){
+    if (!list.length) hint.textContent = '이 브라우저는 MediaRecorder 영상 녹화를 지원하지 않습니다.';
+    else hint.textContent = '감지된 형식: ' + list.map(function(c){ return c.label; }).join(' / ') + '. 형식을 바꾸면 그 코덱으로 저장합니다. MP4가 안 되면 WebM을 쓰세요.';
+  }
+  if (badge){
+    if (!list.length){ badge.textContent = '코덱 미지원'; badge.className = 'badge'; }
+    else { var pf = pickShortsFormat(); badge.textContent = '자동 코덱: ' + (pf ? pf.label : '—'); badge.className = 'badge on'; }
+  }
+}
+function showShVideoMsg(text, kind){
+  var el = $('shVideoMsg');
+  if (!el) return;
+  if (!text){ el.hidden = true; el.textContent = ''; el.className = 'info-box'; return; }
+  el.hidden = false; el.textContent = text;
+  el.className = 'info-box' + (kind === 'err' ? ' err' : (kind === 'ok' ? ' ok' : ''));
+}
+function hideShortsResult(){
+  $('shResultWrap').hidden = true;
+  if (sh.exportUrl){ try { URL.revokeObjectURL(sh.exportUrl); } catch(e){} }
+  sh.exportUrl = ''; sh.exportSize = 0; sh.exportFilename = ''; sh.exportMime = '';
+  sh.exportState = 'idle'; sh.exportProgress = 0; sh.exportElapsed = 0; sh.exportRemain = 0; sh.exportError = '';
+  var v = $('shResultVideo');
+  if (v){ try { v.removeAttribute('src'); v.load(); } catch(e){} }
+  updateShortsExportUI();
+}
+function handleVideoFile(file){
+  if (!file) return;
+  if (!/^video\//.test(file.type || '') && !/\.(mp4|m4v|webm|mov|mkv|ogv|3gp)$/i.test(file.name || '')){ toast('영상 파일을 선택하세요 (MP4 · WebM · MOV 등)'); return; }
+  if (file.size > SH_MAX){ toast('파일이 너무 큽니다. 최대 500MiB (약 524MB) 이하 영상을 사용하세요.'); return; }
+  if (sh.exporting) cancelShortsExport();
+  cancelShortsDurProbe();
+  pauseShortsVideo();
+  if (sh.url){ try { URL.revokeObjectURL(sh.url); } catch(e){} }
+  sh.url = URL.createObjectURL(file);
+  sh.name = file.name; sh.size = file.size;
+  sh.loaded = false; sh.duration = 0; sh.vw = 0; sh.vh = 0; sh.playing = false; sh.probing = false;
+  sh.start = 0; sh.end = 0; sh.errText = '';
+  hideShortsResult();
+  var v = $('shVideo');
+  try { v.pause(); } catch(e){}
+  v.removeAttribute('src');
+  try { v.load(); } catch(e){}
+  v.src = sh.url;
+  try { v.load(); } catch(e){}
+  $('shEmpty').hidden = true;
+  $('shTrackCard').hidden = false;
+  $('shVidName').textContent = file.name;
+  $('shVidMeta').textContent = '영상 정보를 읽는 중…';
+  $('shRangeInfo').className = 'range-info';
+  $('shRangeInfo').textContent = '영상 정보를 읽는 중…';
+  $('shRangeWarn').hidden = true;
+  var st0 = $('shStart'), en0 = $('shEnd');
+  if (st0){ st0.max = '0'; st0.value = '0'; st0.disabled = true; }
+  if (en0){ en0.max = '0'; en0.value = '0'; en0.disabled = true; }
+  if ($('shStartVal')) $('shStartVal').textContent = '0:00.0';
+  if ($('shEndVal')) $('shEndVal').textContent = '0:00.0';
+  $('shTimeDur').textContent = '0:00';
+  $('shTimeNow').textContent = '0:00.0';
+  $('shSeek').value = '0';
+  $('shVidBadge').textContent = 'LOCAL';
+  showShVideoMsg('', '');
+  updateShortsUI();
+  if (window.console) console.info('[BEAT FRAME v3] video attached', file.name, file.size, file.type || '');
+}
+function shortsCodecFailMessage(isMov, code){
+  var msg = '이 영상은 브라우저에서 열 수 없어요' + (code ? ' (오류 코드 ' + code + ')' : '') + '. ';
+  if (isMov){
+    msg += 'iPhone HEVC(.mov) 영상은 브라우저 호환 문제로 재생되지 않을 수 있습니다. 아이폰 설정 → 카메라 → 포맷 → "높은 호환성"으로 바꿔 촬영하거나, PC에서 H.264 .mp4(또는 WebM)로 변환해 올려 주세요.';
+  } else {
+    msg += 'MP4(H.264) · WebM인지 확인하고, iPhone HEVC(.mov)는 H.264 .mp4로 변환해 올려 주세요.';
+  }
+  return msg;
+}
+function onShortsMetadata(){
+  var v = $('shVideo');
+  if (!sh.url || (v.currentSrc && v.currentSrc !== sh.url)) return;
+  sh.vw = v.videoWidth || 0; sh.vh = v.videoHeight || 0;
+  if (!sh.vw || !sh.vh){
+    // container parsed but codec not decodable (e.g. iPhone HEVC .mov in Chromium)
+    sh.loaded = false; sh.playing = false; sh.probing = false; sh.duration = 0;
+    cancelShortsDurProbe();
+    var isMov0 = /\.(mov|m4v)$/i.test(sh.name || '');
+    pauseShortsVideo();
+    showShVideoMsg(shortsCodecFailMessage(isMov0, 4), 'err');
+    sh.errText = '⚠ 이 영상의 코덱을 브라우저가 재생할 수 없어 구간을 정할 수 없습니다. 왼쪽 안내를 확인하세요.';
+    $('shVidMeta').textContent = '재생할 수 없는 코덱 · ' + (sh.name || '');
+    $('shStart').disabled = true; $('shEnd').disabled = true;
+    updateShortsRangeUI();
+    syncShortsTransport();
+    updateShortsUI();
+    toast('이 영상은 브라우저에서 재생할 수 없는 코덱입니다. 안내를 확인하세요.');
+    if (window.console) console.warn('[BEAT FRAME v3] video codec not decodable', sh.name, sh.vw, sh.vh);
+    return;
+  }
+  var dur0 = v.duration;
+  if (Number.isFinite(dur0) && dur0 > 0){
+    sh.duration = dur0;
+    sh.probing = false;
+    initShortsLoaded();
+    return;
+  }
+  // F2: WebM without duration metadata (e.g. MediaRecorder output) reports Infinity/NaN/0.
+  // Measure the real length with the seek-to-end trick, then reset to 0 and init the range.
+  sh.duration = 0; sh.loaded = false; sh.playing = false; sh.probing = true; sh.errText = '';
+  $('shVidMeta').textContent = '영상 길이를 측정하는 중…';
+  $('shVidMeta').title = '';
+  $('shStart').disabled = true; $('shEnd').disabled = true;
+  updateShortsRangeUI();
+  syncShortsTransport();
+  updateShortsExportUI();
+  if (window.console) console.info('[BEAT FRAME v3] video duration missing, probing', sh.name, dur0);
+  probeShortsDuration(sh.url);
+}
+var shDurProbe = { token: 0, cancel: null };
+function cancelShortsDurProbe(){
+  shDurProbe.token++;
+  if (shDurProbe.cancel){ var c = shDurProbe.cancel; shDurProbe.cancel = null; try { c(); } catch(e){} }
+}
+function initShortsLoaded(){
+  var v = $('shVideo');
+  sh.loaded = true; sh.probing = false; sh.errText = '';
+  var durMax = Math.max(0.2, sh.duration);
+  var sStart = $('shStart'), sEnd = $('shEnd');
+  sStart.min = '0'; sStart.max = String(durMax); sStart.step = '0.1'; sStart.disabled = false;
+  sEnd.min = '0'; sEnd.max = String(durMax); sEnd.step = '0.1'; sEnd.disabled = false;
+  sStart.value = '0';
+  var end0 = Math.min(durMax, 60);
+  sEnd.value = String(end0);
+  sh.start = 0; sh.end = end0;
+  try { v.currentTime = 0; } catch(e){}
+  $('shVidMeta').textContent = fmtShort(sh.duration) + ' · ' + sh.vw + '×' + sh.vh + (sh.duration > 60.5 ? ' · 60초 이하 구간 권장' : '');
+  $('shTimeDur').textContent = fmtShort(sh.duration);
+  $('shSeek').value = '0';
+  showShVideoMsg('', '');
+  ensureShAudio();
+  routeShAudio('preview');
+  updateShortsRangeUI();
+  syncShortsTransport();
+  updateShortsUI();
+  drawShortsPreviewNow();
+  toast('영상 준비 완료 · ' + fmtShort(sh.duration) + ' (' + sh.name + ')');
+  if (window.console) console.info('[BEAT FRAME v3] video metadata', sh.duration, sh.vw, sh.vh);
+}
+function failShortsDurationProbe(msg){
+  sh.loaded = false; sh.probing = false; sh.playing = false; sh.duration = 0;
+  pauseShortsVideo();
+  showShVideoMsg(msg, 'err');
+  sh.errText = '⚠ ' + msg;
+  $('shVidMeta').textContent = '길이를 읽을 수 없음 · ' + (sh.name || '');
+  $('shStart').disabled = true; $('shEnd').disabled = true;
+  updateShortsRangeUI();
+  syncShortsTransport();
+  updateShortsUI();
+  toast('영상 길이를 읽을 수 없습니다. 다른 형식으로 변환해 다시 시도하세요.');
+  if (window.console) console.warn('[BEAT FRAME v3] video duration probe failed', sh.name);
+}
+function probeShortsDuration(url){
+  var v = $('shVideo');
+  cancelShortsDurProbe();
+  var token = shDurProbe.token;
+  var finished = false, tm = 0;
+  function cleanup(){
+    v.removeEventListener('durationchange', onEvt);
+    v.removeEventListener('timeupdate', onEvt);
+    v.removeEventListener('seeked', onEvt);
+    clearTimeout(tm);
+    if (shDurProbe.cancel === cancelProbe) shDurProbe.cancel = null;
+  }
+  function cancelProbe(){ finished = true; cleanup(); }
+  function finish(){
+    if (finished) return; finished = true; cleanup();
+    if (token !== shDurProbe.token || !sh.url || sh.url !== url || $('shVideo') !== v) return;
+    sh.duration = v.duration;
+    try { v.currentTime = 0; } catch(e){}
+    initShortsLoaded();
+    if (window.console) console.info('[BEAT FRAME v3] video duration probed', sh.duration, sh.vw, sh.vh);
+  }
+  function onEvt(){
+    if (finished) return;
+    if (Number.isFinite(v.duration) && v.duration > 0) finish();
+  }
+  shDurProbe.cancel = cancelProbe;
+  v.addEventListener('durationchange', onEvt);
+  v.addEventListener('timeupdate', onEvt);
+  v.addEventListener('seeked', onEvt);
+  tm = setTimeout(function(){
+    if (finished) return;
+    if (Number.isFinite(v.duration) && v.duration > 0){ finish(); return; }
+    finished = true; cleanup();
+    if (token !== shDurProbe.token || !sh.url || sh.url !== url) return;
+    failShortsDurationProbe('영상 길이(재생 시간)를 읽을 수 없어 구간을 정할 수 없습니다. 파일이 손상되었거나 지원하지 않는 형식일 수 있으니 MP4(H.264) · WebM으로 변환해 다시 올려 주세요.');
+  }, 3000);
+  try { v.currentTime = 1e9; }
+  catch(e){
+    finished = true; cleanup();
+    if (token === shDurProbe.token) failShortsDurationProbe('영상 길이(재생 시간)를 읽을 수 없어 구간을 정할 수 없습니다. 다른 형식으로 변환해 다시 올려 주세요.');
+  }
+}
+function onShortsError(){
+  var v = $('shVideo');
+  if (!sh.url || (v.currentSrc && v.currentSrc !== sh.url)) return;
+  var code = v.error ? v.error.code : 0;
+  if (code === 1) return; // aborted by replacing src
+  cancelShortsDurProbe();
+  sh.loaded = false; sh.playing = false; sh.probing = false; sh.duration = 0;
+  pauseShortsVideo();
+  var isMov = /\.(mov|m4v)$/i.test(sh.name || '');
+  showShVideoMsg(shortsCodecFailMessage(isMov, code), 'err');
+  sh.errText = '⚠ 영상을 열 수 없어 구간을 정할 수 없습니다. 왼쪽 안내를 확인하세요.';
+  $('shVidMeta').textContent = '재생할 수 없는 형식 · ' + (sh.name || '');
+  $('shStart').disabled = true; $('shEnd').disabled = true;
+  updateShortsRangeUI();
+  syncShortsTransport();
+  updateShortsUI();
+  toast('이 영상은 브라우저에서 재생할 수 없습니다. 안내를 확인하세요.');
+  if (window.console) console.warn('[BEAT FRAME v3] video error', code, sh.name);
+}
+function readShortsRange(){
+  var dur = sh.duration || 0;
+  var a = parseFloat(($('shStart') || {}).value), b = parseFloat(($('shEnd') || {}).value);
+  if (!isFinite(a)) a = 0;
+  if (!isFinite(b)) b = dur;
+  a = clamp(a, 0, dur); b = clamp(b, 0, dur);
+  var err = '';
+  if (dur > 0 && !(b > a + 0.19)) err = '끝 지점은 시작 지점보다 0.2초 이상 커야 합니다. (시작 ' + fmtClock(a) + ' ~ 끝 ' + fmtClock(b) + ')';
+  return { ok: !err && sh.loaded && dur > 0, start: a, end: b, len: Math.max(0, b - a), err: err };
+}
+function updateShortsRangeUI(){
+  var info = $('shRangeInfo'), warn = $('shRangeWarn');
+  var sV = $('shStartVal'), eV = $('shEndVal');
+  if (sV) sV.textContent = fmtClock(parseFloat($('shStart').value) || 0);
+  if (eV) eV.textContent = fmtClock(parseFloat($('shEnd').value) || 0);
+  if (!sh.loaded){
+    if (info){ info.className = sh.errText && sh.errText.indexOf('⚠') === 0 ? 'range-info err' : 'range-info'; info.textContent = sh.probing ? '영상 길이를 측정하는 중…' : (sh.errText || '영상을 첨부하면 구간이 여기에 표시됩니다.'); }
+    if (warn) warn.hidden = true;
+    return;
+  }
+  var r = readShortsRange();
+  if (r.err){
+    if (info){ info.className = 'range-info err'; info.textContent = '⚠ ' + r.err; }
+    if (warn) warn.hidden = true;
+    return;
+  }
+  sh.start = r.start; sh.end = r.end;
+  var sz = shortsTargetSize();
+  if (info){
+    info.className = 'range-info';
+    info.textContent = '구간 ' + fmtClock(r.start) + ' ~ ' + fmtClock(r.end) + ' (' + r.len.toFixed(1) + '초) · ' + sz.w + '×' + sz.h + (sh.fit === 'blur' ? ' · 배경 블러' : ' · 꽉 채우기') + ' · 내보내기 예상 약 ' + Math.max(1, Math.ceil(r.len)) + '초';
+  }
+  if (warn){
+    if (r.len > 60.05){
+      warn.hidden = false;
+      warn.textContent = '⚠ 권장 60초를 넘었습니다 (' + r.len.toFixed(1) + '초). 쇼츠·릴스는 60초 이하를 권장하며, 길수록 내보내기 시간도 길어집니다.';
+    } else warn.hidden = true;
+  }
+}
+function onShortsRangeInput(which){
+  var dur = sh.duration || 0;
+  var sS = $('shStart'), sE = $('shEnd');
+  var a = parseFloat(sS.value) || 0, b = parseFloat(sE.value) || 0;
+  if (which === 'start'){
+    a = clamp(a, 0, dur); sS.value = String(a);
+    if (a > b - 0.2){ b = Math.min(dur, a + 0.2); sE.value = String(b); }
+  } else {
+    b = clamp(b, 0, dur); sE.value = String(b);
+    if (b < a + 0.2){ a = Math.max(0, b - 0.2); sS.value = String(a); }
+  }
+  updateShortsRangeUI();
+  if (sh.loaded){
+    try { $('shVideo').currentTime = clamp(which === 'start' ? a : Math.max(a, b - 0.05), 0, dur); } catch(e){}
+  }
+  syncShortsTransport();
+}
+function applyShortsPreset(name){
+  if (!sh.loaded) return;
+  var dur = sh.duration;
+  var a = 0, b = dur;
+  if (name === 'first15') b = Math.min(dur, 15);
+  else if (name === 'first30') b = Math.min(dur, 30);
+  else if (name === 'first60') b = Math.min(dur, 60);
+  b = Math.max(Math.min(b, dur), Math.min(0.2, dur));
+  $('shStart').value = String(a);
+  $('shEnd').value = String(b);
+  updateShortsRangeUI();
+  try { $('shVideo').currentTime = a; } catch(e){}
+  syncShortsTransport();
+}
+function setShortsBoundary(which){
+  if (!sh.loaded){ toast('먼저 영상을 첨부하세요'); return; }
+  var v = $('shVideo');
+  var t = clamp(v.currentTime || 0, 0, sh.duration);
+  if (which === 'start'){
+    $('shStart').value = String(t);
+    if (parseFloat($('shEnd').value) < t + 0.2) $('shEnd').value = String(Math.min(sh.duration, t + 0.2));
+  } else {
+    $('shEnd').value = String(t);
+    if (parseFloat($('shStart').value) > t - 0.2) $('shStart').value = String(Math.max(0, t - 0.2));
+  }
+  updateShortsRangeUI();
+  syncShortsTransport();
+  toast('현재 위치 ' + fmtClock(t) + (which === 'start' ? '를 시작 지점으로' : '를 끝 지점으로') + ' 설정했어요');
+}
+function shortsTimeNow(){ var v = $('shVideo'); return sh.loaded ? clamp(v.currentTime || 0, 0, sh.duration) : 0; }
+function syncShortsTransport(){
+  var pb = $('shPlayBtn');
+  if (pb){ pb.textContent = sh.playing ? '❚❚' : '▶'; pb.setAttribute('aria-label', sh.playing ? '일시정지' : '재생'); }
+  if ($('shTimeDur')) $('shTimeDur').textContent = fmtShort(sh.duration || 0);
+  var t = shortsTimeNow();
+  if ($('shTimeNow')) $('shTimeNow').textContent = fmtClock(t);
+  if ($('shSeek') && document.activeElement !== $('shSeek')) $('shSeek').value = sh.duration > 0 ? String(Math.round(t / sh.duration * 1000)) : '0';
+  updateShortsExportUI();
+}
+function updateShortsTimeUI(){
+  if (!sh.loaded) return;
+  var t = shortsTimeNow();
+  if ($('shTimeNow')) $('shTimeNow').textContent = fmtClock(t);
+  if ($('shSeek') && document.activeElement !== $('shSeek')) $('shSeek').value = sh.duration > 0 ? String(Math.round(t / sh.duration * 1000)) : '0';
+}
+function pauseShortsVideo(){
+  var v = $('shVideo');
+  if (v && !v.paused){ try { v.pause(); } catch(e){} }
+  sh.playing = false;
+  if ($('shPlayBtn')) syncShortsTransport();
+}
+function ensureShAudio(){
+  var v = $('shVideo');
+  if (!v) return null;
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!shAudio.ctx){
+    try {
+      shAudio.ctx = new AC();
+      shAudio.src = shAudio.ctx.createMediaElementSource(v);
+      shAudio.gain = shAudio.ctx.createGain();
+      shAudio.gain.gain.value = 1.0;
+      shAudio.src.connect(shAudio.gain);
+      shAudio.el = v;
+      shAudio.routed = '';
+    } catch(e){
+      if (window.console) console.warn('[BEAT FRAME v3] shorts audio init failed', e);
+      shAudio.ctx = null; shAudio.src = null; shAudio.gain = null;
+      return null;
+    }
+  }
+  return shAudio.ctx;
+}
+function routeShAudio(mode){
+  var a = shAudio;
+  if (!a.ctx || !a.src || !a.gain) return;
+  try { if (a.ctx.state === 'suspended') a.ctx.resume(); } catch(e){}
+  try { a.gain.disconnect(); } catch(e){}
+  if (mode === 'preview'){ try { a.gain.connect(a.ctx.destination); } catch(e){} }
+  else if (mode === 'capture' && a.dest){ try { a.gain.connect(a.dest); } catch(e){} }
+  a.routed = mode;
+}
+function toggleShortsPlay(){
+  if (sh.exporting) return;
+  if (!sh.loaded){ toast('먼저 영상을 첨부하세요'); return; }
+  var v = $('shVideo');
+  if (sh.playing){ pauseShortsVideo(); return; }
+  ensureShAudio();
+  routeShAudio('preview');
+  if ((v.currentTime || 0) < sh.start - 0.03 || (v.currentTime || 0) >= sh.end - 0.05){
+    try { v.currentTime = sh.start; } catch(e){}
+  }
+  var p = v.play();
+  if (p && p.catch) p.catch(function(){ toast('재생을 시작할 수 없습니다. 다시 눌러 주세요.'); });
+  sh.playing = true;
+  syncShortsTransport();
+}
+function seekShorts(t){
+  if (!sh.loaded) return;
+  var v = $('shVideo');
+  t = clamp(t, 0, sh.duration);
+  try { v.currentTime = t; } catch(e){}
+  syncShortsTransport();
+}
+function shortsCanvasDims(){ return { w: 540, h: 960 }; }
+function fitShortsPreview(){
+  if (sh.exporting) return;
+  var c = $('shPreview'), frame = $('shStageFrame');
+  if (!c || !frame) return;
+  var aw = c.width, ah = c.height;
+  var cw = Math.max(120, frame.clientWidth - 16);
+  var maxH = Math.max(240, Math.min(window.innerHeight * 0.70, 680));
+  var w = Math.min(cw, maxH * aw / ah);
+  c.style.width = Math.round(w) + 'px';
+  c.style.height = Math.round(w * ah / aw) + 'px';
+}
+function resizeShortsPreview(){
+  if (sh.exporting) return;
+  var d = shortsCanvasDims(), c = $('shPreview');
+  if (c.width !== d.w) c.width = d.w;
+  if (c.height !== d.h) c.height = d.h;
+  fitShortsPreview();
+}
+function restoreShortsCanvas(){
+  var d = shortsCanvasDims(), c = $('shPreview');
+  c.width = d.w; c.height = d.h;
+  fitShortsPreview();
+}
+/* watch mode: cover fills 9:16; blur = blurred cover background + contained foreground */
+function drawShortsFrame(ctx, W, H, t, videoEl){
+  var th = COLORS[state.colorTheme] || COLORS.midnight;
+  ctx.save();
+  ctx.fillStyle = '#05070d'; ctx.fillRect(0, 0, W, H);
+  var hasVid = !!(videoEl && videoEl.readyState >= 2 && videoEl.videoWidth > 0);
+  if (hasVid){
+    var iw = videoEl.videoWidth, ih = videoEl.videoHeight;
+    var cx = clamp(sh.cropX, 0, 100) / 100, cy = clamp(sh.cropY, 0, 100) / 100;
+    if (sh.fit === 'blur'){
+      var bgScale = Math.max(W / iw, H / ih) * 1.14;
+      var bw = iw * bgScale, bh = ih * bgScale;
+      ctx.save();
+      if ('filter' in ctx) ctx.filter = 'blur(' + Math.max(8, W * 0.03).toFixed(1) + 'px) brightness(0.62) saturate(1.05)';
+      try { ctx.drawImage(videoEl, (W - bw) / 2 + (0.5 - cx) * (bw - W) * 0.5, (H - bh) / 2 + (0.5 - cy) * (bh - H) * 0.5, bw, bh); } catch(e){}
+      ctx.restore();
+      var fgScale = Math.min(W / iw, H / ih);
+      var fw = iw * fgScale, fh = ih * fgScale;
+      var slackX = Math.max(0, (W - fw) / 2), slackY = Math.max(0, (H - fh) / 2);
+      var fx = (W - fw) / 2 + (0.5 - cx) * 2 * slackX * 0.9;
+      var fy = (H - fh) / 2 + (0.5 - cy) * 2 * slackY * 0.9;
+      try { ctx.drawImage(videoEl, fx, fy, fw, fh); } catch(e){}
+      ctx.save();
+      ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = Math.max(1, W * 0.003);
+      ctx.strokeRect(fx, fy, fw, fh);
+      ctx.restore();
+    } else {
+      var sc = Math.max(W / iw, H / ih);
+      var dw = iw * sc, dh = ih * sc;
+      var ox = (0.5 - cx) * 2 * Math.max(0, (dw - W) / 2);
+      var oy = (0.5 - cy) * 2 * Math.max(0, (dh - H) / 2);
+      try { ctx.drawImage(videoEl, (W - dw) / 2 + ox, (H - dh) / 2 + oy, dw, dh); } catch(e){}
+    }
+  } else {
+    ctx.fillStyle = 'rgba(255,255,255,0.04)';
+    ctx.fillRect(W * 0.5 - 1, 0, 2, H); ctx.fillRect(0, H * 0.5 - 1, W, 2);
+  }
+  // independent particle overlay (same layer & settings as MV mode)
+  var fd = idleFrame(t);
+  drawParticleOverlay(ctx, W, H, t, fd, th, H > W);
+  ctx.restore();
+}
+function drawShortsPreviewNow(){
+  var c = $('shPreview'); if (!c) return;
+  var v = $('shVideo');
+  var t = sh.loaded ? (v.currentTime || 0) : (performance.now() / 1000);
+  drawShortsFrame(c.getContext('2d'), c.width, c.height, t, sh.loaded ? v : null);
+}
+function shortsLoop(){
+  requestAnimationFrame(shortsLoop);
+  if (state.mode !== 'shorts' || sh.exporting) return;
+  var c = $('shPreview'); if (!c) return;
+  var v = $('shVideo');
+  if (sh.playing && sh.loaded){
+    if (v.ended || (v.currentTime || 0) >= sh.end - 0.02){
+      try { v.pause(); } catch(e){}
+      sh.playing = false;
+      try { v.currentTime = sh.start; } catch(e){}
+      syncShortsTransport();
+    }
+  }
+  var t = sh.loaded ? (v.currentTime || 0) : (performance.now() / 1000);
+  drawShortsFrame(c.getContext('2d'), c.width, c.height, t, sh.loaded ? v : null);
+  if (sh.playing) updateShortsTimeUI();
+}
+function updateShortsExportUI(){
+  var fill = $('shFill'); if (!fill) return;
+  var pct = $('shPct'), remain = $('shRemain'), st = $('shStatus');
+  var rs = sh.exportState;
+  fill.style.width = Math.round(clamp(sh.exportProgress, 0, 1) * 100) + '%';
+  pct.textContent = Math.round(clamp(sh.exportProgress, 0, 1) * 100) + '%';
+  $('shRenderBtn').disabled = sh.exporting || !sh.loaded;
+  $('shCancelBtn').hidden = !sh.exporting;
+  $('shThumbBtn').disabled = sh.exporting || !sh.loaded;
+  $('shRenderBtn').textContent = sh.exporting ? '⏳ 9:16 내보내는 중…' : '📱 9:16 쇼츠 내보내기';
+  if (sh.exporting){
+    st.className = 'render-status';
+    remain.textContent = '남은 시간 ' + fmtShort(sh.exportRemain);
+    var total = shCtl ? (shCtl.end - shCtl.start) : 0;
+    st.textContent = '내보내는 중… ' + sh.exportElapsed.toFixed(1) + '초 / ' + total.toFixed(1) + '초 · 영상을 다시 재생하며 실시간 녹화 중이니 탭을 유지하세요.';
+  } else if (rs === 'done'){
+    st.className = 'render-status ok';
+    remain.textContent = '완료';
+    st.textContent = '쇼츠 내보내기 완료 · ' + sh.exportFilename + ' (' + (sh.exportSize / 1024 / 1024).toFixed(2) + ' MB) · 아래 플레이어에서 확인한 뒤 다운로드하세요.';
+  } else if (rs === 'cancelled'){
+    st.className = 'render-status'; remain.textContent = '중단됨';
+    st.textContent = '내보내기가 중단되었습니다. 구간을 줄여 다시 시도해 보세요.';
+  } else if (rs === 'error'){
+    st.className = 'render-status err'; remain.textContent = '오류';
+    st.textContent = '내보내기 오류: ' + (sh.exportError || '알 수 없는 오류');
+  } else {
+    st.className = 'render-status';
+    remain.textContent = sh.loaded ? '대기 중' : '영상 필요';
+    st.textContent = sh.loaded ? '구간을 정하고 버튼을 누르면 9:16 쇼츠 영상이 만들어집니다. 실시간 녹화 방식이라 구간 길이만큼 걸립니다.' : '영상을 첨부하면 9:16 쇼츠로 내보낼 수 있습니다. 실시간 녹화 방식이라 구간 길이만큼 걸립니다.';
+  }
+}
+function updateShortsUI(){
+  document.querySelectorAll('#shFitSeg .seg-btn').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-fit') === sh.fit)); });
+  var xv = $('shCropXVal'), yv = $('shCropYVal');
+  if (xv) xv.textContent = String(sh.cropX);
+  if (yv) yv.textContent = String(sh.cropY);
+  var cx = $('shCropX'); if (cx && document.activeElement !== cx) cx.value = String(sh.cropX);
+  var cy = $('shCropY'); if (cy && document.activeElement !== cy) cy.value = String(sh.cropY);
+  var fh = $('shFitHint');
+  if (fh) fh.textContent = sh.fit === 'blur'
+    ? '배경 블러 — 원본 비율을 유지한 채 위아래 빈 곳을 블러 배경으로 채웁니다. 피사체가 잘리지 않아요.'
+    : '꽉 채우기 — 영상이 9:16 화면을 가득 채우도록 확대·크롭합니다. 가로 영상은 좌우가 잘려요.';
+  var cb = $('shCropBadge');
+  if (cb) cb.textContent = (sh.fit === 'blur' ? '배경 블러' : '꽉 채우기') + ' · 크롭 ' + sh.cropX + '/' + sh.cropY;
+  var rs = $('shResSelect'); if (rs && rs.value !== sh.quality) rs.value = sh.quality;
+  updateShortsRangeUI();
+  updateShortsExportUI();
+}
+function waitShortsSeeked(v, target){
+  return new Promise(function(res){
+    if (Math.abs((v.currentTime || 0) - target) < 0.05 && v.readyState >= 2){ res(); return; }
+    var done = false;
+    var fin = function(){ if (done) return; done = true; v.removeEventListener('seeked', fin); clearTimeout(tm); res(); };
+    var tm = setTimeout(fin, 2500);
+    v.addEventListener('seeked', fin);
+    try { v.currentTime = target; } catch(e){ fin(); }
+  });
+}
+async function startShortsExport(){
+  if (sh.exporting) return;
+  if (!sh.loaded){ toast('먼저 영상을 첨부하세요'); return; }
+  if (typeof window.MediaRecorder === 'undefined'){ toast('이 브라우저는 MediaRecorder를 지원하지 않습니다.'); return; }
+  var r = readShortsRange();
+  if (r.err){ toast(r.err); return; }
+  if (r.len > 180.5){ toast('한 번에 내보낼 수 있는 구간은 최대 3분입니다. 60초 이하를 권장합니다.'); return; }
+  var fmt = pickShortsFormat();
+  if (!fmt){ toast('이 브라우저에서 지원하는 녹화 코덱이 없습니다.'); return; }
+  pauseShortsVideo();
+  pausePlayback();
+  sh.exporting = true; sh.exportState = 'rendering';
+  sh.exportProgress = 0; sh.exportElapsed = 0; sh.exportRemain = r.len; sh.exportError = '';
+  $('shResultWrap').hidden = true;
+  var sz = shortsTargetSize(), W = sz.w, H = sz.h;
+  var canvas = $('shPreview');
+  canvas.width = W; canvas.height = H;
+  updateShortsExportUI(); syncShortsTransport();
+  var v = $('shVideo');
+  try { v.pause(); v.playbackRate = 1; } catch(e){}
+  await waitShortsSeeked(v, r.start);
+  var actxSh = ensureShAudio();
+  var dest = null;
+  if (actxSh && shAudio.src && shAudio.gain){
+    try { if (actxSh.state === 'suspended') await actxSh.resume(); } catch(e){}
+    dest = actxSh.createMediaStreamDestination();
+    shAudio.dest = dest;
+    routeShAudio('capture');
+    try { v.volume = 1; v.muted = false; } catch(e){}
+  }
+  var stream = canvas.captureStream(FPS);
+  if (dest){
+    var at = dest.stream.getAudioTracks()[0];
+    if (at) stream.addTrack(at);
+  }
+  var opts = { videoBitsPerSecond: (W * H >= 1900000 ? 8000000 : 5000000), audioBitsPerSecond: 128000, mimeType: fmt.mime };
+  var mr;
+  try { mr = new MediaRecorder(stream, opts); }
+  catch(err){
+    try { mr = new MediaRecorder(stream, { videoBitsPerSecond: opts.videoBitsPerSecond, audioBitsPerSecond: opts.audioBitsPerSecond }); }
+    catch(err2){
+      sh.exporting = false; sh.exportState = 'error';
+      sh.exportError = String(err2 && err2.message ? err2.message : err2);
+      shAudio.dest = null; routeShAudio('preview'); restoreShortsCanvas();
+      updateShortsExportUI(); syncShortsTransport();
+      toast('녹화를 시작할 수 없습니다: ' + sh.exportError);
+      return;
+    }
+  }
+  var chunks = [];
+  mr.ondataavailable = function(e){ if (e.data && e.data.size > 0) chunks.push(e.data); };
+  var stopped = new Promise(function(res){ mr.onstop = function(){ res(); }; });
+  shCtl = { mr: mr, dest: dest, stream: stream, chunks: chunks, cancelled: false, finishing: false,
+    start: r.start, end: r.end, t0Perf: performance.now(), W: W, H: H, fmt: fmt, raf: 0, stopped: stopped, v: v };
+  try { mr.start(250); } catch(e){}
+  var playP = v.play();
+  if (playP && playP.catch) playP.catch(function(){});
+  var loop = function(){
+    if (!shCtl || shCtl.cancelled || shCtl.finishing) return;
+    var el = (performance.now() - shCtl.t0Perf) / 1000;
+    var total = shCtl.end - shCtl.start;
+    var vt = v.currentTime || 0;
+    var t = Math.min(shCtl.end, Math.max(shCtl.start, vt));
+    drawShortsFrame(canvas.getContext('2d'), W, H, t, v);
+    var prog = clamp((vt - shCtl.start) / Math.max(0.001, total), 0, 1);
+    sh.exportElapsed = clamp(el, 0, total + 2);
+    sh.exportProgress = prog;
+    sh.exportRemain = Math.max(0, total * (1 - prog));
+    var now = performance.now();
+    if (now - shLastExportUI > 120){ shLastExportUI = now; updateShortsExportUI(); }
+    if (!shCtl.cancelled && !shCtl.finishing && !v.ended && vt < shCtl.end - 0.02 && el < total + 6){
+      shCtl.raf = requestAnimationFrame(loop);
+    } else {
+      finishShortsExport();
+    }
+  };
+  shCtl.raf = requestAnimationFrame(loop);
+  if (window.console) console.info('[BEAT FRAME v3] shorts export start', r.start, r.end, W, H, fmt.mime, mr.mimeType);
+}
+async function finishShortsExport(){
+  if (!shCtl || shCtl.finishing) return;
+  var ctl = shCtl; ctl.finishing = true;
+  try { cancelAnimationFrame(ctl.raf); } catch(e){}
+  try { ctl.v.pause(); } catch(e){}
+  try { drawShortsFrame($('shPreview').getContext('2d'), ctl.W, ctl.H, ctl.end, ctl.v); } catch(e){}
+  await shDelay(220);
+  try { if (ctl.mr.state !== 'inactive') ctl.mr.stop(); } catch(e){}
+  try { await ctl.stopped; } catch(e){}
+  try { ctl.v.pause(); } catch(e){}
+  shAudio.dest = null;
+  routeShAudio('preview');
+  try { ctl.stream.getTracks().forEach(function(tr){ try { tr.stop(); } catch(e){} }); } catch(e){}
+  var cancelled = ctl.cancelled;
+  var actualMime = ctl.mr.mimeType || ctl.fmt.mime;
+  var blob = new Blob(ctl.chunks, { type: ctl.fmt.base });
+  if (shCtl === ctl) shCtl = null;
+  sh.exporting = false;
+  restoreShortsCanvas();
+  try { ctl.v.currentTime = ctl.start; } catch(e){}
+  syncShortsTransport();
+  if (cancelled){
+    sh.exportState = 'cancelled'; sh.exportProgress = 0; sh.exportElapsed = 0; sh.exportRemain = 0;
+    updateShortsExportUI();
+    return;
+  }
+  if (!blob.size){
+    sh.exportState = 'error'; sh.exportError = '빈 파일이 생성되었습니다. 형식을 바꾸거나 구간을 줄여 다시 시도해 주세요.';
+    updateShortsExportUI(); toast('내보내기 실패 · 빈 파일이 만들어졌습니다');
+    return;
+  }
+  if (sh.exportUrl){ try { URL.revokeObjectURL(sh.exportUrl); } catch(e){} }
+  var url = URL.createObjectURL(blob);
+  var baseName = safeName((sh.name || 'shorts').replace(/\.[^.]+$/, '')) || 'shorts';
+  var fname = baseName + '_9x16_' + shTimeTag(ctl.start) + '-' + shTimeTag(ctl.end) + '.' + ctl.fmt.ext;
+  sh.exportState = 'done'; sh.exportProgress = 1; sh.exportElapsed = ctl.end - ctl.start; sh.exportRemain = 0;
+  sh.exportSize = blob.size; sh.exportMime = actualMime; sh.exportFilename = fname; sh.exportUrl = url;
+  var rv = $('shResultVideo');
+  rv.onloadedmetadata = function(){
+    if (rv.duration === Infinity || isNaN(rv.duration)){
+      try {
+        var back = function(){ rv.removeEventListener('timeupdate', back); try { rv.currentTime = 0; } catch(e){} };
+        rv.addEventListener('timeupdate', back);
+        rv.currentTime = 1e7;
+      } catch(e){}
+    }
+  };
+  rv.src = url;
+  try { rv.load(); } catch(e){}
+  $('shResultWrap').hidden = false;
+  var dl = $('shDownloadBtn');
+  dl.href = url; dl.download = fname;
+  $('shResultMeta').textContent = fname + ' · ' + (blob.size / 1024 / 1024).toFixed(2) + ' MB · ' + (ctl.end - ctl.start).toFixed(1) + '초 · ' + ctl.W + '×' + ctl.H + ' · ' + actualMime;
+  updateShortsExportUI();
+  toast('쇼츠 내보내기 완료 · ' + fname + ' (' + (blob.size / 1024 / 1024).toFixed(2) + ' MB)');
+  if (window.console) console.info('[BEAT FRAME v3] shorts export done', fname, blob.size, actualMime);
+}
+function cancelShortsExport(){
+  if (!shCtl || !sh.exporting) return;
+  shCtl.cancelled = true;
+  try { cancelAnimationFrame(shCtl.raf); } catch(e){}
+  finishShortsExport();
+}
+function exportShortsThumb(){
+  if (!sh.loaded){ toast('먼저 영상을 첨부하세요'); return; }
+  if (sh.exporting) return;
+  var sz = shortsTargetSize();
+  var off = document.createElement('canvas');
+  off.width = sz.w; off.height = sz.h;
+  var v = $('shVideo');
+  drawShortsFrame(off.getContext('2d'), sz.w, sz.h, v.currentTime || 0, v);
+  off.toBlob(function(blob){
+    if (!blob){ toast('썸네일 생성에 실패했습니다'); return; }
+    var url = URL.createObjectURL(blob);
+    var fname = (safeName((sh.name || 'shorts').replace(/\.[^.]+$/, '')) || 'shorts') + '_9x16_thumb.png';
+    var a = document.createElement('a');
+    a.href = url; a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    sh.thumbFilename = fname; sh.thumbSize = blob.size;
+    setTimeout(function(){ try { URL.revokeObjectURL(url); } catch(e){} }, 5000);
+    toast('9:16 썸네일 PNG(' + sz.w + '×' + sz.h + ')를 저장했습니다');
+  }, 'image/png');
+}
+function setMode(mode){
+  if (mode !== 'shorts') mode = 'mv';
+  if (state.renderState === 'rendering'){ toast('MV 렌더링 중에는 모드를 바꿀 수 없어요'); return; }
+  if (sh.exporting){ toast('쇼츠 내보내기 중에는 모드를 바꿀 수 없어요'); return; }
+  state.mode = mode;
+  $('mvGrid').hidden = mode !== 'mv';
+  $('shortsGrid').hidden = mode !== 'shorts';
+  document.querySelectorAll('#modeTabs .mode-tab').forEach(function(b){ b.setAttribute('aria-selected', String(b.getAttribute('data-mode') === mode)); });
+  var pp = $('panelParticles');
+  if (mode === 'shorts'){
+    if ($('shDockRight') && pp) $('shDockRight').insertBefore(pp, $('shPanelExport'));
+    if ($('pNum')) $('pNum').textContent = '04';
+    pausePlayback();
+    resizeShortsPreview();
+    fitShortsPreview();
+    drawShortsPreviewNow();
+    syncShortsTransport();
+  } else {
+    if ($('mvDockRight') && pp) $('mvDockRight').insertBefore(pp, $('panelExport'));
+    if ($('pNum')) $('pNum').textContent = '06';
+    pauseShortsVideo();
+    resizePreview();
+    fitPreview();
+  }
+  try { document.body.setAttribute('data-mode', mode); } catch(e){}
+  updateShortsUI();
+  updateUI();
 }
 
 /* ─────────── events ─────────── */
@@ -3600,6 +4889,107 @@ function bindEvents(){
   $('thumbBtn').addEventListener('click', exportThumb);
 }
 
+/* ─────────── v3.0 events ─────────── */
+function bindV3Events(){
+  // mode tabs
+  document.querySelectorAll('#modeTabs .mode-tab').forEach(function(b){
+    b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); });
+  });
+
+  // #2 particle overlay
+  document.querySelectorAll('#particleChips .chip').forEach(function(b){
+    b.addEventListener('click', function(){ state.particles = b.getAttribute('data-particles'); updateUI(); });
+  });
+  document.querySelectorAll('#pColorPresets .p-swatch').forEach(function(b){
+    b.addEventListener('click', function(){ state.pColor = b.getAttribute('data-pcolor'); updateUI(); });
+  });
+  $('pColorPicker').addEventListener('input', function(){ state.pColor = this.value; updateUI(); });
+  $('pSpeed').addEventListener('input', function(){ state.pSpeed = parseInt(this.value, 10) || 0; updateUI(); });
+  $('pDensity').addEventListener('input', function(){ state.pDensity = parseInt(this.value, 10) || 0; updateUI(); });
+  document.querySelectorAll('#pDirSeg .seg-btn').forEach(function(b){
+    b.addEventListener('click', function(){ state.pDir = b.getAttribute('data-pdir'); updateUI(); });
+  });
+
+  // #3 karaoke bar style chips
+  document.querySelectorAll('#karaokeBarChips .chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      var v = b.getAttribute('data-kbar');
+      state.karaokeBar = v;
+      if (v !== 'none' && state.lyricLayout !== 'karaoke'){
+        state.lyricLayout = 'karaoke';
+        toast('카라오케 배치로 전환했어요');
+      }
+      updateUI();
+    });
+  });
+
+  // #1 shorts: video source
+  $('videoInput').addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0];
+    if (f) handleVideoFile(f);
+    e.target.value = '';
+  });
+  var dropEl = $('shVideoDrop');
+  if (dropEl) dropEl.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('videoInput').click(); }
+  });
+  var shEmptyLbl = document.querySelector('#shEmpty label.btn');
+  if (shEmptyLbl) shEmptyLbl.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('videoInput').click(); }
+  });
+  function shDropBind(el, onFile){
+    if (!el) return;
+    ['dragenter', 'dragover'].forEach(function(ev){ el.addEventListener(ev, function(e){ e.preventDefault(); el.classList.add('drag-over'); }); });
+    ['dragleave', 'drop'].forEach(function(ev){ el.addEventListener(ev, function(e){ e.preventDefault(); el.classList.remove('drag-over'); }); });
+    el.addEventListener('drop', function(e){ var fs = e.dataTransfer && e.dataTransfer.files; if (fs && fs.length) onFile(fs[0]); });
+  }
+  shDropBind($('shVideoDrop'), handleVideoFile);
+  shDropBind($('shStageFrame'), handleVideoFile);
+
+  var shv = $('shVideo');
+  shv.addEventListener('loadedmetadata', onShortsMetadata);
+  shv.addEventListener('error', onShortsError);
+  shv.addEventListener('ended', function(){ if (sh.playing){ sh.playing = false; syncShortsTransport(); } });
+  shv.addEventListener('timeupdate', function(){ if (sh.playing || state.mode === 'shorts') updateShortsTimeUI(); });
+  shv.addEventListener('seeked', function(){ if (state.mode === 'shorts' && !sh.exporting && !sh.playing) drawShortsPreviewNow(); });
+
+  // range sliders / presets / boundary buttons
+  $('shStart').addEventListener('input', function(){ onShortsRangeInput('start'); });
+  $('shEnd').addEventListener('input', function(){ onShortsRangeInput('end'); });
+  document.querySelectorAll('.sh-preset').forEach(function(b){
+    b.addEventListener('click', function(){ applyShortsPreset(b.getAttribute('data-shpreset')); });
+  });
+  $('shSetStart').addEventListener('click', function(){ setShortsBoundary('start'); });
+  $('shSetEnd').addEventListener('click', function(){ setShortsBoundary('end'); });
+
+  // crop / fit
+  document.querySelectorAll('#shFitSeg .seg-btn').forEach(function(b){
+    b.addEventListener('click', function(){ sh.fit = b.getAttribute('data-fit'); updateShortsUI(); });
+  });
+  $('shCropX').addEventListener('input', function(){ sh.cropX = parseInt(this.value, 10) || 0; updateShortsUI(); });
+  $('shCropY').addEventListener('input', function(){ sh.cropY = parseInt(this.value, 10) || 0; updateShortsUI(); });
+  $('shCropCenter').addEventListener('click', function(){ sh.cropX = 50; sh.cropY = 50; updateShortsUI(); toast('크롭 위치를 가운데로 맞췄어요'); });
+
+  // transport
+  $('shPlayBtn').addEventListener('click', toggleShortsPlay);
+  $('shSeek').addEventListener('input', function(){
+    if (!sh.loaded) return;
+    seekShorts((parseFloat(this.value) / 1000) * sh.duration);
+  });
+
+  // resolution / format / export
+  $('shResSelect').addEventListener('change', function(){ sh.quality = this.value; updateShortsUI(); });
+  $('shFormat').addEventListener('change', function(){ sh.formatSel = this.value; refreshShortsFormatUI(); });
+  $('shRenderBtn').addEventListener('click', startShortsExport);
+  $('shCancelBtn').addEventListener('click', cancelShortsExport);
+  $('shThumbBtn').addEventListener('click', exportShortsThumb);
+
+  window.addEventListener('resize', function(){ if (state.mode === 'shorts') fitShortsPreview(); });
+  if (typeof ResizeObserver !== 'undefined'){
+    try { new ResizeObserver(function(){ if (state.mode === 'shorts') fitShortsPreview(); }).observe($('shStageFrame')); } catch(e){}
+  }
+}
+
 /* ─────────── public state (for QA) ─────────── */
 window.BF = {
   frameInfo: function(t){
@@ -3645,8 +5035,77 @@ window.BF = {
       renderOutputSize: state.renderOutputSize, renderMime: state.renderMime,
       renderFilename: state.renderFilename, renderUrl: state.renderUrl || '', renderError: state.renderError || '',
       thumbFilename: state.thumbFilename, thumbSize: state.thumbSize,
-      webcodecs: state.webcodecs
+      webcodecs: state.webcodecs,
+      mode: state.mode,
+      karaokeBar: state.karaokeBar,
+      particles: state.particles, particleColor: state.pColor, particleSpeed: state.pSpeed, particleDensity: state.pDensity, particleDir: state.pDir,
+      particleFlags: particleFlags(),
+      shorts: {
+        loaded: sh.loaded, name: sh.name, size: sh.size, duration: sh.duration, vw: sh.vw, vh: sh.vh,
+        start: sh.start, end: sh.end, quality: sh.quality, fit: sh.fit, cropX: sh.cropX, cropY: sh.cropY,
+        playing: sh.playing, probing: !!sh.probing, currentTime: shortsTimeNow(),
+        exportState: sh.exportState, exportProgress: sh.exportProgress, exportElapsed: sh.exportElapsed, exportSize: sh.exportSize,
+        exportMime: sh.exportMime, exportFilename: sh.exportFilename, exportUrl: sh.exportUrl || '', exportError: sh.exportError || '',
+        thumbFilename: sh.thumbFilename, thumbSize: sh.thumbSize,
+        codecs: sh.codecs.map(function(c){ return { id: c.id, label: c.label, mime: c.mime, ext: c.ext }; }),
+        formatSel: $('shFormat') ? $('shFormat').value : 'auto',
+        rangeInfo: $('shRangeInfo') ? $('shRangeInfo').textContent : '',
+        warnVisible: $('shRangeWarn') ? !$('shRangeWarn').hidden : false,
+        warnText: $('shRangeWarn') ? $('shRangeWarn').textContent : '',
+        msg: ($('shVideoMsg') && !$('shVideoMsg').hidden) ? $('shVideoMsg').textContent : '',
+        msgErr: $('shVideoMsg') ? /err/.test($('shVideoMsg').className) : false,
+        audioState: shAudio.ctx ? shAudio.ctx.state : 'none', audioRouted: shAudio.routed || ''
+      }
     };
+  },
+  setMode: setMode,
+  shortsSeek: seekShorts,
+  particleTypes: ['none', 'rain', 'bokeh', 'sparkle', 'rainBokeh', 'all'],
+  karaokeBars: ['none', 'thin', 'glow', 'wave'],
+  qaDrawParticles: function(ctx, W, H, t){
+    var th = COLORS[state.colorTheme] || COLORS.midnight;
+    drawParticleOverlay(ctx, W, H, t, idleFrame(t), th, H > W);
+  },
+  qaDrawShorts: function(ctx, W, H, t){
+    drawShortsFrame(ctx, W, H, t, sh.loaded ? $('shVideo') : null);
+  },
+  qaDrawViz: function(ctx, W, H, t){
+    var th = COLORS[state.colorTheme] || COLORS.midnight;
+    drawVisualizer(ctx, W, H, t, getPreviewFrame(t), th, H > W);
+  },
+  qaDrawLyrics: function(ctx, W, H, t, isPortrait){
+    var th = COLORS[state.colorTheme] || COLORS.midnight;
+    ctx.save();
+    drawLyrics(ctx, W, H, t, th, !!isPortrait, lyricsAt(t));
+    ctx.restore();
+  },
+  qaSetKaraokeBar: function(v){
+    state.karaokeBar = v;
+    updateUI();
+  },
+  qaLyricMetrics: function(W, H, isPortrait){
+    var S = isPortrait ? W : H;
+    var px = S * lerp(0.034, 0.088, state.fontScale / 100);
+    var align = (state.lyricAlign === 'left' || state.lyricAlign === 'right') ? state.lyricAlign : 'center';
+    return { px: px, maxW: W * (align === 'center' ? 0.86 : 0.80), lineH: px * 1.2 };
+  },
+  qaLyricWrap: function(W, H, isPortrait, text){
+    var m = this.qaLyricMetrics(W, H, isPortrait);
+    var mc = document.createElement('canvas').getContext('2d');
+    mc.font = lyricFontCss(m.px);
+    if ('letterSpacing' in mc) mc.letterSpacing = (m.px * lyricFontMeta().spacing).toFixed(2) + 'px';
+    return wrapLines(mc, lyricDisplayText(text), m.maxW);
+  },
+  qaSceneVizAlpha: function(W, H, t, layout){
+    var prev = state.lyricLayout, got = null;
+    state.lyricLayout = layout;
+    var orig = drawVisualizer;
+    drawVisualizer = function(ctx){ got = ctx.globalAlpha; return orig.apply(this, arguments); };
+    try {
+      var c = document.createElement('canvas'); c.width = W; c.height = H;
+      drawScene(c.getContext('2d'), W, H, t, getPreviewFrame(t));
+    } finally { drawVisualizer = orig; state.lyricLayout = prev; }
+    return got;
   }
 };
 
@@ -3668,11 +5127,17 @@ function init(){
   updateRangeUI();
   resizePreview();
   bindEvents();
+  bindV3Events();
+  refreshShortsFormatUI();
+  resizeShortsPreview();
+  updateShortsUI();
+  syncShortsTransport();
   window.addEventListener('resize', fitPreview);
   if (typeof ResizeObserver !== 'undefined'){
     try { new ResizeObserver(function(){ fitPreview(); }).observe($('stageFrame')); } catch(e){}
   }
   requestAnimationFrame(previewLoop);
+  requestAnimationFrame(shortsLoop);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
